@@ -5,6 +5,7 @@
 }
 .field label {
   display: block;
+  margin-bottom: 10px;
 }
 .field input {
   width: 100%;
@@ -13,9 +14,18 @@
   font-size: clamp(30px, 4vw, 56px);
   font-weight: 700;
   letter-spacing: -0.055em;
-  outline-offset: 4px;
+  outline-offset: 0;
   -webkit-appearance: none;
   appearance: none;
+}
+.field input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-left: 12px;
+  cursor: pointer;
+  background: linear-gradient(45deg, transparent 47%, var(--ink) 47% 53%, transparent 53%), linear-gradient(-45deg, transparent 47%, var(--ink) 47% 53%, transparent 53%);
 }
 .filters {
   display: flex;

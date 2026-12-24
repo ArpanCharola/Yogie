@@ -3,6 +3,7 @@ import { videoStore } from "./video-store";
 
 export type Loaded = { track: Track; release: Pick<Release, "slug" | "title"> };
 export type Status = "idle" | "loading" | "playing" | "paused" | "error";
+type QueueItem = { slug: string; title: string; tracks: Track[] };
 export type PlayerState = { loaded: Loaded | null; status: Status; duration: number };
 
 const GIVE_UP_MS = 10_000;
@@ -26,6 +27,7 @@ class Player {
   private lastSeek = 0;
   private rewind: { from: number; start: number } | null = null;
   private giveUp = 0;
+  private queue: Promise<Loaded[]> | null = null;
 
   subscribe = (fn: () => void) => {
     this.listeners.add(fn);
@@ -75,8 +77,8 @@ class Player {
     on("ended", () => {
       if (this.grip !== null) return this.settle("paused");
       this.rewind = { from: 1, start: performance.now() };
-      audio.currentTime = 0;
-      this.settle("paused");
+      this.set({ status: "loading" });
+      void this.step(1, true);
     });
     on("error", () => this.sourceFailed());
   }
@@ -91,6 +93,43 @@ class Player {
     this.start();
   }
 
+  /**
+   * Goes to the next or previous song in shelf order. After the last song of the shelf the music
+   * stops, unless the listener asked for more with the button.
+   */
+  async step(by: 1 | -1, atEnd = false) {
+    const before = this.state.loaded;
+    if (!before) return;
+    const queue = await this.getQueue();
+    if (this.state.loaded !== before) return;
+    const at = queue.findIndex((q) => q.release.slug === before.release.slug && q.track.id === before.track.id);
+    // Guest releases are not on the shelf, so they lead to its two ends.
+    const to = at < 0 && by < 0 ? queue.length - 1 : at + by;
+    if (!queue.length || (atEnd && to >= queue.length)) return this.rest();
+    const { rewind } = this;
+    this.load(queue[(to + queue.length) % queue.length]);
+    if (atEnd) this.rewind = rewind;
+    this.start(true);
+  }
+
+  private getQueue() {
+    this.queue ??= fetch("/queue.json")
+      .then((r) => r.json() as Promise<QueueItem[]>)
+      .then((list) => list.flatMap(({ slug, title, tracks }) => tracks.map((track) => ({ track, release: { slug, title } }))))
+      .catch(() => {
+        this.queue = null;
+        return [];
+      });
+    return this.queue;
+  }
+
+  /** Nothing follows: back to the start of the same song, and one more paint once the disc is there. */
+  private rest() {
+    if (this.audio) this.audio.currentTime = 0;
+    this.settle("paused");
+    window.setTimeout(() => this.emit(), REWIND_MS + 40);
+  }
+
   load(loaded: Loaded) {
     if (!this.audio) return;
     this.usingFallback = false;
@@ -102,11 +141,12 @@ class Player {
     this.announceToSystem(loaded);
   }
 
-  start() {
+  start(keepRewind = false) {
     const { audio } = this;
     if (!audio || !this.state.loaded) return;
     videoStore.stop();
-    this.rewind = null;
+    void this.getQueue();
+    if (!keepRewind) this.rewind = null;
     this.set({ status: "loading" });
     window.clearTimeout(this.giveUp);
     this.giveUp = window.setTimeout(() => {
@@ -144,6 +184,8 @@ class Player {
   /** The pointer was taken away in the middle of a turn. */
   letGo() {
     if (this.grip !== null) this.seekRatio(this.grip, true);
+    // A turn that began on an unloaded disc has loaded the song but never asked it to play.
+    if (this.state.status === "loading" && this.audio?.paused) this.settle("paused");
   }
 
   seekBy(seconds: number) {
@@ -186,6 +228,8 @@ class Player {
     });
     navigator.mediaSession.setActionHandler("play", () => this.start());
     navigator.mediaSession.setActionHandler("pause", () => this.pause());
+    navigator.mediaSession.setActionHandler("previoustrack", () => void this.step(-1));
+    navigator.mediaSession.setActionHandler("nexttrack", () => void this.step(1));
   }
 
   private set(patch: Partial<PlayerState>) {

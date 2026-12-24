@@ -7,23 +7,14 @@
 }
 .stage {
   position: relative;
-  height: max(56svh, 400px);
-  --mm: min(calc((100vw - 48px) / 142), calc((max(56svh, 400px) - 92px) / 194));
-}
-.canvas {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.canvas canvas {
-  position: absolute;
-  inset: 0;
+  height: calc(130 * var(--mm) + 104px);
+  --mm: min(calc((100vw - 32px) / 226), calc((62svh - 104px) / 130));
 }
 .cd {
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: 66px;
+  top: 68px;
   transform: translateX(-50%);
 }
 .text {

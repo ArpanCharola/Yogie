@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import type { Release, ReleaseType } from "@/content/types";
-import { plural } from "@/lib/format";
+import { fold, plural } from "@/lib/format";
 import { Cover } from "./Cover";
 import { Title } from "./Title";
 import { TrackList } from "./TrackRow";
@@ -16,22 +16,30 @@ const FILTERS: { label: string; type: ReleaseType | null }[] = [
 ];
 
 /** Keeps a release when its title matches, otherwise only its matching tracks. */
-function search(releases: Release[], query: string, type: ReleaseType | null) {
-  const q = query.trim().toLowerCase();
+function search(releases: Release[], matches: (text: string) => boolean, type: ReleaseType | null) {
   return releases.flatMap((r) => {
     if (type && r.type !== type) return [];
-    if (!q || r.title.toLowerCase().includes(q)) return [r];
-    const tracks = r.tracks.filter((t) => `${t.title} ${t.artists}`.toLowerCase().includes(q));
+    if (matches(r.title)) return [r];
+    const tracks = r.tracks.filter((t) => matches(`${t.title} ${t.artists}`));
     return tracks.length ? [{ ...r, tracks }] : [];
   });
+}
+
+/** The whole query as one string first; if nothing holds it, every word of it in any order. */
+function searchAll(lists: [Release[], Release[]], query: string, type: ReleaseType | null) {
+  const whole = fold(query);
+  const run = (matches: (text: string) => boolean) => lists.map((l) => search(l, matches, type));
+  const exact = run((text) => fold(text).includes(whole));
+  if (!whole || exact.some((l) => l.length)) return exact;
+  const words = query.split(/\s+/).map(fold).filter(Boolean);
+  return run((text) => words.every((w) => fold(text).includes(w)));
 }
 
 export function SongList({ releases, appearsOn }: { releases: Release[]; appearsOn: Release[] }) {
   const [query, setQuery] = useState("");
   const [type, setType] = useState<ReleaseType | null>(null);
   const wanted = useDeferredValue(query);
-  const shown = useMemo(() => search(releases, wanted, type), [releases, wanted, type]);
-  const guests = useMemo(() => search(appearsOn, wanted, type), [appearsOn, wanted, type]);
+  const [shown, guests] = useMemo(() => searchAll([releases, appearsOn], wanted, type), [releases, appearsOn, wanted, type]);
   const count = [...shown, ...guests].reduce((n, r) => n + r.tracks.length, 0);
 
   return (

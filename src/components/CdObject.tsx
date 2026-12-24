@@ -35,7 +35,9 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
   const caseEl = useRef<HTMLDivElement>(null);
   const discEl = useRef<HTMLDivElement>(null);
   const print = useRef<SVGSVGElement>(null);
-  const [armed, setArmed] = useState(false);
+  // On touch only a disc that was tapped may take over the finger, so the page still scrolls across others.
+  const [armedFor, setArmedFor] = useState<string | null>(null);
+  const armed = armedFor === release.slug;
   const [turned, setTurned] = useState(true);
   const drag = useRef<{ id: number; angle: number; from: number; sum: number; target: number; x: number; y: number; at: number; moved: boolean; wasPlaying: boolean } | null>(null);
   const scrubEnd = useRef(0);
@@ -132,7 +134,7 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
     }
     const still = Math.hypot(e.clientX - d.x, e.clientY - d.y) < CLICK_PX;
     if (still && performance.now() - d.at < CLICK_MS * 3) {
-      setArmed(true);
+      setArmedFor(release.slug);
       player.toggle(loadedTrack);
     }
   };

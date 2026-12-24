@@ -61,38 +61,48 @@ const loadImage = (src: string) =>
     img.src = src;
   });
 
-const COLS = 2;
 const ROWS = 12;
 const STRIP_W = 1024;
-const STRIP_H = 85.3333;
 
-/** All 23 spines in one image: thumbnail, title, artist and, where it is reliable, the year. */
-export async function drawSpineAtlas(releases: Release[], anisotropy: number): Promise<Texture> {
-  const thumbs = await Promise.all(releases.map((r) => loadImage(coverSrc(r.slug, 96))));
-  const ctx = canvas(STRIP_W * COLS, Math.round(STRIP_H * ROWS));
+/** A sheet of printed spines, filled column by column. */
+export type SpineAtlas = { map: Texture; cols: number; rows: number; thickness: number };
+export type SpinePrint = { slug: string; title: string; artist?: string; year?: string; tone: number };
+
+export const spinePrint = (r: Release, tone: number): SpinePrint => ({
+  slug: r.slug, title: r.title, artist: r.artist, year: r.reissue ? undefined : r.date.slice(0, 4), tone,
+});
+
+/** Thumbnail, title, artist and, where it is reliable, the year. `thickness` is in millimetres on a 125 mm spine. */
+export async function drawSpineAtlas(spines: SpinePrint[], thickness: number, anisotropy: number): Promise<SpineAtlas> {
+  const thumbs = await Promise.all(spines.map((s) => loadImage(coverSrc(s.slug, 96))));
+  const cols = Math.ceil(spines.length / ROWS);
+  const rows = Math.min(ROWS, spines.length);
+  const h = Math.round((STRIP_W * thickness) / 125);
+  const size = h / 85;
+  const ctx = canvas(STRIP_W * cols, h * rows);
   ctx.textBaseline = "middle";
-  releases.forEach((r, i) => {
-    const tone = spineTone(i);
+  spines.forEach((s, i) => {
+    const tone = spineTone(s.tone);
     const x = Math.floor(i / ROWS) * STRIP_W;
-    const y = (i % ROWS) * STRIP_H;
-    const mid = y + STRIP_H / 2 + 2;
+    const y = (i % ROWS) * h;
+    const mid = y + h / 2 + 2;
     ctx.fillStyle = tone.paper;
-    ctx.fillRect(x, y, STRIP_W, STRIP_H);
+    ctx.fillRect(x, y, STRIP_W, h);
     const thumb = thumbs[i];
-    if (thumb) ctx.drawImage(thumb, x + 10, y + 10, STRIP_H - 20, STRIP_H - 20);
+    if (thumb) ctx.drawImage(thumb, x + 10, y + 10, h - 20, h - 20);
 
     ctx.fillStyle = tone.ink;
     ctx.textAlign = "right";
-    setFont(ctx, 500, 30, -0.02);
-    const tail = r.reissue ? r.artist : `${r.artist}  ${r.date.slice(0, 4)}`;
+    setFont(ctx, 500, 30 * Math.min(size, 1.25), -0.02);
+    const tail = [s.artist, s.year].filter(Boolean).join("  ");
     ctx.fillText(tail, x + STRIP_W - 24, mid);
     const tailWidth = ctx.measureText(tail).width;
 
     ctx.textAlign = "left";
-    fitFont(ctx, r.title, 700, 52, STRIP_W - tailWidth - STRIP_H - 70);
-    ctx.fillText(r.title, x + STRIP_H + 10, mid);
+    fitFont(ctx, s.title, 700, 52 * Math.min(size, 1.3), STRIP_W - tailWidth - h - 70);
+    ctx.fillText(s.title, x + h + 10, mid);
   });
-  return texture(ctx, anisotropy);
+  return { map: texture(ctx, anisotropy), cols, rows, thickness };
 }
 
 function splitTitle(title: string): string[] {
@@ -106,7 +116,7 @@ function splitTitle(title: string): string[] {
 const DISC = 1024;
 const MM = DISC / 120;
 
-/** Black and white ink; transparent parts are bare aluminium. */
+/** Black and white ink; transparent parts are bare aluminium. A total of 0 leaves the track number out. */
 export function drawDiscPrint(track: Track, position: number, total: number, anisotropy: number): Texture {
   const ctx = canvas(DISC, DISC);
   const c = DISC / 2;
@@ -123,7 +133,7 @@ export function drawDiscPrint(track: Track, position: number, total: number, ani
   setFont(ctx, 700, 3.7 * MM, -0.02);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "right";
-  ctx.fillText(total > 1 ? `Track ${position} of ${total}` : "Single", c + 53 * MM, c - 4.6 * MM);
+  if (total > 0) ctx.fillText(total > 1 ? `Track ${position} of ${total}` : "Single", c + 53 * MM, c - 4.6 * MM);
 
   ctx.fillStyle = "#fff";
   ctx.textAlign = "center";

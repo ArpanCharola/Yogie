@@ -1,0 +1,276 @@
+/*
+ * --open is the side of the open plate along the wall, --strip the width of a closed one. Every plate has
+ * the full size and lies on the one before it; sliding it aside is what makes it a strip.
+ * On phones and upright tablets the strips lie down and the caption opens with the plate.
+ */
+.box {
+  container-type: inline-size;
+}
+.wall {
+  --strip: 60px;
+  --frame: 75cqw;
+  --words: 112px;
+  --open: calc(var(--frame) + var(--words));
+  position: relative;
+  height: calc((var(--n) - 1) * var(--strip) + var(--open));
+  overflow: clip;
+  transition: height 600ms var(--out);
+}
+.wall[data-album] {
+  --words: calc(116px + var(--pairs) * 44px);
+}
+.plate {
+  --at: calc(var(--i) * var(--strip) + var(--after) * (var(--open) - var(--strip)));
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--open);
+  background: var(--ink);
+  transform: translateY(var(--at));
+  transition: transform 600ms var(--out);
+}
+.frame {
+  position: relative;
+  height: var(--frame);
+  overflow: hidden;
+  border-top: 2px solid var(--ink);
+}
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateY(calc((var(--strip) - var(--frame)) / 2));
+  transition: transform 600ms var(--out);
+}
+.plate[data-open] img {
+  transform: none;
+}
+.press {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.press:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: -8px;
+}
+.play {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.plate[data-open] .play {
+  opacity: 1;
+  transition: opacity 250ms 200ms;
+}
+.tab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  max-width: 72%;
+  height: calc(var(--strip) - 2px);
+  padding: 0 16px 0 0;
+  background: var(--ink);
+  font-size: 17px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  transition: transform 450ms var(--out);
+}
+.tab > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plate[data-open] .tab {
+  transform: translateX(-101%);
+}
+.caption {
+  padding-top: 12px;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.plate[data-open] .caption {
+  opacity: 1;
+  transition: opacity 300ms 200ms;
+}
+.title {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  padding-bottom: 0.08em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.title[data-long] {
+  font-size: 22px;
+}
+.meta {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.meta span {
+  display: block;
+}
+.credits {
+  display: none;
+}
+.songs {
+  columns: 2;
+  column-gap: 12px;
+  margin-top: 12px;
+}
+.songs button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #a6a6a6;
+}
+.songs button[aria-current] {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Dealt out like cards when the wall comes into view. */
+:global(html[data-js]) .wall:not([data-in]) .plate {
+  transform: translateY(calc(var(--at) + var(--i) * 28px));
+}
+
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .wall {
+    --strip: 64px;
+    --frame: 68cqw;
+    --words: 124px;
+  }
+  .wall[data-album] {
+    --words: calc(126px + var(--threes) * 44px);
+  }
+  .songs {
+    columns: 3;
+  }
+  .title {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 600px) and (min-aspect-ratio: 1/1) {
+  .wall {
+    --open: min(62cqw, 72svh * 4 / 3);
+    --strip: calc((100cqw - var(--open)) / max(var(--n) - 1, 1));
+    --frame: calc(var(--open) * 0.75);
+    display: grid;
+    height: auto;
+    padding-top: var(--frame);
+    touch-action: pan-y;
+    transition: none;
+  }
+  .wall[data-album] {
+    --words: 0px;
+  }
+  .plate {
+    position: static;
+    display: contents;
+  }
+  .frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--open);
+    border: 0;
+    box-shadow: -2px 0 0 var(--ink);
+    transform: translateX(var(--at));
+    transition: transform 700ms var(--out);
+  }
+  .frame img {
+    transform: translateX(calc((var(--strip) - var(--open)) / 2));
+    transition: transform 700ms var(--out);
+  }
+  .tab {
+    display: none;
+  }
+  .play {
+    left: 20px;
+    bottom: 20px;
+  }
+  /* All captions share one cell, so the page does not move when another plate opens. */
+  .caption {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px var(--gap);
+    align-items: start;
+    padding-top: 28px;
+    visibility: hidden;
+  }
+  .plate[data-open] .caption {
+    visibility: visible;
+  }
+  .title {
+    font-size: clamp(40px, 5vw, 76px);
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .title[data-long] {
+    font-size: clamp(28px, 3.2vw, 48px);
+  }
+  .meta {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .credits {
+    display: block;
+    columns: 2;
+    column-gap: var(--gap);
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+    color: #a6a6a6;
+  }
+  .credits li {
+    break-inside: avoid;
+  }
+  .songs {
+    columns: 3;
+    margin-top: 0;
+  }
+  .songs button {
+    min-height: 32px;
+  }
+  .box[data-lone] .wall {
+    --open: min(72cqw, 72svh * 4 / 3);
+  }
+  :global(html[data-js]) .wall:not([data-in]) .plate {
+    transform: none;
+  }
+  :global(html[data-js]) .wall:not([data-in]) .frame {
+    transform: translateX(calc(var(--at) + var(--i) * 5cqw));
+  }
+}
+@media (hover: hover) {
+  .songs button:hover {
+    color: var(--white);
+  }
+}
+@media (hover: none) and (min-width: 600px) and (min-aspect-ratio: 1/1) {
+  .songs button {
+    min-height: 44px;
+  }
+}

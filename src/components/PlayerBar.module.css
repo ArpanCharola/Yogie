@@ -22,6 +22,8 @@
   height: 48px;
 }
 .play,
+.previous,
+.next,
 .close {
   position: relative;
   display: grid;
@@ -116,7 +118,7 @@
 }
 @media (min-width: 768px) {
   .bar {
-    grid-template-columns: 48px 44px minmax(140px, 1.1fr) minmax(120px, 2fr) auto auto 44px;
+    grid-template-columns: 48px repeat(3, 44px) minmax(120px, 1.1fr) minmax(90px, 2fr) auto auto 44px;
     column-gap: 16px;
     height: 64px;
     padding: 0 16px 0 var(--margin);
@@ -139,6 +141,9 @@
     grid-column: auto;
     gap: 20px;
   }
+  .bar > :is(.previous, .play) {
+    margin-right: -14px;
+  }
   .stores a {
     min-height: 44px;
   }
@@ -147,19 +152,24 @@
   }
 }
 @media (max-width: 767px) {
+  .bar {
+    grid-template-columns: 48px minmax(0, 1fr) repeat(3, 44px);
+    column-gap: 4px;
+    padding-inline: 16px 8px;
+  }
   .bar > .text {
     order: 1;
+    padding-left: 8px;
   }
-  .bar > .play {
+  .bar > :is(.previous, .play, .next) {
     order: 2;
   }
-  .bar > .close {
-    order: 3;
-  }
   .bar > .stores {
-    order: 4;
+    order: 3;
+    grid-column: 1 / -2;
   }
-  .bar {
-    grid-template-columns: 48px minmax(0, 1fr) 44px 44px;
+  .bar > .close {
+    order: 4;
+    height: 36px;
   }
 }

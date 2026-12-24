@@ -1,52 +1,85 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Reel } from "@/content/types";
 import { EmbedOverlay } from "./EmbedOverlay";
+import { Mark } from "./Mark";
 import s from "./Reels.module.css";
 
 const poster = (code: string, w: 360 | 720) => `/img/reel/${code}-${w}.webp`;
+const DRAG_PX = 6;
 
+/** The reels are the pages of a CD booklet folded like a concertina, which opens as the page scrolls. */
 export function Reels({ reels, profile }: { reels: Reel[]; profile: string }) {
   const [open, setOpen] = useState<number | null>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+
+  const down = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button === 0) drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, moved: false };
+  };
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || e.buttons === 0) return;
+    const by = e.clientX - d.x;
+    if (!d.moved && Math.abs(by) < DRAG_PX) return;
+    if (!d.moved) e.currentTarget.setPointerCapture(e.pointerId);
+    d.moved = true;
+    e.currentTarget.scrollLeft = d.left - by;
+  };
+
   return (
-    <section id="reels" className="section" data-tone="paper" aria-labelledby="reels-title">
+    <section id="reels" className={`${s.section} section`} data-tone="paper" aria-labelledby="reels-title">
       <div className="wrap">
-        <div className={s.top}>
-          <h2 id="reels-title" className="heading">
-            Reels
-          </h2>
-          <p className={s.helper}>
-            The latest ten from Instagram.{" "}
-            <a className="link ui" href={profile} target="_blank" rel="noreferrer">
-              @yogiemusic
-            </a>
-          </p>
-        </div>
+        <h2 id="reels-title" className={`${s.heading} heading`}>
+          Reels
+        </h2>
       </div>
-      <ol className={s.sheet}>
-        {reels.map((r, i) => (
-          <li key={r.code} className={s.cell} data-reveal="rise" style={{ "--i": i } as React.CSSProperties}>
-            <button type="button" className={s.frame} onClick={() => setOpen(i)} aria-label={`Open reel ${i + 1}, ${r.dateLabel}${r.caption ? `: ${r.caption}` : ""}`}>
-              <img
-                src={poster(r.code, 720)}
-                srcSet={`${poster(r.code, 360)} 360w, ${poster(r.code, 720)} 720w`}
-                sizes="(min-width: 1200px) 19vw, (min-width: 768px) 28vw, 66vw"
-                alt=""
-                loading="lazy"
-                data-wide={r.wide || undefined}
-              />
-              <svg className={s.ring} viewBox="0 0 100 178" preserveAspectRatio="none" aria-hidden="true">
-                <path pathLength="1" d="M52 7C20 5 5 36 6 88c1 54 16 84 46 83 32-1 43-36 42-86C93 36 76 4 40 11" />
-              </svg>
-            </button>
-            <div className={s.edge}>
-              <span className="num">{i + 1}</span>
-              <span>{r.dateLabel}</span>
-            </div>
-            {r.caption && <p className={s.caption}>{r.caption}</p>}
+      <div
+        className={s.table}
+        onPointerDown={down}
+        onPointerMove={move}
+        // A drag ends in a click on whatever lies under the pointer.
+        onClickCapture={(e) => {
+          if (drag.current?.moved && e.detail > 0) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          drag.current = null;
+        }}
+      >
+        <ol className={s.booklet} data-fold="">
+          <li className={s.leaf} style={{ "--i": 0 } as CSSProperties}>
+            <a className={`${s.page} ${s.front}`} href={profile} target="_blank" rel="noreferrer" draggable={false}>
+              <Mark className={s.mark} />
+              <span>
+                The latest ten from Instagram.
+                <b>@yogiemusic</b>
+              </span>
+            </a>
           </li>
-        ))}
-      </ol>
+          {reels.map((r, i) => (
+            <li key={r.code} className={s.leaf} style={{ "--i": i + 1 } as CSSProperties}>
+              <button type="button" className={s.page} onClick={() => setOpen(i)} aria-label={`Open reel ${i + 1}, ${r.dateLabel}${r.caption ? `: ${r.caption}` : ""}`}>
+                <span className={s.picture}>
+                  <img
+                    src={poster(r.code, 720)}
+                    srcSet={`${poster(r.code, 360)} 360w, ${poster(r.code, 720)} 720w`}
+                    sizes="(min-width: 768px) 340px, 64vw"
+                    alt=""
+                    loading="lazy"
+                    draggable={false}
+                    data-wide={r.wide || undefined}
+                  />
+                </span>
+                <span className={s.foot}>
+                  <b className="num">{i + 1}</b>
+                  <span className={s.caption}>{r.caption}</span>
+                  <span className={s.date}>{r.dateLabel}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
       <EmbedOverlay
         service="Instagram"
         noun="reel"

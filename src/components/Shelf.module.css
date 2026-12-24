@@ -1,0 +1,223 @@
+/*
+ * --s is one millimetre on the shelf. The 3D stage reads the boxes of the spines, so layout lives only
+ * here. On tall screens cases lie flat and are drawn thicker than life: every row is a 44 px target.
+ */
+.shelf {
+  --s: calc((100vw - 2 * var(--margin) - 8px) / 125);
+  position: relative;
+  padding: calc(var(--header) + 4px) var(--margin) calc(40px + var(--player));
+}
+.top {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 8px;
+  transition: opacity 250ms;
+}
+.title {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  white-space: nowrap;
+}
+.info p {
+  color: #a6a6a6;
+}
+.mouseOnly,
+.order {
+  display: none;
+}
+.spines {
+  position: relative;
+  width: calc(125 * var(--s));
+  margin: 0 auto;
+}
+.spines li {
+  height: 48px;
+}
+.spines li:nth-child(even) {
+  transform: translateX(4px);
+}
+.spines li:nth-child(odd) {
+  transform: translateX(-4px);
+}
+.spine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding: 5px 12px 5px 5px;
+  background: var(--paper-tone);
+  color: var(--ink-tone);
+  box-shadow: inset 0 0 0 1px #6a6a6a;
+  white-space: nowrap;
+}
+.spine img {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  filter: grayscale(1);
+}
+.spineTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spineTitle[data-long] {
+  font-size: 15px;
+}
+.spineArtist,
+.spineYear {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+}
+.shelf[data-drawn] .spine {
+  background: transparent;
+  box-shadow: none;
+}
+.shelf[data-drawn] .spine > * {
+  opacity: 0;
+}
+.spine:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.shelf[data-away] .top,
+.shelf[data-away] .spines::after,
+.shelf[data-away]:not([data-drawn]) .spines {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mouseOnly {
+    display: inline;
+  }
+  .touchOnly {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .order {
+    display: inline;
+  }
+}
+
+/* Wide screens stand the cases up. */
+@media (min-width: 600px) and (min-aspect-ratio: 1/1) {
+  .shelf {
+    --s: min(calc((100vw - 2 * var(--margin)) / 261.2), calc((100svh - 250px - var(--player)) / 125));
+    height: 100svh;
+    min-height: 420px;
+    padding-top: calc(var(--header) + 8px);
+  }
+  .top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    height: 96px;
+  }
+  .title {
+    font-size: 88px;
+    line-height: 84px;
+    margin-left: -0.04em;
+  }
+  .title[data-long] {
+    font-size: 56px;
+  }
+  .info {
+    display: grid;
+    justify-items: end;
+    gap: 0;
+  }
+  .spines {
+    position: absolute;
+    left: var(--margin);
+    bottom: calc(48px + var(--player));
+    display: flex;
+    gap: calc(1 * var(--s));
+    width: auto;
+    margin: 0;
+  }
+  .spines::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: calc(100vw - 2 * var(--margin));
+    height: 1px;
+    background: #a6a6a6;
+    transition: opacity 250ms;
+  }
+  .spines li,
+  .spines li:nth-child(n) {
+    height: auto;
+    transform: none;
+  }
+  .spine {
+    writing-mode: vertical-rl;
+    width: calc(10.4 * var(--s));
+    height: calc(125 * var(--s));
+    gap: calc(3 * var(--s));
+    padding: calc(1.2 * var(--s)) calc(1.2 * var(--s)) calc(3 * var(--s));
+  }
+  .spine img {
+    width: 100%;
+    height: auto;
+  }
+  .spineTitle {
+    font-size: calc(6 * var(--s));
+  }
+  .spineTitle[data-long] {
+    font-size: calc(4.6 * var(--s));
+  }
+  .spineArtist,
+  .spineYear {
+    font-size: calc(3.7 * var(--s));
+  }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .shelf {
+    padding-top: calc(var(--header) + 24px);
+  }
+  .top {
+    margin-bottom: 20px;
+  }
+  .title {
+    font-size: 72px;
+    line-height: 72px;
+  }
+  .title[data-long] {
+    font-size: 48px;
+  }
+  .spines li {
+    height: 56px;
+  }
+  .spine {
+    height: 53px;
+  }
+  .spineTitle,
+  .spineTitle[data-long] {
+    font-size: 25px;
+  }
+  .spineArtist,
+  .spineYear {
+    font-size: 15px;
+  }
+}

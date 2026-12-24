@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Catalog } from "@/content/types";
+import { lockScroll } from "@/lib/scroll";
 import { Mark } from "./Mark";
 import s from "./Header.module.css";
 
@@ -15,22 +16,44 @@ const NAV = [
 
 export function Header({ links }: { links: Catalog["links"] }) {
   const path = usePathname();
-  const dialog = useRef<HTMLDialogElement>(null);
+  const menu = useRef<HTMLDialogElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const hide = () => setOpen(false);
 
-  const show = () => {
-    dialog.current?.showModal();
-    setOpen(true);
-  };
-  const hide = () => dialog.current?.close();
-
-  // Leaving phone width with the menu open would otherwise strand a modal nobody can see.
+  // Not showModal(): that would also switch off the player bar, which has to keep working here.
   useEffect(() => {
+    const el = menu.current;
+    const button = toggle.current;
+    if (!open || !el) return;
+    el.show();
+    const unlock = lockScroll();
+    const behind = document.querySelectorAll("main, footer");
+    behind.forEach((b) => b.toggleAttribute("inert", true));
     const wide = window.matchMedia("(min-width: 768px)");
-    const close = () => wide.matches && dialog.current?.close();
-    wide.addEventListener("change", close);
-    return () => wide.removeEventListener("change", close);
-  }, []);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab") return;
+      const stops = [...document.querySelectorAll<HTMLElement>("dialog[open] :is(a, button), [data-player-bar] :is(a, button, [tabindex='0'])")];
+      const last = stops.length - 1;
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      if (at > 0 && at < last) return;
+      if (at === 0 && !e.shiftKey) return;
+      if (at === last && e.shiftKey) return;
+      e.preventDefault();
+      stops[e.shiftKey ? last : 0]?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", hide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", hide);
+      behind.forEach((b) => b.toggleAttribute("inert", false));
+      unlock();
+      el.close();
+      button?.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   return (
     <header className={s.header} data-site-header="">
@@ -47,10 +70,10 @@ export function Header({ links }: { links: Catalog["links"] }) {
           </Link>
         ))}
       </nav>
-      <button type="button" className={`${s.toggle} ui`} aria-expanded={open} onClick={show}>
+      <button ref={toggle} type="button" className={`${s.toggle} ui`} aria-expanded={open} onClick={() => setOpen(true)}>
         Menu
       </button>
-      <dialog ref={dialog} className={s.menu} aria-label="Menu" onClose={() => setOpen(false)} data-lenis-prevent="">
+      <dialog ref={menu} className={s.menu} aria-label="Menu">
         <div className={s.menuTop}>
           <Mark className={s.mark} />
           <button type="button" className={`${s.toggle} ui`} onClick={hide}>

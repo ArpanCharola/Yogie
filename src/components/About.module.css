@@ -1,86 +1,147 @@
-/* The black jacket runs off the right edge and into the black footer below. */
 .section {
-  margin-top: -1px;
-  padding-block: 0;
+  padding-block: clamp(48px, 7vw, 112px);
   overflow: clip;
 }
-.layout {
+.inlay {
+  --flap: 24px;
+  --fold: 0deg;
   display: grid;
-  gap: 48px var(--gap);
+  grid-template-columns: var(--flap) minmax(0, 1fr) var(--flap);
+  max-width: 1320px;
+  margin-inline: auto;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
 }
-.photo {
-  max-width: 600px;
-  margin-right: calc(-1 * var(--margin));
-  margin-left: auto;
-  align-self: end;
+:global(html[data-view="3d"]) .inlay {
+  --fold: calc(26deg + (1 - var(--f, 1)) * 62deg);
 }
-.photo img {
-  width: 100%;
-  height: auto;
-  margin-bottom: -1px;
-  mix-blend-mode: multiply;
-  filter: brightness(1.22) contrast(1.12);
+/* The two spines are printed on the same sheet and folded back along the edges of the card. */
+.spine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 16px;
+  writing-mode: vertical-rl;
+  background: linear-gradient(to left, #b4b4b4, #dcdcdc);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  transform-origin: right;
+  transform: rotateY(calc(-1 * var(--fold)));
+}
+.spine:last-child {
+  background: linear-gradient(to right, #a6a6a6, #cfcfcf);
+  transform-origin: left;
+  transform: rotateY(var(--fold));
+}
+.spine b {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 0;
+  overflow: hidden;
 }
 .text {
-  display: grid;
-  gap: 20px;
+  position: relative;
+  z-index: 1;
 }
 .lead {
   margin-top: 24px;
-  font-size: 26px;
-  line-height: 31px;
+  font-size: 23px;
+  line-height: 28px;
   font-weight: 500;
   letter-spacing: -0.03em;
   text-wrap: pretty;
 }
+.more {
+  margin-block: 16px 4px;
+}
 .links {
-  margin-top: 24px;
-  border-bottom: 1px solid var(--ink);
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
 }
 .links a {
-  position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.1em 1fr;
   align-items: center;
-  min-height: 72px;
-  border-top: 1px solid var(--ink);
-  font-size: clamp(34px, 4vw, 60px);
+  min-height: 48px;
+  font-size: 32px;
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.055em;
-  transition:
-    padding 450ms var(--out),
-    background-color 200ms,
-    color 200ms;
+  transition: transform 450ms var(--out);
+}
+.links span {
+  color: #767676;
+}
+.photo {
+  width: calc(100% + 32px);
+  max-width: none;
+  height: auto;
+  margin: 8px -16px -1px;
+  mix-blend-mode: multiply;
+  filter: brightness(1.22) contrast(1.12);
 }
 @media (hover: hover) {
   .links a:hover {
-    padding-left: 20px;
-    background: var(--ink);
-    color: var(--paper);
+    transform: translateX(12px);
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+  }
+  .links a:hover span {
+    color: var(--ink);
   }
 }
 @media (min-width: 768px) {
-  .layout {
-    grid-template-columns: 5fr 4fr;
+  .inlay {
+    --flap: clamp(36px, 4vw, 60px);
+  }
+  .spine {
+    padding-block: 28px;
+    font-size: 15px;
+  }
+  .spine b {
+    font-size: clamp(24px, 2.6vw, 38px);
+  }
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: space-between;
+    min-height: min(84svh, 60vw + 60px, 860px);
+    padding: clamp(24px, 3vw, 48px);
+    padding-bottom: clamp(20px, 2.4vw, 36px);
   }
   .text {
-    padding-bottom: var(--section);
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
   }
-}
-@media (min-width: 1200px) {
-  .layout {
-    grid-template-columns: 7fr 5fr;
-  }
-  .text {
-    max-width: 700px;
+  .text > * {
+    grid-column: 1;
   }
   .lead {
-    font-size: 36px;
-    line-height: 41px;
+    font-size: clamp(22px, 2.3vw, 32px);
+    line-height: 1.16;
   }
-}
-@media (min-width: 1681px) {
+  .links a {
+    font-size: clamp(32px, 3.6vw, 52px);
+    min-height: 1.12em;
+  }
   .photo {
-    mask: linear-gradient(to left, transparent, #000 25%);
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    width: min(58%, 720px);
+    margin: 0;
   }
 }

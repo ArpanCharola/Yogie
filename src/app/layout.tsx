@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PlayerBar } from "@/components/PlayerBar";
+import { StageCanvas } from "@/components/StageCanvas";
 import { SiteEffects } from "@/components/SiteEffects";
 import { catalog } from "@/content";
 import { SITE_URL } from "@/lib/site";
@@ -10,6 +11,9 @@ import { VIEW_MODE_SCRIPT } from "@/lib/view-mode";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+
+const [release] = catalog.releases;
+const newest = { release: { slug: release.slug, title: release.title }, track: release.tracks[0] };
 
 const description =
   "Yogie is a rapper, composer and songwriter from Mumbai. Take the CDs off the shelf, turn a disc and hear the song move.";
@@ -39,7 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>
           {children}
         </main>
-        <Footer links={catalog.links} />
+        <Footer links={catalog.links} newest={newest} />
+        <StageCanvas />
         <PlayerBar />
         <SiteEffects />
       </body>

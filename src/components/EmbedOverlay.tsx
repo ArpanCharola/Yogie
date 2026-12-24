@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { player } from "@/lib/player";
+import { videoStore } from "@/lib/video-store";
 import s from "./EmbedOverlay.module.css";
 
 export type EmbedItem = { id: string; label: string; src: string; url: string; poster: string };
@@ -25,6 +26,7 @@ export function EmbedOverlay({ items, index, service, noun, onIndex }: EmbedOver
     if (!d) return;
     if (open && !d.open) {
       player.pause();
+      videoStore.stop();
       d.showModal();
     } else if (!open && d.open) d.close();
   }, [open]);
@@ -58,6 +60,10 @@ export function EmbedOverlay({ items, index, service, noun, onIndex }: EmbedOver
       aria-label={item?.label ?? noun}
       data-lenis-prevent=""
       onClose={() => onIndex(null)}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") step(1);
+        else if (e.key === "ArrowLeft") step(-1);
+      }}
       onClick={(e) => e.target === e.currentTarget && onIndex(null)}
     >
       {item && (

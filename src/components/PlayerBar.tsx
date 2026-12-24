@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePlayer } from "@/lib/hooks";
 import { player } from "@/lib/player";
 import { Cover } from "./Cover";
-import { CloseIcon, PauseIcon, PlayIcon } from "./icons";
+import { CloseIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon } from "./icons";
 import { PlayTime, TickRuler } from "./TickRuler";
 import s from "./PlayerBar.module.css";
 
@@ -31,12 +31,18 @@ export function PlayerBar() {
         {live}
       </p>
       {loaded && (
-        <section className={s.bar} aria-label="Player">
+        <section className={s.bar} data-player-bar="" aria-label="Player">
           <div className={s.cover}>
             <Cover slug={loaded.release.slug} title={loaded.release.title} sizes="48px" held eager decorative />
           </div>
+          <button type="button" className={s.previous} aria-label="Previous song" onClick={() => void player.step(-1)}>
+            <PreviousIcon />
+          </button>
           <button type="button" className={s.play} data-loading={status === "loading" || undefined} aria-label={busy ? "Pause" : "Play"} onClick={() => player.toggle(loaded)} disabled={failed}>
             {busy ? <PauseIcon size={18} /> : <PlayIcon size={18} />}
+          </button>
+          <button type="button" className={s.next} aria-label="Next song" onClick={() => void player.step(1)}>
+            <NextIcon />
           </button>
           <div className={s.text}>
             <Link href={`/music/${loaded.release.slug}`} className={s.title} lang="hi-Latn">
@@ -44,8 +50,8 @@ export function PlayerBar() {
             </Link>
             <span className={s.artists}>{failed ? "Preview unavailable. Listen on Spotify." : `Preview. ${loaded.track.artists}`}</span>
           </div>
-          <TickRuler title={loaded.track.title} duration={duration} moving={status === "playing"} />
-          <PlayTime duration={duration} moving={status === "playing"} />
+          <TickRuler title={loaded.track.title} duration={duration} moving={busy} />
+          <PlayTime duration={duration} moving={busy} />
           <div className={s.stores}>
             <a href={loaded.track.spotify} target="_blank" rel="noreferrer">
               Spotify

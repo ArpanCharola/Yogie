@@ -5,32 +5,52 @@ import type { Release } from "@/content/types";
 import { plural } from "@/lib/format";
 import { useIsLoadedRelease, usePlayer } from "@/lib/hooks";
 import { player } from "@/lib/player";
+import { stageHost, useStage } from "@/lib/stage-host";
+import { useViewMode } from "@/lib/view-mode";
 import type { CdAnchor } from "@/three/cd-stage";
 import { CdObject } from "./CdObject";
 import { CopyLink } from "./CopyLink";
 import { Title } from "./Title";
 import { TrackList } from "./TrackRow";
-import { useCdStage } from "./useCdStage";
 import s from "./ReleaseStage.module.css";
 
-export function ReleaseStage({ release }: { release: Release }) {
+type ReleaseStageProps = {
+  release: Release;
+  /** Place on the shelf, or -1, and how many releases stand there. */
+  place: number;
+  count: number;
+};
+
+/** Where the last release page was on the shelf, to know which way the CDs move. */
+let lastPlace = -1;
+
+export function ReleaseStage({ release, place, count }: ReleaseStageProps) {
   const [index, setIndex] = useState(0);
   const [time, setTime] = useState<string | null>(null);
+  const [covered, setCovered] = useState(() => stageHost.get()?.hasCd ?? false);
   const root = useRef<HTMLDivElement>(null);
-  const host = useRef<HTMLDivElement>(null);
   const cd = useRef<CdAnchor>(null);
+  const stage = useStage();
+  const flat = useViewMode() === "flat";
   const { loaded } = usePlayer();
   const isLoaded = useIsLoadedRelease(release.slug);
   const playingIndex = isLoaded ? release.tracks.findIndex((t) => t.id === loaded?.track.id) : -1;
   const track = release.tracks[playingIndex >= 0 ? playingIndex : index];
+  const firstTrack = useRef(track);
 
-  const { getStage, ready } = useCdStage({
-    root, host, hero: cd, releases: [release], release, track,
-    onState: () => undefined,
-    // Arrival is the moment the cover is first held: it opens and gains its colour together.
-    onReady: (st) => st.setColour(true),
-  });
-  useEffect(() => getStage()?.setTrack(track), [getStage, track, ready]);
+  useEffect(() => {
+    if (flat || !root.current || !cd.current) return;
+    const wrapped = Math.abs(place - lastPlace) === count - 1;
+    const from = place > lastPlace !== wrapped ? 1 : -1;
+    lastPlace = place;
+    return stageHost.show({
+      kind: "release", cd: cd.current, release, track: firstTrack.current, index: place, from, sticky: root.current,
+      onCd: () => setCovered(true),
+    });
+  }, [flat, release, place, count]);
+  useEffect(() => {
+    if (stage?.slugs[0] === release.slug) stage.setTrack(track);
+  }, [stage, release, track]);
 
   const choose = useCallback((id: string) => setIndex(release.tracks.findIndex((t) => t.id === id)), [release]);
 
@@ -39,9 +59,8 @@ export function ReleaseStage({ release }: { release: Release }) {
       <div className={s.visual}>
         <div ref={root} className={s.stage}>
           <div className={s.cd}>
-            <CdObject ref={cd} release={release} track={track} covered={ready} held interactive onScrub={setTime} />
+            <CdObject ref={cd} release={release} track={track} covered={covered && !flat} held interactive onScrub={setTime} />
           </div>
-          <div ref={host} className={s.canvas} />
         </div>
       </div>
       <div className={s.text}>

@@ -1,11 +1,12 @@
 import {
   BufferAttribute, BufferGeometry, DataTexture, DoubleSide, Euler, Group, Matrix4, Mesh, PlaneGeometry, Quaternion,
-  RingGeometry, ShaderMaterial, Vector3, type Texture,
+  RingGeometry, ShaderMaterial, Vector2, Vector3, type Texture,
 } from "three";
 import {
   BASIC_VERTEX, COVER_FRAGMENT, DISC_FRAGMENT, DISC_VERTEX, LID_FRAGMENT, SPINE_FRAGMENT, TICKS_FRAGMENT,
   TRAY_FRAGMENT, WALL_FRAGMENT, WALL_VERTEX,
 } from "./shaders";
+import type { SpineAtlas } from "./prints";
 
 /** Everything is modelled in millimetres; the case group is scaled to CSS pixels. */
 export const CASE = { width: 142, height: 125, depth: 10.4 };
@@ -18,6 +19,8 @@ const LID_OPEN = (-112 * Math.PI) / 180;
 /** Where the case is and how far each moving part has travelled. GSAP tweens these numbers. */
 export type CdPose = {
   x: number; y: number; z: number; scale: number;
+  /** Stretches the depth of the case, so a spine can fill a row that is tall enough for a thumb. */
+  fat: number;
   rx: number; ry: number; rz: number;
   /** Held disc centre relative to the case centre, in mm. */
   discX: number; discY: number;
@@ -103,7 +106,7 @@ export class CdModel {
   private readonly inverse = new Matrix4();
   private readonly v = { seat: new Vector3(), lift: new Vector3(), held: new Vector3(), side: new Vector3(), back: new Vector3(), at: new Vector3() };
 
-  constructor(atlas: Texture | null) {
+  constructor() {
     const keep = <T extends { dispose(): void }>(d: T) => {
       this.disposables.push(d);
       return d;
@@ -118,7 +121,7 @@ export class CdModel {
       uniforms: { uMap: { value: this.empty }, uColour: { value: 0 }, uHasMap: { value: 0 }, uShadow: { value: new Vector3() } },
     }));
     this.spine = keep(new ShaderMaterial({
-      vertexShader: BASIC_VERTEX, fragmentShader: SPINE_FRAGMENT, uniforms: { uAtlas: { value: atlas ?? this.empty }, uIndex: { value: 0 } },
+      vertexShader: BASIC_VERTEX, fragmentShader: SPINE_FRAGMENT, uniforms: { uAtlas: { value: this.empty }, uGrid: { value: new Vector2(1, 1) }, uIndex: { value: 0 }, uBlank: { value: 0 } },
     }));
     this.discMat = keep(new ShaderMaterial({
       vertexShader: DISC_VERTEX, fragmentShader: DISC_FRAGMENT, side: DoubleSide, transparent: true, premultipliedAlpha: true,
@@ -156,11 +159,14 @@ export class CdModel {
     this.root.add(this.box, this.disc);
   }
 
-  setAtlas(atlas: Texture) {
-    this.spine.uniforms.uAtlas.value = atlas;
-  }
-  setSpine(index: number) {
+  setSpine({ map, cols, rows }: SpineAtlas, index: number) {
+    this.spine.uniforms.uAtlas.value = map;
+    (this.spine.uniforms.uGrid.value as Vector2).set(cols, rows);
     this.spine.uniforms.uIndex.value = index;
+  }
+  /** 0 is the printed spine, 1 a plain white bar. */
+  set blank(v: number) {
+    this.spine.uniforms.uBlank.value = v;
   }
   setCover(map: Texture | null) {
     this.coverMap?.dispose();
@@ -198,7 +204,7 @@ export class CdModel {
     const s = pose.scale;
     box.position.set(pose.x, pose.y, pose.z);
     box.rotation.set(pose.rx + tilt.x, pose.ry + tilt.y, pose.rz, "ZYX");
-    box.scale.setScalar(s);
+    box.scale.set(s, s, s * pose.fat);
     this.lid.rotation.y = LID_OPEN * pose.lid;
     box.updateMatrixWorld(true);
 

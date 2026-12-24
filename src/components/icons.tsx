@@ -17,3 +17,15 @@ export const CloseIcon = ({ size = 16 }: IconProps) => (
     <path d="M2.5 2.5l11 11M13.5 2.5l-11 11" />
   </svg>
 );
+
+export const PreviousIcon = ({ size = 16 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path d="M2 2h2.4v12H2zM14 2v12L5 8z" />
+  </svg>
+);
+
+export const NextIcon = ({ size = 16 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path d="M11.6 2H14v12h-2.4zM2 2v12l9-6z" />
+  </svg>
+);

@@ -1,0 +1,35 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+}
+.stage[data-on] {
+  background: var(--ink);
+}
+.stage iframe {
+  width: 100%;
+  max-height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity 250ms;
+}
+.stage[data-on] iframe {
+  opacity: 1;
+}
+.loading {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+}
+.failed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--white);
+}

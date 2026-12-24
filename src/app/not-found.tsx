@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./not-found.module.css";
+
+export const metadata: Metadata = { title: "Not on this shelf. Yogie", description: "There is no page at this address.", robots: { index: false } };
 
 export default function NotFound() {
   return (

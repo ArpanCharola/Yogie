@@ -1,8 +1,8 @@
 /* One millimetre of the real object is var(--mm). The parent sets it; 3D and flat views share it. */
 .cd {
   position: relative;
-  width: calc(142 * var(--mm));
-  height: calc(190 * var(--mm));
+  width: calc(226 * var(--mm));
+  height: calc(130 * var(--mm));
 }
 .case {
   position: absolute;
@@ -23,11 +23,13 @@
 }
 .disc {
   position: absolute;
-  left: calc(11 * var(--mm));
-  top: calc(70.5 * var(--mm));
+  left: calc(106 * var(--mm));
+  top: calc(8.5 * var(--mm));
   width: calc(120 * var(--mm));
   height: calc(120 * var(--mm));
   border-radius: 50%;
+  /* The corners of the turning print would otherwise make the page wider than a phone. */
+  overflow: clip;
   cursor: grab;
   touch-action: auto;
   user-select: none;
@@ -68,8 +70,10 @@
   position: absolute;
   white-space: nowrap;
   color: #a6a6a6;
-  top: calc(100% + 7 * var(--mm));
-  left: 11%;
+  top: calc(100% + 5 * var(--mm));
+  left: calc(106 * var(--mm));
+  width: calc(120 * var(--mm));
+  text-align: center;
 }
 .mouse {
   display: none;
@@ -80,21 +84,5 @@
   }
   .touch {
     display: none;
-  }
-}
-@media (min-width: 768px) {
-  .cd {
-    width: calc(226 * var(--mm));
-    height: calc(130 * var(--mm));
-  }
-  .disc {
-    left: calc(106 * var(--mm));
-    top: calc(8.5 * var(--mm));
-  }
-  .hint {
-    top: calc(100% + 9 * var(--mm));
-    left: calc(106 * var(--mm));
-    width: calc(120 * var(--mm));
-    text-align: center;
   }
 }

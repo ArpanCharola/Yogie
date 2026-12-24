@@ -1,0 +1,141 @@
+/* Beside the shelf when there is room; otherwise a sheet over the page (see SHEET in HeldCase.tsx). */
+.held {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 100svh;
+  visibility: hidden;
+  transition: visibility 0s 200ms;
+}
+.held[data-open] {
+  visibility: visible;
+  transition: none;
+}
+.cd {
+  --mm: min(calc((58vw - 72px) / 236), calc((100svh - 240px) / 134));
+  position: absolute;
+  z-index: 1;
+  left: 29%;
+  top: calc(50% - var(--player) / 2 + 12px);
+  transform: translate(-50%, -50%);
+}
+.held:not([data-arrived]) .cd :global(p) {
+  opacity: 0;
+}
+.close {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--header) + 12px);
+  right: var(--margin);
+  min-height: 44px;
+  padding-inline: 18px;
+  background: var(--ink);
+}
+.panel {
+  position: absolute;
+  inset: calc(var(--header) + 72px) 0 var(--player) 58.33%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--margin) 32px 0;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+}
+.panel > * {
+  flex: none;
+}
+.panel > :first-child {
+  margin-top: auto;
+}
+.panel > :last-child {
+  margin-bottom: auto;
+}
+.panel,
+.close {
+  opacity: 0;
+  transition: opacity 180ms;
+}
+.held[data-open] .close {
+  opacity: 1;
+}
+.panel > * {
+  transform: translateY(16px);
+  transition: transform 600ms var(--out);
+}
+.held[data-arrived] .panel {
+  opacity: 1;
+  transition-duration: 300ms;
+}
+.held[data-arrived] .panel > * {
+  transform: none;
+}
+.panel h3 {
+  font-size: clamp(34px, 5vw, 72px);
+}
+.panel h3[data-long] {
+  font-size: clamp(28px, 3.4vw, 48px);
+}
+.by {
+  margin-top: 10px;
+  font-weight: 600;
+}
+.tracks {
+  margin-top: 16px;
+}
+.more {
+  align-self: flex-start;
+  margin-top: 24px;
+}
+:global(html[data-view="flat"]) .held {
+  background: var(--ink);
+}
+
+@media (max-width: 1023px), (max-height: 520px) {
+  .held {
+    --mm: min(calc((100vw - 2 * var(--margin)) / 226), calc(36svh / 130));
+    position: fixed;
+    height: auto;
+    inset: 0;
+    background: transparent;
+    transition:
+      background 250ms,
+      visibility 0s 250ms;
+  }
+  .held[data-open] {
+    background: var(--ink);
+    transition: background 350ms 150ms;
+  }
+  .cd {
+    --mm: inherit;
+    left: 50%;
+    top: 74px;
+    transform: translateX(-50%);
+  }
+  .close {
+    top: 10px;
+  }
+  .panel {
+    inset: calc(74px + 130 * var(--mm) + 24px) 0 var(--player);
+    padding: 12px var(--margin) 32px;
+    overscroll-behavior: contain;
+  }
+  .panel > :first-child {
+    margin-top: 0;
+  }
+  :global(html[data-sheet] [data-site-header]) {
+    visibility: hidden;
+  }
+}
+@media (max-width: 1023px) and (min-aspect-ratio: 1/1), (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .held {
+    --mm: min(calc((50vw - 32px) / 226), calc((100svh - 120px - var(--player)) / 134));
+  }
+  .cd {
+    left: var(--margin);
+    top: 62px;
+    transform: none;
+  }
+  .panel {
+    inset: 62px 0 var(--player) 52%;
+    padding-top: 0;
+  }
+}

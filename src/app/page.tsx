@@ -2,7 +2,7 @@ import { About } from "@/components/About";
 import { HomeStage } from "@/components/HomeStage";
 import { HomeVideos } from "@/components/HomeVideos";
 import { Reels } from "@/components/Reels";
-import { catalog } from "@/content";
+import { catalog, toPlates } from "@/content";
 import { SITE_URL } from "@/lib/site";
 
 const { releases, videos, reels, links } = catalog;
@@ -23,7 +23,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HomeStage releases={releases} heroTrackId={heroTrack.id} />
-      <HomeVideos videos={videos.slice(0, 5)} total={videos.length} />
+      <HomeVideos plates={toPlates(videos).slice(0, 12)} total={videos.length} />
       <Reels reels={reels} profile={links.instagram} />
       <About links={links} />
     </>

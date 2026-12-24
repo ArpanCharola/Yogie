@@ -3,6 +3,8 @@ import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { player } from "@/lib/player";
+import { setLenis } from "@/lib/scroll";
+import { videoStore } from "@/lib/video-store";
 
 const isControl = (el: EventTarget | null) =>
   el instanceof Element && el.closest("a, button, input, textarea, select, summary, [role=slider], dialog") !== null;
@@ -15,13 +17,15 @@ export function SiteEffects() {
   // Smooth wheel scrolling. Touch keeps the native feel; reduced motion turns it off.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.12, anchors: true, stopInertiaOnNavigate: true });
+    const lenis = new Lenis({ lerp: 0.12, anchors: true, stopInertiaOnNavigate: true, allowNestedScroll: true });
+    setLenis(lenis);
     let frame = requestAnimationFrame(function loop(time) {
       lenis.raf(time);
       frame = requestAnimationFrame(loop);
     });
     return () => {
       cancelAnimationFrame(frame);
+      setLenis(null);
       lenis.destroy();
     };
   }, []);
@@ -40,10 +44,10 @@ export function SiteEffects() {
   useEffect(() => {
     if (lastPath.current !== path) {
       lastPath.current = path;
+      videoStore.stop();
       document.getElementById("main")?.animate([{ opacity: 0 }, { opacity: 1 }], 200);
     }
     const header = document.querySelector<HTMLElement>("[data-site-header]");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const reveal = new IntersectionObserver(
       (entries) => {
@@ -58,8 +62,7 @@ export function SiteEffects() {
     document.querySelectorAll("[data-reveal]:not([data-in])").forEach((el) => reveal.observe(el));
 
     const tones = [...document.querySelectorAll<HTMLElement>("[data-tone]")];
-    const ending = document.querySelector<HTMLElement>("[data-ending]");
-    const groups = ending ? [...ending.querySelectorAll("path")] : [];
+    const folds = [...document.querySelectorAll<HTMLElement>("[data-fold]")];
     const bigMark = document.querySelector("[data-big-mark] path");
     let last = window.scrollY;
     let frame = 0;
@@ -79,12 +82,10 @@ export function SiteEffects() {
         if (Math.abs(y - last) > 6) header.toggleAttribute("data-away", y > last && y > 120);
       }
       last = y;
-      if (ending && !reduced) {
-        // The four letters start apart and close up as the page ends, like cases pushed together.
-        const b = ending.getBoundingClientRect();
-        const shut = Math.min(1, Math.max(0, (vh - b.top) / b.height));
-        const gap = Math.pow(1 - shut, 1.5) * 26;
-        groups.forEach((g, i) => (g.style.transform = `translate(${(i * gap).toFixed(2)}px, ${((1 - shut) * (8 + i * 10)).toFixed(2)}px)`));
+      // Folded paper opens while it climbs from the bottom edge to the upper third of the window.
+      for (const el of folds) {
+        const { top, bottom } = el.getBoundingClientRect();
+        if (top < vh * 1.2 && bottom > -vh * 0.2) el.style.setProperty("--f", Math.min(1, Math.max(0, (vh - top) / (vh * 0.55))).toFixed(4));
       }
     };
     const queue = () => {

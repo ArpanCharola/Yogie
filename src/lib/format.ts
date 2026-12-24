@@ -9,3 +9,6 @@ export const coverSrc = (slug: string, width: 96 | 320 | 640 | 1024) => `/img/co
 
 export const coverSrcSet = (slug: string) =>
   ([96, 320, 640, 1024] as const).map((w) => `${coverSrc(slug, w)} ${w}w`).join(", ");
+
+/** Letters and digits only. Nobody types the dots in "kis.khet.ki.mooli". */
+export const fold = (text: string) => text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");

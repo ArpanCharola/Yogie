@@ -43,7 +43,7 @@ export default async function ReleasePage({ params }: PageProps<"/music/[slug]">
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section data-tone="ink">
-        <ReleaseStage release={release} />
+        <ReleaseStage release={release} place={catalog.releases.indexOf(release)} count={catalog.releases.length} />
       </section>
       <LinerNotes credits={release.credits} />
       <ReleaseVideos videos={getVideos(release.videoIds)} shorts={getVideos(release.shortIds)} />

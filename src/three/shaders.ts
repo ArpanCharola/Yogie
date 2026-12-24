@@ -281,13 +281,14 @@ export const TICKS_FRAGMENT = /* glsl */ `
   }
 `;
 
-/** One printed spine, cut from the atlas (two columns of twelve). Shared by the shelf and the open case. */
+/** One printed spine, cut from an atlas of uGrid columns and rows. Shared by the shelf and the open case. */
 const SPINE_SAMPLE = /* glsl */ `
   uniform sampler2D uAtlas;
+  uniform vec2 uGrid;
   vec3 spineInk(float index, vec2 along) {
-    float col = floor(index / 12.0);
-    float row = index - col * 12.0;
-    vec2 uv = vec2((along.x + col) * 0.5, 1.0 - (row + 1.0 - along.y) / 12.0);
+    float col = floor(index / uGrid.y);
+    float row = index - col * uGrid.y;
+    vec2 uv = vec2((along.x + col) / uGrid.x, 1.0 - (row + 1.0 - along.y) / uGrid.y);
     vec3 c = texture2D(uAtlas, uv).rgb;
     return vec3(dot(c, vec3(0.2126, 0.7152, 0.0722)));
   }
@@ -303,6 +304,7 @@ const SPINE_SAMPLE = /* glsl */ `
 
 export const SPINE_FRAGMENT = /* glsl */ `
   uniform float uIndex;
+  uniform float uBlank;
   ${VARYINGS}
   ${STUDIO}
   ${LINE}
@@ -310,7 +312,7 @@ export const SPINE_FRAGMENT = /* glsl */ `
   void main() {
     vec3 v = normalize(cameraPosition - vWorld);
     float light = studio(reflect(-v, normalize(vNormalW)));
-    gl_FragColor = vec4(min(spineFace(vUv, uIndex, light), 1.0), 1.0);
+    gl_FragColor = vec4(mix(min(spineFace(vUv, uIndex, light), 1.0), vec3(1.0), uBlank), 1.0);
   }
 `;
 
@@ -332,7 +334,6 @@ export const SHELF_VERTEX = /* glsl */ `
 `;
 
 export const SHELF_FRAGMENT = /* glsl */ `
-  uniform float uDim;
   uniform float uActive; // index under the pointer or focus, -1 for none
   uniform vec3 uLamp; // x, y in stage pixels and reach
   varying float vIndex;
@@ -360,6 +361,6 @@ export const SHELF_FRAGMENT = /* glsl */ `
     // A soft lamp follows the pointer along the shelf.
     vec2 off = (vWorld.xy - uLamp.xy) / uLamp.z;
     float lamp = 0.70 + 0.30 * exp(-dot(off, off));
-    gl_FragColor = vec4(min(c, 1.0) * uDim * lamp, 1.0);
+    gl_FragColor = vec4(min(c, 1.0) * lamp, 1.0);
   }
 `;
