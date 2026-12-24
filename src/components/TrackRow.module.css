@@ -1,0 +1,89 @@
+.list {
+  border-bottom: 1px solid var(--rule);
+}
+.row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 64px;
+  padding: 8px 12px 8px 8px;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  line-height: 20px;
+  transition:
+    background-color 200ms,
+    color 200ms;
+}
+.row[data-active] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.text {
+  display: grid;
+  min-width: 0;
+}
+.title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.explicit {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px currentColor;
+  vertical-align: 2px;
+}
+.artists {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.row[data-active] .artists,
+.row[data-active] .time {
+  color: inherit;
+}
+.time {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.stores {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.stores a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.failed {
+  width: 40px;
+  height: 40px;
+  margin-left: 2px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+}
+@media (hover: hover) {
+  .stores a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (max-width: 1199px) {
+  .row {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    padding-bottom: 0;
+  }
+  .stores {
+    grid-column: 2 / -1;
+    gap: 24px;
+  }
+}

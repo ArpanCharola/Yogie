@@ -1,0 +1,100 @@
+/* One millimetre of the real object is var(--mm). The parent sets it; 3D and flat views share it. */
+.cd {
+  position: relative;
+  width: calc(142 * var(--mm));
+  height: calc(190 * var(--mm));
+}
+.case {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(142 * var(--mm));
+  height: calc(125 * var(--mm));
+  padding: calc(2.5 * var(--mm)) calc(3 * var(--mm)) calc(2.5 * var(--mm)) calc(18 * var(--mm));
+  background: #141414;
+  box-shadow: inset 0 0 0 1px #6a6a6a;
+}
+.case::before {
+  content: "";
+  position: absolute;
+  inset: calc(3 * var(--mm)) auto calc(3 * var(--mm)) calc(3 * var(--mm));
+  width: calc(9 * var(--mm));
+  background: repeating-linear-gradient(#2b2b2b 0 1px, #0a0a0a 1px calc(2.1 * var(--mm)));
+}
+.disc {
+  position: absolute;
+  left: calc(11 * var(--mm));
+  top: calc(70.5 * var(--mm));
+  width: calc(120 * var(--mm));
+  height: calc(120 * var(--mm));
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cd[data-armed] .disc {
+  touch-action: none;
+}
+.disc[tabindex="-1"] {
+  outline: none;
+}
+.disc:active {
+  cursor: grabbing;
+}
+.metal,
+.print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  mask: radial-gradient(circle, transparent 12.5%, #000 12.8%);
+}
+.metal {
+  background:
+    radial-gradient(circle, #1c1c1c 36%, transparent 37%),
+    conic-gradient(from 20deg, #fff, #8a8a8a 25deg, #5a5a5a 80deg, #777 130deg, #fff 180deg, #8a8a8a 205deg, #5a5a5a 260deg, #777 310deg, #fff);
+}
+.case,
+.metal,
+.print {
+  transition: opacity 250ms;
+}
+.cd[data-covered] :is(.case, .metal, .print) {
+  opacity: 0;
+}
+.hint {
+  position: absolute;
+  white-space: nowrap;
+  color: #a6a6a6;
+  top: calc(100% + 7 * var(--mm));
+  left: 11%;
+}
+.mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mouse {
+    display: inline;
+  }
+  .touch {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .cd {
+    width: calc(226 * var(--mm));
+    height: calc(130 * var(--mm));
+  }
+  .disc {
+    left: calc(106 * var(--mm));
+    top: calc(8.5 * var(--mm));
+  }
+  .hint {
+    top: calc(100% + 9 * var(--mm));
+    left: calc(106 * var(--mm));
+    width: calc(120 * var(--mm));
+    text-align: center;
+  }
+}

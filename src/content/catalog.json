@@ -1,0 +1,2647 @@
+{
+ "releases": [
+  {
+   "slug": "it-only-takes-everything",
+   "title": "it.only.takes.everything",
+   "type": "EP",
+   "date": "2026-11-19",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 19 Nov 2026",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/1HMH6GVWGQo8kkI4pBuMfs",
+   "apple": "https://music.apple.com/in/album/kis-khet-ki-mooli/6829662099",
+   "tracks": [
+    {
+     "id": "4EKwKKkDX0g0Ck7ArFgRYc",
+     "title": "it.only.costs.everything",
+     "artists": "Yogie, Newway",
+     "explicit": true,
+     "durationMs": 122343,
+     "preview": "https://p.scdn.co/mp3-preview/691de8a43d6be3a9412d064c8601ade3255f50b1",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/a6/5e/97a65e7c-48e1-0862-5ad3-7cd5fc370636/mzaf_7994335215740174330.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/4EKwKKkDX0g0Ck7ArFgRYc",
+     "apple": "https://music.apple.com/in/album/it-only-costs-everything/6829662099?i=6829662100&uo=4"
+    },
+    {
+     "id": "4aiU15SefuW1f5T82mnt3w",
+     "title": "kis.khet.ki.mooli",
+     "artists": "Yogie, forgotmykeys",
+     "explicit": false,
+     "durationMs": 105000,
+     "preview": "https://p.scdn.co/mp3-preview/be6c4ef95ecca93fa4e072de6aba3b44f7670ebe",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/3f/25/d53f25ee-e730-bfbe-c96f-f257b1a2741f/mzaf_1339158002023543950.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/4aiU15SefuW1f5T82mnt3w",
+     "apple": "https://music.apple.com/in/album/kis-khet-ki-mooli/6829662099?i=6829662311&uo=4"
+    },
+    {
+     "id": "1UsV5GRT4Oqxm3GRXuIprx",
+     "title": "everything.good.everything.alright",
+     "artists": "Yogie, Newway",
+     "explicit": false,
+     "durationMs": 142148,
+     "preview": "https://p.scdn.co/mp3-preview/4ba7eef37605aec3284d39324647bfddb1403b77",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/8b/f9/c58bf975-040f-4f9d-1a7a-93ba5137a3b4/mzaf_16781830581194034781.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1UsV5GRT4Oqxm3GRXuIprx",
+     "apple": "https://music.apple.com/in/album/everything-good-everything-alright/6829662099?i=6829662312&uo=4"
+    },
+    {
+     "id": "27LsyEIumdGfRY0P2OIXny",
+     "title": "ain't.no.shit.freestyle",
+     "artists": "Yogie",
+     "explicit": true,
+     "durationMs": 84508,
+     "preview": "https://p.scdn.co/mp3-preview/47c027a0b4b8ab379e6dc5600a54f30bed9803eb",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/d8/15/06d815b4-5fac-d650-6344-7f0067cf3ac6/mzaf_4392464885831198555.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/27LsyEIumdGfRY0P2OIXny",
+     "apple": "https://music.apple.com/in/album/aint-no-shit-freestyle/6829662099?i=6829662313&uo=4"
+    },
+    {
+     "id": "4o2zWtru5gg9cWlwRThTt6",
+     "title": "tera.cheen.lega.sab",
+     "artists": "Yogie, Newway",
+     "explicit": false,
+     "durationMs": 101749,
+     "preview": "https://p.scdn.co/mp3-preview/eedc262a64b19f3ea08f8b7e4d2bf88a81bd5194",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/de/af/59deaf10-e0cb-e137-dc5e-48139fab44a7/mzaf_4231079003058976283.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/4o2zWtru5gg9cWlwRThTt6",
+     "apple": "https://music.apple.com/in/album/tera-cheen-lega-sab/6829662099?i=6829662314&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "kis.khet.ki.mooli",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by forgotmykeys",
+      "Mixed & Mastered by Torono",
+      "Directed by Yogie",
+      "Shot by Sanika Kurade",
+      "Edited by Yogie",
+      "Artwork by Sanika Kurade"
+     ]
+    },
+    {
+     "song": "everything.good.everything.alright",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by Newway",
+      "Visuals by Yogie",
+      "Artwork by Sanika Kurade"
+     ]
+    },
+    {
+     "song": "ain't.no.shit.freestyle",
+     "lines": [
+      "Written, Performed, Directed & Edited by Yogie",
+      "Shot by Sanika Kurade & Rahul Sam",
+      "Colour Grade - Abhishek Waje",
+      "Bike Stunts - Mayur Marathe & Sachin",
+      "Artwork by Sanika Kurade"
+     ]
+    },
+    {
+     "song": "tera.cheen.lega.sab",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by Newway",
+      "Directed by Yogie",
+      "Shot by Shantanu Wable",
+      "Photography - Sanika Kurade",
+      "Edit - Yogie",
+      "Colour Grade by Abhishek Waje",
+      "BTS by Sanika Kurade",
+      "Artwork by Sanika Kurade"
+     ]
+    }
+   ],
+   "videoIds": [
+    "tWkMN-yKbRQ",
+    "X5aFRnYcV3s",
+    "wcEJroGZDmk",
+    "VvzCCSextD8"
+   ],
+   "shortIds": [
+    "Irv5I-Pck9A",
+    "tniDJ_d0xEY",
+    "b8rN_XikCqw",
+    "2i0ZPiBpJus"
+   ]
+  },
+  {
+   "slug": "ain-t-no-shit-freestyle",
+   "title": "ain't.no.shit.freestyle",
+   "type": "Single",
+   "date": "2026-11-04",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 4 Nov 2026",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/7qci57Y5p67ZEI9lRwdDV5",
+   "apple": "https://music.apple.com/in/album/aint-no-shit-freestyle/6823667872",
+   "tracks": [
+    {
+     "id": "1UotDrQij3cvPUb1JVkPu7",
+     "title": "ain't.no.shit.freestyle",
+     "artists": "Yogie",
+     "explicit": true,
+     "durationMs": 84508,
+     "preview": "https://p.scdn.co/mp3-preview/34821f6b4ff73693d48613d8b2c52fd3f5eee2e2",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/e6/51/c0e65123-d6c9-9602-7d44-4eeaea310b03/mzaf_3717922467117063434.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1UotDrQij3cvPUb1JVkPu7",
+     "apple": "https://music.apple.com/in/album/aint-no-shit-freestyle/6823667872?i=6823667873&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "ain't.no.shit.freestyle",
+     "lines": [
+      "Written, Performed, Directed & Edited by Yogie",
+      "Shot by Sanika Kurade & Rahul Sam",
+      "Colour Grade - Abhishek Waje",
+      "Bike Stunts - Mayur Marathe & Sachin",
+      "Artwork by Sanika Kurade"
+     ]
+    }
+   ],
+   "videoIds": [
+    "wcEJroGZDmk"
+   ],
+   "shortIds": []
+  },
+  {
+   "slug": "tera-cheen-lega-sab",
+   "title": "tera.cheen.lega.sab",
+   "type": "Single",
+   "date": "2026-10-07",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 7 Oct 2026",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/5C8L2eioyYpha8UWTtzHK1",
+   "apple": "https://music.apple.com/in/album/tera-cheen-lega-sab/6813525086",
+   "tracks": [
+    {
+     "id": "6nHZZZNJL1HI2Mgp8SKihE",
+     "title": "tera.cheen.lega.sab",
+     "artists": "Yogie, Newway",
+     "explicit": true,
+     "durationMs": 101749,
+     "preview": "https://p.scdn.co/mp3-preview/bff34e9588d90a8c7eb94959bb768bdb66e14b99",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/1f/61/7a1f61ab-d3d6-f945-cc59-674c26eb2b7f/mzaf_2128378565740489809.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/6nHZZZNJL1HI2Mgp8SKihE",
+     "apple": "https://music.apple.com/in/album/tera-cheen-lega-sab/6813525086?i=6813525451&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "tera.cheen.lega.sab",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by Newway",
+      "Directed by Yogie",
+      "Shot by Shantanu Wable",
+      "Photography - Sanika Kurade",
+      "Edit - Yogie",
+      "Colour Grade by Abhishek Waje",
+      "BTS by Sanika Kurade",
+      "Artwork by Sanika Kurade"
+     ]
+    }
+   ],
+   "videoIds": [
+    "VvzCCSextD8"
+   ],
+   "shortIds": [
+    "b8rN_XikCqw",
+    "2i0ZPiBpJus"
+   ]
+  },
+  {
+   "slug": "deewane-ki-hadd",
+   "title": "Deewane Ki Hadd",
+   "type": "EP",
+   "date": "2026-08-19",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 19 Aug 2026",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/1dSLnqcY6wQ2WtEnioBKI2",
+   "apple": "https://music.apple.com/in/album/haasil/6800947427",
+   "tracks": [
+    {
+     "id": "4zEXr7J4l7VjMTAvfiINQu",
+     "title": "Haasil",
+     "artists": "Yogie, TORONO",
+     "explicit": false,
+     "durationMs": 131654,
+     "preview": "https://p.scdn.co/mp3-preview/28bbb0c58996c5916a7078d80fc8bcbcb1590c67",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8b/15/44/8b1544fb-8386-97a4-6268-6f7879851aee/mzaf_15012953990714291731.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/4zEXr7J4l7VjMTAvfiINQu",
+     "apple": "https://music.apple.com/in/album/haasil/6800947427?i=6800947429&uo=4"
+    },
+    {
+     "id": "5qZG4Jeyn4CZoaeMDUVmTp",
+     "title": "Bewajah",
+     "artists": "Yogie, TORONO, Siddharth Kulkarni",
+     "explicit": false,
+     "durationMs": 126757,
+     "preview": "https://p.scdn.co/mp3-preview/0a457a0a71e8e75f0d3f2ada20a7e07cecf5e06c",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/a9/3c/82a93c73-45d1-0dc1-6bb2-2cb6b234bdc5/mzaf_2289486600367648110.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/5qZG4Jeyn4CZoaeMDUVmTp",
+     "apple": "https://music.apple.com/in/album/bewajah-feat-siddharth-kulkarni/6800947427?i=6800947431&uo=4"
+    },
+    {
+     "id": "2ExVGcQZO75mdKkCxLMpy5",
+     "title": "Safar",
+     "artists": "Yogie, TORONO, Rupesh Shirsat, Sanish Nair",
+     "explicit": false,
+     "durationMs": 161526,
+     "preview": "https://p.scdn.co/mp3-preview/8913758d00ff7a2433ece64111e0abbb5887a990",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/d8/fd/09d8fd62-e628-27f2-0395-bbd0587409c2/mzaf_5187401098142064634.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/2ExVGcQZO75mdKkCxLMpy5",
+     "apple": "https://music.apple.com/in/album/safar-feat-rupesh-shirsat-sanish-nair/6800947427?i=6800947432&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "Haasil",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Composed by Yogie & Torono",
+      "Produced by Torono"
+     ]
+    },
+    {
+     "song": "Bewajah",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Composed by Yogie, Torono & Siddharth Kulkarni",
+      "Produced by Torono",
+      "Keys & Synth by Siddharth Kulkarni"
+     ]
+    },
+    {
+     "song": "Safar",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Composed by Yogie, Torono & Rupesh Shirsat",
+      "Produced by Torono",
+      "Guitars by Rupesh Shirsat",
+      "Backing Vocals by Sanish Nair"
+     ]
+    },
+    {
+     "song": "Visuals",
+     "lines": [
+      "3D Visualizer by NoizX",
+      "Artwork by Sanika Kurade"
+     ]
+    }
+   ],
+   "videoIds": [
+    "UFkepT-YUHw"
+   ],
+   "shortIds": [
+    "v3WRmCDHP0k",
+    "C_4aXdseFJk"
+   ]
+  },
+  {
+   "slug": "andhon-mein-kaana",
+   "title": "Andhon Mein Kaana",
+   "type": "Album",
+   "date": "2026-03-12",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 12 Mar 2026",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/6n022Vxx8o18CHWSLfQ1yB",
+   "apple": "https://music.apple.com/in/album/kaafila/1880157984",
+   "tracks": [
+    {
+     "id": "0niKaHND0hI6Q4MSq5LTu0",
+     "title": "Sangeet (skit)",
+     "artists": "Yogie",
+     "explicit": true,
+     "durationMs": 36076,
+     "preview": "https://p.scdn.co/mp3-preview/3b8bf6b1543afd70977e4c64e8bac7a3303b187a",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/c2/47/45c24754-5dfc-fb50-0d0e-eb5ff403b7c9/mzaf_14680769247281986805.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0niKaHND0hI6Q4MSq5LTu0",
+     "apple": "https://music.apple.com/in/album/sangeet-skit/1880157984?i=1880157985&uo=4"
+    },
+    {
+     "id": "7jiS7wlwSNdK2gIrHBJE0D",
+     "title": "Untitled",
+     "artists": "Yogie, 1spaceboy",
+     "explicit": true,
+     "durationMs": 81597,
+     "preview": "https://p.scdn.co/mp3-preview/1f421e7be24f5d8049176cef19ab6307ef8327db",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ec/5c/2d/ec5c2d91-edfe-d281-b2b6-9de8780a8dfa/mzaf_13911134653787016491.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/7jiS7wlwSNdK2gIrHBJE0D",
+     "apple": "https://music.apple.com/in/album/untitled/1880157984?i=1880157986&uo=4"
+    },
+    {
+     "id": "16MzKB3pwMoLJbzvktSayF",
+     "title": "BTDT",
+     "artists": "Yogie, Vanishree Sahu, Newway",
+     "explicit": true,
+     "durationMs": 166961,
+     "preview": "https://p.scdn.co/mp3-preview/6b3daf9e9be1e5f4a3ba558513c9349b2c81d361",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/93/ab/ed93abfb-e5a7-02cb-4ea8-ada343ba8eac/mzaf_5598250404819080185.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/16MzKB3pwMoLJbzvktSayF",
+     "apple": "https://music.apple.com/in/album/btdt/1880157984?i=1880157987&uo=4"
+    },
+    {
+     "id": "1M8bQYI9IVTmtdughnHBt1",
+     "title": "Laparwah",
+     "artists": "Yogie, rishab, 30KEY!",
+     "explicit": true,
+     "durationMs": 85330,
+     "preview": "https://p.scdn.co/mp3-preview/46100a73eff07bfaf46b74d38a75f84a40843b66",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/50/fa/9350fabb-5406-a38f-aae5-91f5b1f3cd80/mzaf_1350094055604133576.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1M8bQYI9IVTmtdughnHBt1",
+     "apple": "https://music.apple.com/in/album/laparwah/1880157984?i=1880157988&uo=4"
+    },
+    {
+     "id": "69SbXsulnn7HaRrr5gModu",
+     "title": "What Do I Know ?",
+     "artists": "Yogie, rishab, Kenji Distobot",
+     "explicit": false,
+     "durationMs": 194890,
+     "preview": "https://p.scdn.co/mp3-preview/e79b323dc897d9b068b9290d5cd80d01aa4b41f8",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/fd/df/edfddf22-b9b9-6355-10ff-2a5a16ea9aa3/mzaf_7777884799647035958.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/69SbXsulnn7HaRrr5gModu",
+     "apple": "https://music.apple.com/in/album/what-do-i-know/1880157984?i=1880157989&uo=4"
+    },
+    {
+     "id": "1iIaVdtofZOisZCI1DUbeU",
+     "title": "Khamoshi",
+     "artists": "Yogie, Nkshtra",
+     "explicit": true,
+     "durationMs": 167672,
+     "preview": "https://p.scdn.co/mp3-preview/e09be37677f2b5b3eba44e8c2d8120ae4a2ab938",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/fa/61/67fa6109-b814-a944-d6f5-178fa64ea918/mzaf_7620809695542501945.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1iIaVdtofZOisZCI1DUbeU",
+     "apple": "https://music.apple.com/in/album/khamoshi/1880157984?i=1880157990&uo=4"
+    },
+    {
+     "id": "1eBiPVzZXyEY9USzEWGPFk",
+     "title": "Kaafila",
+     "artists": "Yogie, Zedano, 1spaceboy, Diabolicme",
+     "explicit": true,
+     "durationMs": 194708,
+     "preview": "https://p.scdn.co/mp3-preview/b00c809c5533b32b1a7b8bc47c15d5701765470d",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/3f/78/273f78ee-98b8-9823-f639-54c1287f6cf0/mzaf_11090044586348003246.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1eBiPVzZXyEY9USzEWGPFk",
+     "apple": "https://music.apple.com/in/album/kaafila/1880157984?i=1880157992&uo=4"
+    },
+    {
+     "id": "3qNqdqFxHoHOtz2bcc0jzk",
+     "title": "Patience",
+     "artists": "Yogie, 1spaceboy",
+     "explicit": true,
+     "durationMs": 104121,
+     "preview": "https://p.scdn.co/mp3-preview/606df5f0c5987a735ecbfffafd0615794864c164",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/84/32/06843288-b0fc-1f9e-9d97-5be4b38763ec/mzaf_18243002742643880580.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/3qNqdqFxHoHOtz2bcc0jzk",
+     "apple": "https://music.apple.com/in/album/patience/1880157984?i=1880157993&uo=4"
+    },
+    {
+     "id": "6wyEw2GgXXIIcXMqi5zOLg",
+     "title": "ApeShit!",
+     "artists": "Yogie, 1spaceboy",
+     "explicit": false,
+     "durationMs": 128554,
+     "preview": "https://p.scdn.co/mp3-preview/693bd82cecaa9e8cd0d5d98fedcccd20b5a32551",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/3b/c9/6d3bc9e3-9235-f4ae-858a-da5b28555ff7/mzaf_6916549758409314283.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/6wyEw2GgXXIIcXMqi5zOLg",
+     "apple": "https://music.apple.com/in/album/apeshit/1880157984?i=1880158174&uo=4"
+    },
+    {
+     "id": "0qOo1pQDHa1t8nfPDQSiM4",
+     "title": "Banke Bihari",
+     "artists": "Yogie, Mahan",
+     "explicit": true,
+     "durationMs": 105546,
+     "preview": "https://p.scdn.co/mp3-preview/57b80dfef6b404faa91a9ba3bff503aed895c9e6",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/42/88/e84288e8-0cd7-2ba7-6cc3-2fc9a919d0f5/mzaf_15253450271015839727.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0qOo1pQDHa1t8nfPDQSiM4",
+     "apple": "https://music.apple.com/in/album/banke-bihari/1880157984?i=1880158175&uo=4"
+    },
+    {
+     "id": "7gtz3GiwjaboTIlCvCYXuG",
+     "title": "Blame On Me",
+     "artists": "Yogie, Newway",
+     "explicit": true,
+     "durationMs": 126871,
+     "preview": "https://p.scdn.co/mp3-preview/83a56f6fbb6ec8ff5e0f86a43cc08f87a83868b2",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/8b/4f/cf8b4fc6-e15c-89e6-b4df-ae5d2cffc819/mzaf_5132857739096306073.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/7gtz3GiwjaboTIlCvCYXuG",
+     "apple": "https://music.apple.com/in/album/blame-on-me/1880157984?i=1880158176&uo=4"
+    },
+    {
+     "id": "2ubwdGIJPWthL9OSuUoyUe",
+     "title": "Satya (skit)",
+     "artists": "Yogie",
+     "explicit": false,
+     "durationMs": 38195,
+     "preview": "https://p.scdn.co/mp3-preview/0905dca8a7427f813e8eccc31e62cca1189f3eb8",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/26/bc/d026bc12-06d3-f98e-fd30-81577fd61508/mzaf_17177112688502742575.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/2ubwdGIJPWthL9OSuUoyUe",
+     "apple": "https://music.apple.com/in/album/satya-skit/1880157984?i=1880158177&uo=4"
+    },
+    {
+     "id": "3EMA3jajYmRLtNAx1wPNy2",
+     "title": "Sheeshe",
+     "artists": "Yogie, Newway",
+     "explicit": true,
+     "durationMs": 169838,
+     "preview": "https://p.scdn.co/mp3-preview/52de428145d8e3151888007586f2b08f3eb3c9da",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/ef/cb/60efcb8f-563e-b461-ec03-bd24a7503156/mzaf_15949546322744381428.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/3EMA3jajYmRLtNAx1wPNy2",
+     "apple": "https://music.apple.com/in/album/sheeshe/1880157984?i=1880158178&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "Sangeet (skit)",
+     "lines": [
+      "Written by Yogie",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    },
+    {
+     "song": "Untitled",
+     "lines": [
+      "Written by Yogie",
+      "Produced By 1spaceboy",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=ZrgQ4BqQsPw"
+    },
+    {
+     "song": "BTDT",
+     "lines": [
+      "Written by Yogie & Vanishree Sahu",
+      "Produced By Newway",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=l9s5thP3QDA"
+    },
+    {
+     "song": "Laparwah",
+     "lines": [
+      "Written by Yogie & rishab",
+      "Produced By 30KEY!",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=eKa2Fh7plVM"
+    },
+    {
+     "song": "What Do I Know ?",
+     "lines": [
+      "Written by Yogie & rishab",
+      "Produced By Kenji",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=SzM6INtnnU0"
+    },
+    {
+     "song": "Khamoshi",
+     "lines": [
+      "Written by Yogie",
+      "Produced By Nkshtra",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=88qlE6Egkjc"
+    },
+    {
+     "song": "Kaafila",
+     "lines": [
+      "Written by Yogie & Zedano",
+      "Produced By Diabolicme & 1spaceboy",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=UJQr9iYUboU"
+    },
+    {
+     "song": "Patience",
+     "lines": [
+      "Written by Yogie",
+      "Produced By 1spaceboy",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=aG1EknrhLU8"
+    },
+    {
+     "song": "ApeShit!",
+     "lines": [
+      "Written by Yogie",
+      "Produced By 1spaceboy",
+      "Mixed & Mastered by Torono",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=DLY6pMVSq6Q"
+    },
+    {
+     "song": "Banke Bihari",
+     "lines": [
+      "Written by Yogie",
+      "Produced By Mahan",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=AZY6UxKY9tk"
+    },
+    {
+     "song": "Blame On Me",
+     "lines": [
+      "Written by Yogie",
+      "Produced By Newway",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=Zi-0yr022Kg"
+    },
+    {
+     "song": "Satya (skit)",
+     "lines": [
+      "Written by Yogie",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    },
+    {
+     "song": "Sheeshe",
+     "lines": [
+      "Written by Yogie",
+      "Produced By Newway",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ],
+     "lyricsUrl": "https://www.youtube.com/watch?v=p5vIu3JEJMM"
+    }
+   ],
+   "videoIds": [
+    "p5vIu3JEJMM",
+    "xr3Ck-JU4tA",
+    "Zi-0yr022Kg",
+    "AZY6UxKY9tk",
+    "aG1EknrhLU8",
+    "DLY6pMVSq6Q",
+    "UJQr9iYUboU",
+    "88qlE6Egkjc",
+    "SzM6INtnnU0",
+    "eKa2Fh7plVM",
+    "l9s5thP3QDA",
+    "ZrgQ4BqQsPw",
+    "n8v_ZlgWuRY"
+   ],
+   "shortIds": [
+    "KNIhUSn8jeA",
+    "PxIG0Srdz9w",
+    "jvzdHxgNovA",
+    "iRKFcF251L8",
+    "RrlJvU5wjhU",
+    "AB8DjyH3KXU"
+   ]
+  },
+  {
+   "slug": "kadwa-sach",
+   "title": "Kadwa Sach",
+   "type": "Single",
+   "date": "2026-02-19",
+   "artist": "Fat Krrent",
+   "withYogie": true,
+   "dateLabel": "Released 19 Feb 2026",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/6QUT5sQxPlprE4oJIMB6CV",
+   "apple": "https://music.apple.com/in/album/kadwa-sach/1873964000",
+   "tracks": [
+    {
+     "id": "2t1gyYOALdpqimrzJBaZW8",
+     "title": "Kadwa Sach",
+     "artists": "Fat Krrent, Yogie, DTXdude",
+     "explicit": true,
+     "durationMs": 167457,
+     "preview": "https://p.scdn.co/mp3-preview/ffc1394ad0ddd9fc84c26d668998165483d76df3",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/ed/9c/ceed9c72-f168-6328-c252-0f37a2315f7f/mzaf_15275477859162040681.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/2t1gyYOALdpqimrzJBaZW8",
+     "apple": "https://music.apple.com/in/album/kadwa-sach/1873964000?i=1873964001&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "for-the-sake-of-rhymes-mixtape-2019",
+   "title": "For The Sake Of Rhymes (Mixtape 2019)",
+   "type": "Album",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "dateNote": "The title dates it to 2019.",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/4Z2y5f9V9Rj4bzaXWmZq0L",
+   "apple": "https://music.apple.com/in/album/take-off/1836420676",
+   "tracks": [
+    {
+     "id": "1l3oyIIcndXBJNTwKtCUlD",
+     "title": "For The Sake Of Rhymes",
+     "artists": "Yogie",
+     "explicit": true,
+     "durationMs": 84745,
+     "preview": "https://p.scdn.co/mp3-preview/40e5f06f8d2c7f6d05fe090885dc60dd7e419f5e",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/a0/d7/faa0d7e4-56d6-ac9c-78a2-bade29ee52de/mzaf_4548029090864208562.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1l3oyIIcndXBJNTwKtCUlD",
+     "apple": "https://music.apple.com/in/album/for-the-sake-of-rhymes/1836420676?i=1836420677&uo=4"
+    },
+    {
+     "id": "0q1qRYAGnq9P77B3htkSbI",
+     "title": "Mela",
+     "artists": "Yogie, Wroc",
+     "explicit": true,
+     "durationMs": 57230,
+     "preview": "https://p.scdn.co/mp3-preview/1da8f8053ea7465ce086d4e8d322fd014e1eae1b",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/4d/86/b84d864f-5a9f-e6a4-128d-3dba1e2d60bc/mzaf_14432952923518331956.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0q1qRYAGnq9P77B3htkSbI",
+     "apple": "https://music.apple.com/in/album/mela/1836420676?i=1836420678&uo=4"
+    },
+    {
+     "id": "4PZp8TJQ51NIAzgtMhq6Ja",
+     "title": "Diff-Shock",
+     "artists": "Yogie, Diffshock",
+     "explicit": true,
+     "durationMs": 72951,
+     "preview": "https://p.scdn.co/mp3-preview/c735631789115aa9c571f945bd29346f67b4a5aa",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5e/2e/f1/5e2ef16d-cd22-608a-221f-5d273079e5df/mzaf_16381840598872939319.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/4PZp8TJQ51NIAzgtMhq6Ja",
+     "apple": "https://music.apple.com/in/album/diff-shock/1836420676?i=1836420679&uo=4"
+    },
+    {
+     "id": "3qAya2Hkd5pqV9iN9JaT4p",
+     "title": "Chehre",
+     "artists": "Yogie, TORONO",
+     "explicit": true,
+     "durationMs": 60000,
+     "preview": "https://p.scdn.co/mp3-preview/73dddceec5b9f12263efbc630159ed8adde8a06c",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/aa/9b/79aa9b23-e1b3-a1d3-081a-bf35d1dab37c/mzaf_1329357083301901585.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/3qAya2Hkd5pqV9iN9JaT4p",
+     "apple": "https://music.apple.com/in/album/chehre/1836420676?i=1836420680&uo=4"
+    },
+    {
+     "id": "05JsA2uSPluK8MRbzr31vt",
+     "title": "Filthy",
+     "artists": "Yogie, Adro, Wroc",
+     "explicit": true,
+     "durationMs": 52427,
+     "preview": "https://p.scdn.co/mp3-preview/e6d622fc729988a3619b346cd38921da15434ce0",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/0c/9b/a90c9bba-ec29-2335-43d4-1f70b5fc50b4/mzaf_5253672943860101449.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/05JsA2uSPluK8MRbzr31vt",
+     "apple": "https://music.apple.com/in/album/filthy/1836420676?i=1836420681&uo=4"
+    },
+    {
+     "id": "4Bc86rL420Vbw1DBDVPomg",
+     "title": "Meri Jagah",
+     "artists": "Yogie, Nkshtra",
+     "explicit": false,
+     "durationMs": 52931,
+     "preview": "https://p.scdn.co/mp3-preview/80cb20bd26554a7b0ba42f194dfbb1eb465d6375",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/21/a9/e721a9c3-c741-18d5-7bf4-1f74099a0265/mzaf_17754274706899067735.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/4Bc86rL420Vbw1DBDVPomg",
+     "apple": "https://music.apple.com/in/album/meri-jagah/1836420676?i=1836420682&uo=4"
+    },
+    {
+     "id": "5FN3xGNMcHA8hHhajMw0dY",
+     "title": "Kyu Kam Lage",
+     "artists": "Yogie, 30KEY!",
+     "explicit": false,
+     "durationMs": 185913,
+     "preview": "https://p.scdn.co/mp3-preview/5cfcc5d68b072d54c134cce1c7169efc78fb173c",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/0e/35/180e35a4-a955-a8db-10d3-d13893d793dd/mzaf_18376335153380144476.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/5FN3xGNMcHA8hHhajMw0dY",
+     "apple": "https://music.apple.com/in/album/kyu-kam-lage/1836420676?i=1836420683&uo=4"
+    },
+    {
+     "id": "5KRggu9Is9gIlF81b8AcsH",
+     "title": "Take Off",
+     "artists": "Yogie, Indipsy",
+     "explicit": true,
+     "durationMs": 84923,
+     "preview": "https://p.scdn.co/mp3-preview/103f0f261d6184838a68af3d5785c8d417f968e0",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/29/01/352901e9-6837-0157-7ea6-fb18a5a8ce42/mzaf_2344455400257844769.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/5KRggu9Is9gIlF81b8AcsH",
+     "apple": "https://music.apple.com/in/album/take-off/1836420676?i=1836420774&uo=4"
+    },
+    {
+     "id": "1nNUT8kZpPOnVlNXM9p4Y8",
+     "title": "No Cheats",
+     "artists": "Yogie, Wroc",
+     "explicit": true,
+     "durationMs": 62043,
+     "preview": "https://p.scdn.co/mp3-preview/46a033133b6c777dfd75ed62ce3bc77bceda5a88",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/48/e1/55/48e15504-6778-b8e0-376f-fd771583739a/mzaf_7078047394564233977.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1nNUT8kZpPOnVlNXM9p4Y8",
+     "apple": "https://music.apple.com/in/album/no-cheats/1836420676?i=1836420775&uo=4"
+    },
+    {
+     "id": "51kgcBaD17WvJYKdKml18I",
+     "title": "G-Faad",
+     "artists": "Yogie",
+     "explicit": true,
+     "durationMs": 143376,
+     "preview": "https://p.scdn.co/mp3-preview/bd83a97cfdea7e689e47955653ad1e9bf201c398",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cc/02/ef/cc02efe1-9a6f-64ca-a47d-b9e2c4c195f4/mzaf_6430336839109405279.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/51kgcBaD17WvJYKdKml18I",
+     "apple": "https://music.apple.com/in/album/g-faad/1836420676?i=1836420776&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "aise-kyu",
+   "title": "Aise kyu ?",
+   "type": "Single",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/5qq5sNQgIq87INsPyOXT8r",
+   "apple": "https://music.apple.com/in/album/aise-kyu/1836545337",
+   "tracks": [
+    {
+     "id": "56jn46HDuGmwLtmsrbGb5c",
+     "title": "Aise kyu ?",
+     "artists": "Yogie",
+     "explicit": false,
+     "durationMs": 139664,
+     "preview": "https://p.scdn.co/mp3-preview/af518213863787f5e9e562e740ea68816e53fe7f",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/35/5a/bb355a30-afd8-258a-b60b-8de1309b42a4/mzaf_10247965854253615948.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/56jn46HDuGmwLtmsrbGb5c",
+     "apple": "https://music.apple.com/in/album/aise-kyu/1836545337?i=1836545338&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "ateet",
+   "title": "Ateet",
+   "type": "Single",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/3Nsq7JXCOotd55VWCOzrkK",
+   "apple": "https://music.apple.com/in/album/ateet-feat-nkshtra/1836478345",
+   "tracks": [
+    {
+     "id": "45cIwyb1zW8obqGfW4466X",
+     "title": "Ateet",
+     "artists": "Yogie, Nkshtra",
+     "explicit": false,
+     "durationMs": 192052,
+     "preview": "https://p.scdn.co/mp3-preview/5e3e185f090f61c02d6351df9a8859a99af90e75",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/aa/0b/08aa0b4d-b5a1-0847-b455-e1d5bb91d1bb/mzaf_1359439394452327805.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/45cIwyb1zW8obqGfW4466X",
+     "apple": "https://music.apple.com/in/album/ateet-feat-nkshtra/1836478345?i=1836478346&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "bhasad",
+   "title": "Bhasad",
+   "type": "Single",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/6mncjaR6FoyDAOl4Tw7sZu",
+   "apple": "https://music.apple.com/in/album/bhasad-feat-diffshock/1836478043",
+   "tracks": [
+    {
+     "id": "6eNcJ5SuKhs6PyUJjUqVGm",
+     "title": "Bhasad",
+     "artists": "Yogie, Diffshock",
+     "explicit": true,
+     "durationMs": 124800,
+     "preview": "https://p.scdn.co/mp3-preview/72c5147ef0e0c55247ca4ba43925ec2f281cf196",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/e6/9a/05e69a1d-639f-4ed4-1a99-7356af3e1284/mzaf_9477190630048763537.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/6eNcJ5SuKhs6PyUJjUqVGm",
+     "apple": "https://music.apple.com/in/album/bhasad-feat-diffshock/1836478043?i=1836478044&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "bonsai",
+   "title": "Bonsai",
+   "type": "Single",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/164fbPKekQUilPQUBVAYo5",
+   "apple": "https://music.apple.com/in/album/bonsai-feat-wroc/1836420378",
+   "tracks": [
+    {
+     "id": "6AEuslupuiMVZ1tnlx4u4n",
+     "title": "Bonsai",
+     "artists": "Yogie, Wroc",
+     "explicit": true,
+     "durationMs": 95932,
+     "preview": "https://p.scdn.co/mp3-preview/d393023d622559c4d1f0f01b1e7925a7e7610156",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/d3/f7/24d3f72e-61bd-82e8-25fb-067ec381c3ec/mzaf_3942501010524135781.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/6AEuslupuiMVZ1tnlx4u4n",
+     "apple": "https://music.apple.com/in/album/bonsai-feat-wroc/1836420378?i=1836420379&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "kaala",
+   "title": "Kaala",
+   "type": "Single",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/3uCqw30yj1mTLNyWybXTAO",
+   "apple": "https://music.apple.com/in/album/kaala-feat-nkshtra/1836478055",
+   "tracks": [
+    {
+     "id": "3AEsJSFTONFwV7KX1qsNts",
+     "title": "Kaala",
+     "artists": "Yogie, Nkshtra",
+     "explicit": false,
+     "durationMs": 216016,
+     "preview": "https://p.scdn.co/mp3-preview/35ce3550df827da83ad1c8ee0cb3c9a29b55c507",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/e0/2c/66e02cf7-3002-36e5-2c9c-704b806fc746/mzaf_18292476881679379169.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/3AEsJSFTONFwV7KX1qsNts",
+     "apple": "https://music.apple.com/in/album/kaala-feat-nkshtra/1836478055?i=1836478056&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "lat",
+   "title": "Lat",
+   "type": "Single",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/0jd7M9p7iS3tI1KbwdWW0m",
+   "apple": "https://music.apple.com/in/album/lat/1836453007",
+   "tracks": [
+    {
+     "id": "4c3RMWgrXN1pAkQ6sT0eq8",
+     "title": "Lat",
+     "artists": "Yogie",
+     "explicit": false,
+     "durationMs": 165651,
+     "preview": "https://p.scdn.co/mp3-preview/dd9f2aa6678b38a718a812f56b5d9309844883f6",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/f6/0f/95f60fad-4600-c69a-3ca9-08a6fe49fbb5/mzaf_5879837585326898515.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/4c3RMWgrXN1pAkQ6sT0eq8",
+     "apple": "https://music.apple.com/in/album/lat/1836453007?i=1836453316&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "mich-khalifa",
+   "title": "Mich Khalifa",
+   "type": "Single",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/6XGZSMUdnmHn6WZa7U9vYD",
+   "apple": "https://music.apple.com/in/album/mich-khalifa-feat-wroc/1836467093",
+   "tracks": [
+    {
+     "id": "1cBedEB3zdDwDfGLoaLIiz",
+     "title": "Mich Khalifa",
+     "artists": "Yogie, Wroc",
+     "explicit": true,
+     "durationMs": 153658,
+     "preview": "https://p.scdn.co/mp3-preview/677bb542b8b5f9980123bd68f38376933580156c",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/fc/34/a1fc34a9-441e-f377-2143-379ea6fb7b72/mzaf_12535468395035842052.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1cBedEB3zdDwDfGLoaLIiz",
+     "apple": "https://music.apple.com/in/album/mich-khalifa-feat-wroc/1836467093?i=1836467094&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "oh-shit",
+   "title": "Oh Shit!",
+   "type": "Single",
+   "date": "2025-08-29",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 29 Aug 2025",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/4OZL8wY5ylV1Mm6AA7Z9RL",
+   "apple": "https://music.apple.com/in/album/oh-shit-feat-nkshtra/1836487650",
+   "tracks": [
+    {
+     "id": "7emuAUnUBTCFsA5j64XyL8",
+     "title": "Oh Shit!",
+     "artists": "Yogie, Nkshtra",
+     "explicit": true,
+     "durationMs": 123493,
+     "preview": "https://p.scdn.co/mp3-preview/7b798b999446eba21d5405deff6d9db86d0fbaf4",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/d8/34/58d8343f-0575-e314-90a3-d8056a16283c/mzaf_13687699475259791005.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/7emuAUnUBTCFsA5j64XyL8",
+     "apple": "https://music.apple.com/in/album/oh-shit-feat-nkshtra/1836487650?i=1836487651&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "aadat-modd",
+   "title": "Aadat, Modd",
+   "type": "Single",
+   "date": "2025-03-28",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 28 Mar 2025",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/1MHI0iDrPOCCseKBhZyx2D",
+   "apple": "https://music.apple.com/in/album/modd/1835996170",
+   "tracks": [
+    {
+     "id": "7Hmx0cBWjoPvPN4e8I0TUy",
+     "title": "Aadat",
+     "artists": "Yogie, 30KEY!, Ezra Montoyo",
+     "explicit": true,
+     "durationMs": 166243,
+     "preview": "https://p.scdn.co/mp3-preview/a6f0658ae6f8f927f529024341b111a9ce3801c0",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/b8/54/efb85427-209d-c5d3-4bab-8ba506842f4f/mzaf_5658389335362611232.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/7Hmx0cBWjoPvPN4e8I0TUy",
+     "apple": "https://music.apple.com/in/album/aadat/1835996170?i=1835996171&uo=4"
+    },
+    {
+     "id": "5YKVJfU5ZWiqKbXcXxfkCo",
+     "title": "Modd",
+     "artists": "Yogie, 30KEY!",
+     "explicit": true,
+     "durationMs": 140036,
+     "preview": "https://p.scdn.co/mp3-preview/89ccee5f2d35be16273d04e41ca1d5d82dbdd0b6",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/ff/c3/afffc37f-981f-0032-2900-59261856d0db/mzaf_2446471035257558697.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/5YKVJfU5ZWiqKbXcXxfkCo",
+     "apple": "https://music.apple.com/in/album/modd/1835996170?i=1835996172&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "Aadat",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by 30KEY & Ezra Montoyo",
+      "Mixed & Mastered by Kenji",
+      "Directed by Rhitam Soibam",
+      "Assisted by Manik Verma",
+      "Producer : Rahul Sam",
+      "Executive Producer : Yogie & Rahul Inamdar",
+      "Line Producer : Bhoomika Ahire",
+      "Edited by Yogie",
+      "BTS : Kishore Gawande",
+      "Artwork by Sanika Kurade"
+     ]
+    }
+   ],
+   "videoIds": [
+    "3I1SIL5NzJw"
+   ],
+   "shortIds": [
+    "ouSw6om_1BA",
+    "9g6-2YBOPZA"
+   ]
+  },
+  {
+   "slug": "kaanafusi",
+   "title": "Kaanafusi",
+   "type": "Single",
+   "date": "2025-01-16",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 16 Jan 2025",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/00DhBbRPUawRZyDLEokEn7",
+   "apple": "https://music.apple.com/in/album/kaanafusi-feat-newway/1836045607",
+   "tracks": [
+    {
+     "id": "6xcutNZizpYobFDhvb0ZDs",
+     "title": "Kaanafusi",
+     "artists": "Yogie, Newway",
+     "explicit": true,
+     "durationMs": 121227,
+     "preview": "https://p.scdn.co/mp3-preview/51ae27989c5604c326f26118cd05c6267da3741b",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/bf/b6/65bfb641-d4c5-36d0-91e0-c33fb4f04e96/mzaf_14241763432221614003.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/6xcutNZizpYobFDhvb0ZDs",
+     "apple": "https://music.apple.com/in/album/kaanafusi-feat-newway/1836045607?i=1836045608&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "Kaanafusi",
+     "lines": [
+      "Written, Performed, Directed & Edited by Yogie",
+      "Produced by Newway",
+      "Mixed & Mastered by Kenji",
+      "Cinematography by Rhitam Soibam",
+      "Assisted by Rahul Sam",
+      "Production Design by Shriya Patkar",
+      "Artwork by Sanika Kurade"
+     ]
+    }
+   ],
+   "videoIds": [
+    "J7-7a-5f0ko"
+   ],
+   "shortIds": [
+    "U_56nsKFzcU"
+   ]
+  },
+  {
+   "slug": "kya-naam-hai",
+   "title": "Kya Naam Hai ?",
+   "type": "Single",
+   "date": "2024-12-12",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 12 Dec 2024",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/2ZIj17jml6TkLEap0ftWDF",
+   "apple": "https://music.apple.com/in/album/kya-naam-hai-feat-zedano-newway/1836074890",
+   "tracks": [
+    {
+     "id": "1ttPsiT1vTfoOtIxFXjwJS",
+     "title": "Kya Naam Hai ?",
+     "artists": "Yogie, Zedano, Newway",
+     "explicit": true,
+     "durationMs": 158769,
+     "preview": "https://p.scdn.co/mp3-preview/3272937615229ad70e24e26e6243feb9466d230c",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/dc/7b/fadc7b4c-31fb-4a2c-a517-00088f1c1470/mzaf_16528404233003308138.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1ttPsiT1vTfoOtIxFXjwJS",
+     "apple": "https://music.apple.com/in/album/kya-naam-hai-feat-zedano-newway/1836074890?i=1836074892&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "Kya Naam Hai ?",
+     "lines": [
+      "Written & Performed by Yogie & Zedano",
+      "Produced by Newway",
+      "Mixed & Mastered by Beats Infinity",
+      "Artwork by Sanika Kurade"
+     ]
+    }
+   ],
+   "videoIds": [
+    "Yda4WIjiin8"
+   ],
+   "shortIds": [
+    "W0sIYQPthwA"
+   ]
+  },
+  {
+   "slug": "kya-wajah-hai",
+   "title": "KYA WAJAH HAI ?",
+   "type": "EP",
+   "date": "2023-12-04",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 4 Dec 2023",
+   "dateNote": "The videos are titled 2020.",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/2n1VCygG1afJUlv7EqASVA",
+   "apple": "https://music.apple.com/in/album/majboori/1836431860",
+   "tracks": [
+    {
+     "id": "1DJlrujJaeZps3rvIJcJQK",
+     "title": "SOONA",
+     "artists": "Yogie, Wroc, Vanishree Sahu",
+     "explicit": false,
+     "durationMs": 105007,
+     "preview": "https://p.scdn.co/mp3-preview/c31067da2ce043f32068c55155193d0500cbb214",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/2d/54/3a2d541e-2105-6713-05e8-07705cf02cdb/mzaf_16029467885424301452.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1DJlrujJaeZps3rvIJcJQK",
+     "apple": "https://music.apple.com/in/album/soona/1836431860?i=1836431994&uo=4"
+    },
+    {
+     "id": "6kJcafg8AI2RiBKbpFYQAF",
+     "title": "WAJAH",
+     "artists": "Yogie, Wroc, Vanishree Sahu",
+     "explicit": false,
+     "durationMs": 180089,
+     "preview": "https://p.scdn.co/mp3-preview/fe5de1efa2d2ed0100214909f26f366fa97a3da3",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/98/a9/9a98a9e3-9b8d-b3a6-b9c5-537ca9d3f902/mzaf_13380272916418571471.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/6kJcafg8AI2RiBKbpFYQAF",
+     "apple": "https://music.apple.com/in/album/wajah/1836431860?i=1836431995&uo=4"
+    },
+    {
+     "id": "4eUAKVhgxcPRSsTxcTidTx",
+     "title": "MAJBOORI",
+     "artists": "Yogie, Wroc, Vanishree Sahu",
+     "explicit": false,
+     "durationMs": 156011,
+     "preview": "https://p.scdn.co/mp3-preview/f60d77c79a1011f6ed1c1869605bcdc98296bf5e",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/19/d1/c819d11a-b85f-cd30-4b0a-1832a45218e1/mzaf_1610806485665040917.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/4eUAKVhgxcPRSsTxcTidTx",
+     "apple": "https://music.apple.com/in/album/majboori/1836431860?i=1836431996&uo=4"
+    },
+    {
+     "id": "0Ot8BehMBSeQnzTw1APnMO",
+     "title": "LAYAK",
+     "artists": "Yogie",
+     "explicit": false,
+     "durationMs": 149729,
+     "preview": "https://p.scdn.co/mp3-preview/733d5108e28aae4329172725c3a2fe1be720c3a5",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/0a/98/3a0a9852-5006-c1e2-3f70-555c877cf214/mzaf_8374436110684307841.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0Ot8BehMBSeQnzTw1APnMO",
+     "apple": "https://music.apple.com/in/album/layak/1836431860?i=1836431997&uo=4"
+    },
+    {
+     "id": "0w10i9ohUyoNWgo3OFLtfr",
+     "title": "DOORIYAN",
+     "artists": "Yogie, Wroc, Vanishree Sahu",
+     "explicit": false,
+     "durationMs": 116575,
+     "preview": "https://p.scdn.co/mp3-preview/afd439923b179412b7d8931e30f403246fc3b3e0",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/62/3e/51623eb1-caf0-260d-cb41-176242e5b648/mzaf_9003898129415391143.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0w10i9ohUyoNWgo3OFLtfr",
+     "apple": "https://music.apple.com/in/album/dooriyan/1836431860?i=1836431998&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "SOONA",
+     "lines": [
+      "Soona performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    },
+    {
+     "song": "WAJAH",
+     "lines": [
+      "Wajah performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie & Vanishree Sahu",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    },
+    {
+     "song": "MAJBOORI",
+     "lines": [
+      "Majboori performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie & Vanishree Sahu",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    },
+    {
+     "song": "LAYAK",
+     "lines": [
+      "Layak performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie & Vanishree Sahu",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    },
+    {
+     "song": "DOORIYAN",
+     "lines": [
+      "Dooriyan performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    }
+   ],
+   "videoIds": [
+    "KxmfYyXcI3I",
+    "noiuyQwtvec",
+    "DVYMGH2weXw",
+    "ELisU2sQC28",
+    "hROo1-bt56Y"
+   ],
+   "shortIds": []
+  },
+  {
+   "slug": "the-mean-emcee",
+   "title": "THE MEAN EMCEE",
+   "type": "Album",
+   "date": "2023-09-04",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "On Spotify since 4 Sep 2023",
+   "dateNote": "Some tracks are dated March 2021 on Apple Music.",
+   "reissue": true,
+   "spotify": "https://open.spotify.com/album/0uslzpbznrjzBQBQAWdFnq",
+   "apple": "https://music.apple.com/in/album/durghatna/6832238807",
+   "tracks": [
+    {
+     "id": "3bOLWoiutSErYCld26p2iG",
+     "title": "Ghamand",
+     "artists": "Yogie, B3ats Infinity",
+     "explicit": true,
+     "durationMs": 146928,
+     "preview": "https://p.scdn.co/mp3-preview/4a69852b8780cf60164ea6fa1b660768a2575845",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/81/7d/af817d99-9862-8450-f849-cf299464b7f2/mzaf_1790804119736849419.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/3bOLWoiutSErYCld26p2iG",
+     "apple": "https://music.apple.com/in/album/ghamand/6832238807?i=6832238808&uo=4"
+    },
+    {
+     "id": "0mxRcDDuDu8C8rpL4iLoyJ",
+     "title": "Sidekick",
+     "artists": "Yogie, LAPALIQUOR",
+     "explicit": true,
+     "durationMs": 83142,
+     "preview": "https://p.scdn.co/mp3-preview/29b03f7db02c953f002e9ecc9a885e7af2d83c21",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/08/cd/e408cd12-f0df-8c47-509d-84ac568043ab/mzaf_12200572146884583066.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0mxRcDDuDu8C8rpL4iLoyJ",
+     "apple": "https://music.apple.com/in/album/sidekick/6832238807?i=6832238813&uo=4"
+    },
+    {
+     "id": "2vLnsFcsdAL5IJqMhctgAD",
+     "title": "Badshah Masala",
+     "artists": "Yogie, Adro, YB",
+     "explicit": true,
+     "durationMs": 167723,
+     "preview": "https://p.scdn.co/mp3-preview/f7fb382a028257656c24f5fcb73ef00f4d87095c",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/dd/2d/61/dd2d618c-bbd9-1cc0-2447-1ffcb2cc8085/mzaf_912619153983771272.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/2vLnsFcsdAL5IJqMhctgAD",
+     "apple": "https://music.apple.com/in/album/badshah-masala/1704349687?i=1704350144&uo=4"
+    },
+    {
+     "id": "0LPvzAsBltVcyTq2ZAbH4g",
+     "title": "201",
+     "artists": "Yogie, Diabxlic",
+     "explicit": true,
+     "durationMs": 178285,
+     "preview": "https://p.scdn.co/mp3-preview/953ddf101a530519aaeb37c08a0cb000442b5e8a",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/59/6a/f8/596af8f8-58cc-adfa-a5d4-a8b23035f93c/mzaf_14887172242944796372.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0LPvzAsBltVcyTq2ZAbH4g",
+     "apple": "https://music.apple.com/in/album/201/1704349687?i=1704350498&uo=4"
+    },
+    {
+     "id": "52ltOtZtQoWYEUCokmrGCA",
+     "title": "Durghatna",
+     "artists": "Yogie, LAPALIQUOR",
+     "explicit": true,
+     "durationMs": 184075,
+     "preview": "https://p.scdn.co/mp3-preview/bfb983801dc0296440ef1233545b5ae970b19e55",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/3c/26/343c2609-3e02-49d1-589e-18a967a581f9/mzaf_15022610233425461376.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/52ltOtZtQoWYEUCokmrGCA",
+     "apple": "https://music.apple.com/in/album/durghatna/6832238807?i=6832238818&uo=4"
+    },
+    {
+     "id": "7mtffhSPKwm1W48y1eIVrw",
+     "title": "Tere Dost",
+     "artists": "Yogie, Zedano, Nkshtra",
+     "explicit": true,
+     "durationMs": 74482,
+     "preview": "https://p.scdn.co/mp3-preview/e7ba938f2ae0d9d9994ca0d45c4da8d9a5ededc7",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/ed/3d/09ed3d03-0151-c02b-f8bc-117799c3655e/mzaf_9204969474436749449.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/7mtffhSPKwm1W48y1eIVrw",
+     "apple": "https://music.apple.com/in/album/tere-dost-feat-zedano/6832238807?i=6832238819&uo=4"
+    },
+    {
+     "id": "0d6OFrH1eEwZrWTPbPljlr",
+     "title": "No Drama",
+     "artists": "Yogie, Diffshock, Indipsy",
+     "explicit": true,
+     "durationMs": 130638,
+     "preview": "https://p.scdn.co/mp3-preview/eedb9b3add6425e8a233100045e3e9cd761d744f",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/59/5d/5a/595d5ae8-d67c-d73a-670d-68b4e4264115/mzaf_7112181678050697435.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0d6OFrH1eEwZrWTPbPljlr",
+     "apple": "https://music.apple.com/in/album/no-drama/1704349687?i=1704350951&uo=4"
+    },
+    {
+     "id": "1pMGN5QLZ33DsvLsZtKJRI",
+     "title": "Freethrow",
+     "artists": "Yogie, Wroc",
+     "explicit": true,
+     "durationMs": 96316,
+     "preview": "https://p.scdn.co/mp3-preview/18782f5e7ed22e96189ffc6aa6759460fd8cbef8",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/a5/7a/24/a57a2469-09ef-9c65-2332-a4d90a0299c6/mzaf_12894052982940447610.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1pMGN5QLZ33DsvLsZtKJRI",
+     "apple": "https://music.apple.com/in/album/freethrow/1704349687?i=1704351204&uo=4"
+    },
+    {
+     "id": "04qGiflWNKnEYJ48rwp3hF",
+     "title": "Mean Emcee (Outro)",
+     "artists": "Yogie, LAPALIQUOR",
+     "explicit": true,
+     "durationMs": 70285,
+     "preview": "https://p.scdn.co/mp3-preview/83ef19b3de76df603a40a204d93d947cc5374485",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/70/2d/81702d47-7c63-9ac9-3d5c-4172a6a17789/mzaf_3393038671350884669.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/04qGiflWNKnEYJ48rwp3hF",
+     "apple": "https://music.apple.com/in/album/mean-emcee-outro/6832238807?i=6832238824&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "201",
+     "lines": [
+      "Artwork by : Wizard Media Studioz"
+     ]
+    },
+    {
+     "song": "Freethrow",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by Wroc",
+      "Shot & Edited by NoizX"
+     ]
+    }
+   ],
+   "videoIds": [
+    "SB2wai6iIz0",
+    "eomlpcdiqS4"
+   ],
+   "shortIds": []
+  },
+  {
+   "slug": "kdmc",
+   "title": "KDMC",
+   "type": "EP",
+   "date": "2022-11-28",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 28 Nov 2022",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/2m43QAkQRMhIBdWunq5Tzv",
+   "apple": "https://music.apple.com/in/album/shaane/1656200775",
+   "tracks": [
+    {
+     "id": "32eXN3ip4Ztnb9trSrLUM0",
+     "title": "SHAANE",
+     "artists": "Yogie, Newway",
+     "explicit": false,
+     "durationMs": 135312,
+     "preview": "https://p.scdn.co/mp3-preview/56c3f90a5ce72365a9788a4e9766ebe4754b0b8d",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/a5/e1/1d/a5e11d87-4277-82e6-230c-b1ad40b3ab0f/mzaf_5825009977170724392.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/32eXN3ip4Ztnb9trSrLUM0",
+     "apple": "https://music.apple.com/in/album/shaane/1656200775?i=1656200986&uo=4"
+    },
+    {
+     "id": "52q0twBrrJ5clTcPr9hM8l",
+     "title": "ROOKIE",
+     "artists": "Yogie, Newway, Adro",
+     "explicit": true,
+     "durationMs": 132000,
+     "preview": "https://p.scdn.co/mp3-preview/2a72c1fa7c7c813fc08136b0f318e3b3cdd57bc2",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/4c/c9/69/4cc969bd-e48a-5ae9-0bb9-c3086258c214/mzaf_4347727951240625767.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/52q0twBrrJ5clTcPr9hM8l",
+     "apple": "https://music.apple.com/in/album/rookie-feat-adro/1656200775?i=1656200987&uo=4"
+    },
+    {
+     "id": "0FRx7888Q9GmtdXnXYAZz9",
+     "title": "WHO'S BACK",
+     "artists": "Yogie, Wroc",
+     "explicit": true,
+     "durationMs": 122362,
+     "preview": "https://p.scdn.co/mp3-preview/0235184de704d1163ab2e5988887ece5881f5120",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/00/ce/88/00ce88ba-1bf0-e45f-a2cb-0c7606110dd4/mzaf_4970394650593379747.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/0FRx7888Q9GmtdXnXYAZz9",
+     "apple": "https://music.apple.com/in/album/whos-back/1656200775?i=1656200988&uo=4"
+    },
+    {
+     "id": "1V16ALBvo2R9TwvlJ2iZ1i",
+     "title": "BAAZI",
+     "artists": "Yogie, Nkshtra",
+     "explicit": false,
+     "durationMs": 125571,
+     "preview": "https://p.scdn.co/mp3-preview/b6e79ad478194048d1a4d90d37d30ea2d62190ba",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/a5/a8/bc/a5a8bcef-a0ad-50bc-a86a-a01524fb433c/mzaf_11210767040796009607.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1V16ALBvo2R9TwvlJ2iZ1i",
+     "apple": "https://music.apple.com/in/album/baazi/1656200775?i=1656200989&uo=4"
+    },
+    {
+     "id": "11pUmcIlijG48BVQ53y4zk",
+     "title": "HABIBI",
+     "artists": "Yogie, Diffshock",
+     "explicit": true,
+     "durationMs": 120212,
+     "preview": "https://p.scdn.co/mp3-preview/f6b70934653d3a9dd49f620a1bdb5ce98fe28e6d",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/c7/a4/10/c7a41023-62ac-99d6-2b76-131e7c656be7/mzaf_5417180859474737914.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/11pUmcIlijG48BVQ53y4zk",
+     "apple": "https://music.apple.com/in/album/habibi/1656200775?i=1656200990&uo=4"
+    }
+   ],
+   "credits": [
+    {
+     "song": "SHAANE",
+     "lines": [
+      "Written & Performed YOGIE",
+      "SHAANE produced by NEWWAY",
+      "Mixed & Mastered by KENJI DISTOBOT",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    },
+    {
+     "song": "ROOKIE",
+     "lines": [
+      "Written & Performed by YOGIE & ADRO",
+      "ROOKIE produced by NEWWAY",
+      "Mixed & Mastered by KENJI DISTOBOT",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    },
+    {
+     "song": "WHO'S BACK",
+     "lines": [
+      "Written & Performed YOGIE",
+      "WHO'S BACK produced by WROC",
+      "Mixed & Mastered by KENJI DISTOBOT",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    },
+    {
+     "song": "BAAZI",
+     "lines": [
+      "Written & Performed YOGIE",
+      "BAAZI Produced, Mixed & Mastered by NKSHTRA",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    },
+    {
+     "song": "HABIBI",
+     "lines": [
+      "Written & Performed YOGIE",
+      "HABIBI produced by DIFFSHOCK",
+      "Mixed & Mastered by KENJI DISTOBOT",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    }
+   ],
+   "videoIds": [
+    "4IwzlXXkJtQ",
+    "DpbJXdeCPEU",
+    "DNUjPk7sqrw",
+    "_3Nbi5s0AvM",
+    "8az4Kqvs3m0"
+   ],
+   "shortIds": []
+  },
+  {
+   "slug": "buckle-up",
+   "title": "Buckle Up",
+   "type": "Single",
+   "date": "2022-05-26",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 26 May 2022",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/4CAUFGwPRtHFi541MeKHuu",
+   "apple": "https://music.apple.com/in/album/buckle-up/1624701519",
+   "tracks": [
+    {
+     "id": "786ICW7FMJL8aIOwXK0Wyi",
+     "title": "Buckle Up",
+     "artists": "Yogie",
+     "explicit": true,
+     "durationMs": 159272,
+     "preview": "https://p.scdn.co/mp3-preview/a78837340d2f49413d8a6a03d87bbc86bcf7ff34",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/1e/96/4a/1e964add-deca-cf70-5016-c6d35feb110f/mzaf_15154425252688749426.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/786ICW7FMJL8aIOwXK0Wyi",
+     "apple": "https://music.apple.com/in/album/buckle-up/1624701519?i=1624701522&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": [
+    "8BejQVEWHj4"
+   ]
+  },
+  {
+   "slug": "beta-naaz-hai",
+   "title": "Beta Naaz Hai",
+   "type": "Single",
+   "date": "2020-06-04",
+   "artist": "Yogie",
+   "withYogie": false,
+   "dateLabel": "Released 4 Jun 2020",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/1ZocKSmGFjhPZ4WaRcvU0Z",
+   "apple": "https://music.apple.com/in/album/beta-naaz-hai-feat-sos-30key/1666411730",
+   "tracks": [
+    {
+     "id": "1a05prCVIXSXYBzZfMaAkr",
+     "title": "Beta Naaz Hai",
+     "artists": "Yogie, SOS, 30KEY",
+     "explicit": true,
+     "durationMs": 246000,
+     "preview": "https://p.scdn.co/mp3-preview/df6226caa5e0f1aedd58bf8228491a7d1a281e08",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/7d/c8/c5/7dc8c560-d749-4007-05ce-9844676740d0/mzaf_11935033092465371973.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/1a05prCVIXSXYBzZfMaAkr",
+     "apple": "https://music.apple.com/in/album/beta-naaz-hai-feat-sos-30key/1666411730?i=1666411731&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  }
+ ],
+ "appearsOn": [
+  {
+   "slug": "bagheera",
+   "title": "Bagheera",
+   "type": "Single",
+   "date": "2021-07-02",
+   "artist": "Wroc",
+   "withYogie": true,
+   "dateLabel": "Released 2 Jul 2021",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/4pQxCgbhsiaj92tuWIjOHO",
+   "apple": "https://music.apple.com/in/album/bagheera-feat-yogie/1678589224",
+   "tracks": [
+    {
+     "id": "2czbpoML3pqRqfZYycxbEZ",
+     "title": "Bagheera",
+     "artists": "Wroc, Yogie",
+     "explicit": false,
+     "durationMs": 124837,
+     "preview": "https://p.scdn.co/mp3-preview/c01ad5332feeb0e85bfd40a24daf80e7017bcdf9",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/d1/4b/27/d14b275c-8f84-b2a2-8bb4-c411eaa96a69/mzaf_2211066210825886669.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/2czbpoML3pqRqfZYycxbEZ",
+     "apple": "https://music.apple.com/in/album/bagheera-feat-yogie/1678589224?i=1678589225&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  },
+  {
+   "slug": "faazil",
+   "title": "Faazil",
+   "type": "Single",
+   "date": "2020-01-31",
+   "artist": "Wroc",
+   "withYogie": true,
+   "dateLabel": "Released 31 Jan 2020",
+   "reissue": false,
+   "spotify": "https://open.spotify.com/album/1ZYYITPGJ8ZF1aDDw3tYGZ",
+   "apple": "https://music.apple.com/in/album/faazil-feat-yogie/1678565133",
+   "tracks": [
+    {
+     "id": "7i5rfaMbu31j00gAPxNnCv",
+     "title": "Faazil",
+     "artists": "Wroc, Yogie",
+     "explicit": false,
+     "durationMs": 200007,
+     "preview": "https://p.scdn.co/mp3-preview/2034522e4bd4ed80cc3c89c8a84b6028843c1ff4",
+     "fallback": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/7a/c4/7e/7ac47ee6-d5ba-4345-8173-63748323a037/mzaf_5269135426612464483.plus.aac.p.m4a",
+     "spotify": "https://open.spotify.com/track/7i5rfaMbu31j00gAPxNnCv",
+     "apple": "https://music.apple.com/in/album/faazil-feat-yogie/1678565133?i=1678565134&uo=4"
+    }
+   ],
+   "credits": [],
+   "videoIds": [],
+   "shortIds": []
+  }
+ ],
+ "videos": [
+  {
+   "id": "tWkMN-yKbRQ",
+   "title": "kis.khet.ki.mooli - yogie & forgotmykeys",
+   "song": "kis.khet.ki.mooli",
+   "artists": "yogie & forgotmykeys",
+   "date": "2026-12-24",
+   "dateLabel": "24 Dec 2026",
+   "ratio": 1.333,
+   "durationSeconds": 108,
+   "credits": [
+    "Written & Performed by Yogie",
+    "Produced by forgotmykeys",
+    "Mixed & Mastered by Torono",
+    "Directed by Yogie",
+    "Shot by Sanika Kurade",
+    "Edited by Yogie",
+    "Artwork by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "X5aFRnYcV3s",
+   "title": "everything.good.everything.alright - yogie & newway",
+   "song": "everything.good.everything.alright",
+   "artists": "yogie & newway",
+   "date": "2026-12-17",
+   "dateLabel": "17 Dec 2026",
+   "ratio": 1.333,
+   "durationSeconds": 144,
+   "credits": [
+    "Written & Performed by Yogie",
+    "Produced by Newway",
+    "Visuals by Yogie",
+    "Artwork by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "wcEJroGZDmk",
+   "title": "ain't.no.shit.freestyle - yogie",
+   "song": "ain't.no.shit.freestyle",
+   "artists": "yogie",
+   "date": "2026-11-04",
+   "dateLabel": "4 Nov 2026",
+   "ratio": 1.333,
+   "durationSeconds": 85,
+   "credits": [
+    "Written, Performed, Directed & Edited by Yogie",
+    "Shot by Sanika Kurade & Rahul Sam",
+    "Colour Grade - Abhishek Waje",
+    "Bike Stunts - Mayur Marathe & Sachin",
+    "Artwork by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "VvzCCSextD8",
+   "title": "tera.cheen.lega.sab - yogie & newway",
+   "song": "tera.cheen.lega.sab",
+   "artists": "yogie & newway",
+   "date": "2026-10-07",
+   "dateLabel": "7 Oct 2026",
+   "ratio": 1.333,
+   "durationSeconds": 102,
+   "credits": [
+    "Written & Performed by Yogie",
+    "Produced by Newway",
+    "Directed by Yogie",
+    "Shot by Shantanu Wable",
+    "Photography - Sanika Kurade",
+    "Edit - Yogie",
+    "Colour Grade by Abhishek Waje",
+    "BTS by Sanika Kurade",
+    "Artwork by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "UFkepT-YUHw",
+   "title": "Deewane Ki Hadd (EP) - Yogie & Torono | Official Jukebox",
+   "song": "Deewane Ki Hadd (EP) - Yogie & Torono | Official Jukebox",
+   "artists": "Deewane Ki Hadd (EP)",
+   "date": "2026-08-18",
+   "dateLabel": "18 Aug 2026",
+   "ratio": 1.778,
+   "durationSeconds": 420,
+   "credits": [
+    "Written & Performed by Yogie",
+    "Composed by Yogie & Torono",
+    "Produced by Torono",
+    "Written & Performed by Yogie",
+    "Composed by Yogie, Torono & Siddharth Kulkarni",
+    "Produced by Torono",
+    "Keys & Synth by Siddharth Kulkarni",
+    "Written & Performed by Yogie",
+    "Composed by Yogie, Torono & Rupesh Shirsat",
+    "Produced by Torono",
+    "Guitars by Rupesh Shirsat",
+    "Backing Vocals by Sanish Nair",
+    "3D Visualizer by NoizX",
+    "Artwork by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "p5vIu3JEJMM",
+   "title": "Yogie, Newway - Sheeshe",
+   "song": "Sheeshe",
+   "artists": "Yogie, Newway",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 168,
+   "credits": [
+    "Written by Yogie",
+    "Produced By Newway",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "xr3Ck-JU4tA",
+   "title": "Yogie - Satya (skit)",
+   "song": "Satya (skit)",
+   "artists": "Yogie",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 38,
+   "credits": [
+    "Written by Yogie",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "Zi-0yr022Kg",
+   "title": "Yogie, Newway - Blame On Me",
+   "song": "Blame On Me",
+   "artists": "Yogie, Newway",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 127,
+   "credits": [
+    "Written by Yogie",
+    "Produced By Newway",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "AZY6UxKY9tk",
+   "title": "Yogie, Mahan - Banke Bihari",
+   "song": "Banke Bihari",
+   "artists": "Yogie, Mahan",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 106,
+   "credits": [
+    "Written by Yogie",
+    "Produced By Mahan",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "aG1EknrhLU8",
+   "title": "Yogie - Patience",
+   "song": "Patience",
+   "artists": "Yogie",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 104,
+   "credits": [
+    "Written by Yogie",
+    "Produced By 1spaceboy",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "DLY6pMVSq6Q",
+   "title": "Yogie - ApeShit!",
+   "song": "ApeShit!",
+   "artists": "Yogie",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 129,
+   "credits": [
+    "Written by Yogie",
+    "Produced By 1spaceboy",
+    "Mixed & Mastered by Torono",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "UJQr9iYUboU",
+   "title": "Yogie, Diabolicme - Kaafila ft. Zedano",
+   "song": "Kaafila",
+   "artists": "Yogie, Diabolicme",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 195,
+   "credits": [
+    "Written by Yogie & Zedano",
+    "Produced By Diabolicme & 1spaceboy",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "88qlE6Egkjc",
+   "title": "Yogie, Nkshtra - Khamoshi",
+   "song": "Khamoshi",
+   "artists": "Yogie, Nkshtra",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 168,
+   "credits": [
+    "Written by Yogie",
+    "Produced By Nkshtra",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "SzM6INtnnU0",
+   "title": "Yogie, Kenji - What Do I Know ? ft. rishab",
+   "song": "What Do I Know ?",
+   "artists": "Yogie, Kenji",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 195,
+   "credits": [
+    "Written by Yogie & rishab",
+    "Produced By Kenji",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "eKa2Fh7plVM",
+   "title": "Yogie, 30KEY! - Laparwah ft. rishab",
+   "song": "Laparwah",
+   "artists": "Yogie, 30KEY!",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 85,
+   "credits": [
+    "Written by Yogie & rishab",
+    "Produced By 30KEY!",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "l9s5thP3QDA",
+   "title": "Yogie, Newway - BTDT ft. Vanishree Sahu",
+   "song": "BTDT",
+   "artists": "Yogie, Newway",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 167,
+   "credits": [
+    "Written by Yogie & Vanishree Sahu",
+    "Produced By Newway",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "ZrgQ4BqQsPw",
+   "title": "Yogie - Untitled",
+   "song": "Untitled",
+   "artists": "Yogie",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 82,
+   "credits": [
+    "Written by Yogie",
+    "Produced By 1spaceboy",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "n8v_ZlgWuRY",
+   "title": "Yogie - Sangeet (skit)",
+   "song": "Sangeet (skit)",
+   "artists": "Yogie",
+   "date": "2026-03-12",
+   "dateLabel": "12 Mar 2026",
+   "ratio": 1.333,
+   "durationSeconds": 36,
+   "credits": [
+    "Written by Yogie",
+    "Mixed & Mastered by Kenji",
+    "Artwork & Visualizer by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "3I1SIL5NzJw",
+   "title": "Yogie - Aadat | Prod. by 30KEY & Ezra Montoyo (Official Music Video)",
+   "song": "Aadat",
+   "artists": "Yogie",
+   "date": "2025-03-29",
+   "dateLabel": "29 Mar 2025",
+   "ratio": 1.333,
+   "durationSeconds": 166,
+   "credits": [
+    "Written & Performed by Yogie",
+    "Produced by 30KEY & Ezra Montoyo",
+    "Mixed & Mastered by Kenji",
+    "Directed by Rhitam Soibam",
+    "Assisted by Manik Verma",
+    "Producer : Rahul Sam",
+    "Executive Producer : Yogie & Rahul Inamdar",
+    "Line Producer : Bhoomika Ahire",
+    "Edited by Yogie",
+    "BTS : Kishore Gawande",
+    "Artwork by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "J7-7a-5f0ko",
+   "title": "Yogie - Kaanafusi | Prod. by Newway (Official Music Video)",
+   "song": "Kaanafusi",
+   "artists": "Yogie",
+   "date": "2025-01-17",
+   "dateLabel": "17 Jan 2025",
+   "ratio": 1.778,
+   "durationSeconds": 121,
+   "credits": [
+    "Written, Performed, Directed & Edited by Yogie",
+    "Produced by Newway",
+    "Mixed & Mastered by Kenji",
+    "Cinematography by Rhitam Soibam",
+    "Assisted by Rahul Sam",
+    "Production Design by Shriya Patkar",
+    "Artwork by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "Yda4WIjiin8",
+   "title": "Yogie - Kya Naam Hai ? Ft. Zedano | Prod. by Newway (Official Music Video)",
+   "song": "Kya Naam Hai ?",
+   "artists": "Yogie",
+   "date": "2024-12-15",
+   "dateLabel": "15 Dec 2024",
+   "ratio": 1.778,
+   "durationSeconds": 158,
+   "credits": [
+    "Written & Performed by Yogie & Zedano",
+    "Produced by Newway",
+    "Mixed & Mastered by Beats Infinity",
+    "Artwork by Sanika Kurade"
+   ],
+   "short": false
+  },
+  {
+   "id": "SB2wai6iIz0",
+   "title": "Yogie - Freethrow | Prod. by Wroc (Official Music Video) 2020",
+   "song": "Freethrow",
+   "artists": "Yogie",
+   "date": "2023-04-19",
+   "dateLabel": "19 Apr 2023",
+   "ratio": 1.778,
+   "durationSeconds": 109,
+   "credits": [
+    "Written & Performed by Yogie",
+    "Produced by Wroc",
+    "Shot & Edited by NoizX"
+   ],
+   "short": false
+  },
+  {
+   "id": "KxmfYyXcI3I",
+   "title": "05. Dooriyan - Yogie (with Vanishree Sahu & Wroc) | Kya Wajah Hai | 2020",
+   "song": "DOORIYAN",
+   "artists": "05. Dooriyan",
+   "date": "2023-04-17",
+   "dateLabel": "17 Apr 2023",
+   "ratio": 1.778,
+   "durationSeconds": 115,
+   "credits": [
+    "Dooriyan performed by Yogie & Vanishree Sahu",
+    "Written and Composed by Yogie",
+    "Produced by Wroc",
+    "Artwork by Anup Gaikwad aka Wahdafu"
+   ],
+   "short": false
+  },
+  {
+   "id": "noiuyQwtvec",
+   "title": "03. Majboori - Yogie (with Vanishree Sahu & Wroc) | Kya Wajah Hai | 2020",
+   "song": "MAJBOORI",
+   "artists": "03. Majboori",
+   "date": "2023-04-17",
+   "dateLabel": "17 Apr 2023",
+   "ratio": 1.778,
+   "durationSeconds": 154,
+   "credits": [
+    "Majboori performed by Yogie & Vanishree Sahu",
+    "Written and Composed by Yogie & Vanishree Sahu",
+    "Produced by Wroc",
+    "Artwork by Anup Gaikwad aka Wahdafu"
+   ],
+   "short": false
+  },
+  {
+   "id": "DVYMGH2weXw",
+   "title": "04. Layak - Yogie (with Vanishree Sahu & Wroc) | Kya Wajah Hai | 2020",
+   "song": "LAYAK",
+   "artists": "04. Layak",
+   "date": "2023-04-17",
+   "dateLabel": "17 Apr 2023",
+   "ratio": 1.778,
+   "durationSeconds": 143,
+   "credits": [
+    "Layak performed by Yogie & Vanishree Sahu",
+    "Written and Composed by Yogie & Vanishree Sahu",
+    "Produced by Wroc",
+    "Artwork by Anup Gaikwad aka Wahdafu"
+   ],
+   "short": false
+  },
+  {
+   "id": "ELisU2sQC28",
+   "title": "02. Wajah - Yogie (with Vanishree Sahu & Wroc) | Kya Wajah Hai | 2020",
+   "song": "WAJAH",
+   "artists": "02. Wajah",
+   "date": "2023-04-17",
+   "dateLabel": "17 Apr 2023",
+   "ratio": 1.778,
+   "durationSeconds": 180,
+   "credits": [
+    "Wajah performed by Yogie & Vanishree Sahu",
+    "Written and Composed by Yogie & Vanishree Sahu",
+    "Produced by Wroc",
+    "Artwork by Anup Gaikwad aka Wahdafu"
+   ],
+   "short": false
+  },
+  {
+   "id": "hROo1-bt56Y",
+   "title": "01. Soona - Yogie (with Vanishree Sahu & Wroc) | Kya Wajah Hai | 2020",
+   "song": "SOONA",
+   "artists": "01. Soona",
+   "date": "2023-04-17",
+   "dateLabel": "17 Apr 2023",
+   "ratio": 1.778,
+   "durationSeconds": 105,
+   "credits": [
+    "Soona performed by Yogie & Vanishree Sahu",
+    "Written and Composed by Yogie",
+    "Produced by Wroc",
+    "Artwork by Anup Gaikwad aka Wahdafu"
+   ],
+   "short": false
+  },
+  {
+   "id": "4IwzlXXkJtQ",
+   "title": "05. HABIBI",
+   "song": "HABIBI",
+   "artists": "05. HABIBI",
+   "date": "2023-01-01",
+   "dateLabel": "1 Jan 2023",
+   "ratio": 1.778,
+   "durationSeconds": 120,
+   "credits": [
+    "Written & Performed YOGIE",
+    "HABIBI produced by DIFFSHOCK",
+    "Mixed & Mastered by KENJI DISTOBOT",
+    "Styled by PRATHIKSHA SHETTY",
+    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+   ],
+   "short": false
+  },
+  {
+   "id": "DpbJXdeCPEU",
+   "title": "04. BAAZI",
+   "song": "BAAZI",
+   "artists": "04. BAAZI",
+   "date": "2022-12-31",
+   "dateLabel": "31 Dec 2022",
+   "ratio": 1.778,
+   "durationSeconds": 126,
+   "credits": [
+    "Written & Performed YOGIE",
+    "BAAZI Produced, Mixed & Mastered by NKSHTRA",
+    "Styled by PRATHIKSHA SHETTY",
+    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+   ],
+   "short": false
+  },
+  {
+   "id": "DNUjPk7sqrw",
+   "title": "03. WHO'S BACK",
+   "song": "WHO'S BACK",
+   "artists": "03. WHO'S BACK",
+   "date": "2022-12-15",
+   "dateLabel": "15 Dec 2022",
+   "ratio": 1.778,
+   "durationSeconds": 122,
+   "credits": [
+    "Written & Performed YOGIE",
+    "WHO'S BACK produced by WROC",
+    "Mixed & Mastered by KENJI DISTOBOT",
+    "Styled by PRATHIKSHA SHETTY",
+    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+   ],
+   "short": false
+  },
+  {
+   "id": "_3Nbi5s0AvM",
+   "title": "02. ROOKIE",
+   "song": "ROOKIE",
+   "artists": "02. ROOKIE",
+   "date": "2022-12-12",
+   "dateLabel": "12 Dec 2022",
+   "ratio": 1.778,
+   "durationSeconds": 132,
+   "credits": [
+    "Written & Performed by YOGIE & ADRO",
+    "ROOKIE produced by NEWWAY",
+    "Mixed & Mastered by KENJI DISTOBOT",
+    "Styled by PRATHIKSHA SHETTY",
+    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+   ],
+   "short": false
+  },
+  {
+   "id": "8az4Kqvs3m0",
+   "title": "01. SHAANE",
+   "song": "SHAANE",
+   "artists": "01. SHAANE",
+   "date": "2022-12-11",
+   "dateLabel": "11 Dec 2022",
+   "ratio": 1.832,
+   "durationSeconds": 135,
+   "credits": [
+    "Written & Performed YOGIE",
+    "SHAANE produced by NEWWAY",
+    "Mixed & Mastered by KENJI DISTOBOT",
+    "Styled by PRATHIKSHA SHETTY",
+    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+   ],
+   "short": false
+  },
+  {
+   "id": "e6zGNZYmJxY",
+   "title": "YOGIE X B3ATS INFINITY - SIFAR | [ 'ALTAIR' ALBUM ]",
+   "song": "YOGIE X B3ATS INFINITY - SIFAR | [ 'ALTAIR' ALBUM ]",
+   "artists": "YOGIE X B3ATS INFINITY",
+   "date": "2020-04-14",
+   "dateLabel": "14 Apr 2020",
+   "ratio": 1.778,
+   "durationSeconds": 104,
+   "credits": [],
+   "short": false
+  },
+  {
+   "id": "eomlpcdiqS4",
+   "title": "YOGIE - 201 | KATOPTRIS REMIX",
+   "song": "201",
+   "artists": "YOGIE",
+   "date": "2020-01-15",
+   "dateLabel": "15 Jan 2020",
+   "ratio": 1.778,
+   "durationSeconds": 164,
+   "credits": [
+    "Artwork by : Wizard Media Studioz"
+   ],
+   "short": false
+  },
+  {
+   "id": "t_ew_AgG8kw",
+   "title": "YOGIE x LAZER - BAD TRIP [OFFICIAL MUSIC VIDEO]",
+   "song": "YOGIE x LAZER - BAD TRIP [OFFICIAL MUSIC VIDEO]",
+   "artists": "YOGIE x LAZER",
+   "date": "2019-06-24",
+   "dateLabel": "24 Jun 2019",
+   "ratio": 1.765,
+   "durationSeconds": 143,
+   "credits": [],
+   "short": false
+  },
+  {
+   "id": "gWlraylN37w",
+   "title": "YOGIE - SHAYADSE",
+   "song": "YOGIE - SHAYADSE",
+   "artists": "YOGIE",
+   "date": "2019-06-05",
+   "dateLabel": "5 Jun 2019",
+   "ratio": 2,
+   "durationSeconds": 104,
+   "credits": [],
+   "short": false
+  },
+  {
+   "id": "Ya0Z_BsFJfg",
+   "title": "YOGIE X DIRECTCHOKO - D' FLEX [OFFICIAL MUSIC VIDEO]",
+   "song": "YOGIE X DIRECTCHOKO - D' FLEX [OFFICIAL MUSIC VIDEO]",
+   "artists": "YOGIE X DIRECTCHOKO",
+   "date": "2019-05-29",
+   "dateLabel": "29 May 2019",
+   "ratio": 1.778,
+   "durationSeconds": 170,
+   "credits": [
+    "Shot & Edit by : Ajinkya Jog"
+   ],
+   "short": false
+  },
+  {
+   "id": "r0mrqbwZDmw",
+   "title": "YOGIE - MASHOOR (Unmixed track)",
+   "song": "YOGIE - MASHOOR (Unmixed track)",
+   "artists": "YOGIE",
+   "date": "2019-04-28",
+   "dateLabel": "28 Apr 2019",
+   "ratio": 1,
+   "durationSeconds": 181,
+   "credits": [],
+   "short": false
+  },
+  {
+   "id": "3jB3y4-pB40",
+   "title": "YOGIE - KHAYALON MEIN [OFFICIAL MUSIC VIDEO]",
+   "song": "YOGIE - KHAYALON MEIN [OFFICIAL MUSIC VIDEO]",
+   "artists": "YOGIE",
+   "date": "2019-04-01",
+   "dateLabel": "1 Apr 2019",
+   "ratio": 1.778,
+   "durationSeconds": 121,
+   "credits": [
+    "Shot by : Kalpesh Kerkar"
+   ],
+   "short": false
+  },
+  {
+   "id": "Z7QsC6J_kAc",
+   "title": "YOGIE - SANKI MAHOL [OFFICIAL MUSIC VIDEO] | 2019",
+   "song": "YOGIE - SANKI MAHOL [OFFICIAL MUSIC VIDEO] | 2019",
+   "artists": "YOGIE",
+   "date": "2019-02-08",
+   "dateLabel": "8 Feb 2019",
+   "ratio": 1.778,
+   "durationSeconds": 248,
+   "credits": [],
+   "short": false
+  }
+ ],
+ "shorts": [
+  {
+   "id": "Irv5I-Pck9A",
+   "title": "e.g.e.a out now !!",
+   "song": "everything.good.everything.alright",
+   "artists": "e.g.e.a out now !!",
+   "date": "2026-12-22",
+   "dateLabel": "22 Dec 2026",
+   "ratio": 0.563,
+   "durationSeconds": 19,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "tniDJ_d0xEY",
+   "title": "everything.good.everything.alright out now. #rap #dhh #yogie #newrelease #viral",
+   "song": "everything.good.everything.alright",
+   "artists": "everything.good.everything.alright out now. #rap #dhh #yogie #newrelease #viral",
+   "date": "2026-12-18",
+   "dateLabel": "18 Dec 2026",
+   "ratio": 0.563,
+   "durationSeconds": 19,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "ZRCrWJJiRW0",
+   "title": "full video live on my youtube. #dhh #rap #yogie #musicvideo #hiphop # #rapper #edit #newrelease",
+   "song": "full video live on my youtube. #dhh #rap #yogie #musicvideo #hiphop # #rapper #edit #newrelease",
+   "artists": "full video live on my youtube. #dhh #rap #yogie #musicvideo #hiphop # #rapper #edit #newrelease",
+   "date": "2026-10-12",
+   "dateLabel": "12 Oct 2026",
+   "ratio": 0.563,
+   "durationSeconds": 23,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "b8rN_XikCqw",
+   "title": "tera.cheen.lega.sab (music video) out now ‼️",
+   "song": "tera.cheen.lega.sab",
+   "artists": "tera.cheen.lega.sab (music video) out now ‼️",
+   "date": "2026-10-11",
+   "dateLabel": "11 Oct 2026",
+   "ratio": 0.563,
+   "durationSeconds": 16,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "2i0ZPiBpJus",
+   "title": "tera.cheen.lega.sab (Official Video) out now.",
+   "song": "tera.cheen.lega.sab",
+   "artists": "tera.cheen.lega.sab (Official Video) out now.",
+   "date": "2026-10-10",
+   "dateLabel": "10 Oct 2026",
+   "ratio": 0.563,
+   "durationSeconds": 25,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "v3WRmCDHP0k",
+   "title": "02. Bewajah - Yogie, Torono & Siddharth Kulkarni | Deewane Ki Hadd (EP)",
+   "song": "Bewajah",
+   "artists": "02. Bewajah",
+   "date": "2026-09-01",
+   "dateLabel": "1 Sep 2026",
+   "ratio": 0.563,
+   "durationSeconds": 48,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "C_4aXdseFJk",
+   "title": "Deewane Ki Hadd (EP) - Yogie & Torono is out now!!! #rap #hiphop #rnb #newmusic #dhh",
+   "song": "Deewane Ki Hadd (EP) - Yogie & Torono is out now!!! #rap #hiphop #rnb #newmusic #dhh",
+   "artists": "Deewane Ki Hadd (EP)",
+   "date": "2026-08-19",
+   "dateLabel": "19 Aug 2026",
+   "ratio": 0.563,
+   "durationSeconds": 20,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "KNIhUSn8jeA",
+   "title": "Yogie, 1spaceboy - ApeShit!",
+   "song": "ApeShit!",
+   "artists": "Yogie, 1spaceboy",
+   "date": "2026-06-04",
+   "dateLabel": "4 Jun 2026",
+   "ratio": 0.563,
+   "durationSeconds": 27,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "PxIG0Srdz9w",
+   "title": "Yogie, 1spaceboy - ApeShit!",
+   "song": "ApeShit!",
+   "artists": "Yogie, 1spaceboy",
+   "date": "2026-04-02",
+   "dateLabel": "2 Apr 2026",
+   "ratio": 0.563,
+   "durationSeconds": 24,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "jvzdHxgNovA",
+   "title": "Yogie, 30KEY! - Laparwah ft. rishab",
+   "song": "Laparwah",
+   "artists": "Yogie, 30KEY!",
+   "date": "2026-03-30",
+   "dateLabel": "30 Mar 2026",
+   "ratio": 0.563,
+   "durationSeconds": 36,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "iRKFcF251L8",
+   "title": "Yogie, Mahan - Banke Bihari",
+   "song": "Banke Bihari",
+   "artists": "Yogie, Mahan",
+   "date": "2026-03-27",
+   "dateLabel": "27 Mar 2026",
+   "ratio": 0.563,
+   "durationSeconds": 37,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "RrlJvU5wjhU",
+   "title": "Yogie, Kenji - Laparwah ft. rishab",
+   "song": "Laparwah",
+   "artists": "Yogie, Kenji",
+   "date": "2026-03-18",
+   "dateLabel": "18 Mar 2026",
+   "ratio": 0.563,
+   "durationSeconds": 26,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "AB8DjyH3KXU",
+   "title": "Yogie, Newway - BTDT ft. Vanishree Sahu",
+   "song": "BTDT",
+   "artists": "Yogie, Newway",
+   "date": "2026-03-17",
+   "dateLabel": "17 Mar 2026",
+   "ratio": 0.563,
+   "durationSeconds": 29,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "ouSw6om_1BA",
+   "title": "Spotify check guys Modd👌🏻",
+   "song": "Modd",
+   "artists": "Spotify check guys Modd👌🏻",
+   "date": "2025-05-18",
+   "dateLabel": "18 May 2025",
+   "ratio": 0.563,
+   "durationSeconds": 34,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "OxZqFyhN5BU",
+   "title": "Zara sa bhoola rasta, pohocha me tere tak🫵",
+   "song": "Zara sa bhoola rasta, pohocha me tere tak🫵",
+   "artists": "Zara sa bhoola rasta, pohocha me tere tak🫵",
+   "date": "2025-04-03",
+   "dateLabel": "3 Apr 2025",
+   "ratio": 0.563,
+   "durationSeconds": 27,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "9g6-2YBOPZA",
+   "title": "Aadat Music Video is live now.",
+   "song": "Aadat",
+   "artists": "Aadat Music Video is live now.",
+   "date": "2025-04-02",
+   "dateLabel": "2 Apr 2025",
+   "ratio": 0.563,
+   "durationSeconds": 29,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "U_56nsKFzcU",
+   "title": "Kaanafusi Music video is out on youtube.",
+   "song": "Kaanafusi",
+   "artists": "Kaanafusi Music video is out on youtube.",
+   "date": "2025-01-18",
+   "dateLabel": "18 Jan 2025",
+   "ratio": 0.563,
+   "durationSeconds": 28,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "W0sIYQPthwA",
+   "title": "KYA NAAM HAI IS OUT EVERYWHERE.",
+   "song": "Kya Naam Hai ?",
+   "artists": "KYA NAAM HAI IS OUT EVERYWHERE.",
+   "date": "2024-12-15",
+   "dateLabel": "15 Dec 2024",
+   "ratio": 0.563,
+   "durationSeconds": 21,
+   "credits": [],
+   "short": true
+  },
+  {
+   "id": "8BejQVEWHj4",
+   "title": "Buckle Up is out now on Kalamkaar's Youtube channel.",
+   "song": "Buckle Up",
+   "artists": "Buckle Up is out now on Kalamkaar's Youtube channel.",
+   "date": "2022-05-29",
+   "dateLabel": "29 May 2022",
+   "ratio": 0.563,
+   "durationSeconds": 15,
+   "credits": [],
+   "short": true
+  }
+ ],
+ "reels": [
+  {
+   "code": "DhLrkqQtteO",
+   "url": "https://www.instagram.com/reel/DhLrkqQtteO/",
+   "date": "2026-12-20T19:54:36Z",
+   "dateLabel": "20 Dec 2026",
+   "caption": "e.g.e.a link in my bio",
+   "wide": false
+  },
+  {
+   "code": "DhGXrjit1xI",
+   "url": "https://www.instagram.com/reel/DhGXrjit1xI/",
+   "date": "2026-12-18T18:14:10Z",
+   "dateLabel": "18 Dec 2026",
+   "caption": "e.g.e.a out now ‼️",
+   "wide": false
+  },
+  {
+   "code": "DhDJkOPt0ug",
+   "url": "https://www.instagram.com/reel/DhDJkOPt0ug/",
+   "date": "2026-12-17T12:15:12Z",
+   "dateLabel": "17 Dec 2026",
+   "caption": "e.g.e.a visualizer out on youtube. Link in my bio‼️",
+   "wide": true
+  },
+  {
+   "code": "DfXZx9it4Bk",
+   "url": "https://www.instagram.com/reel/DfXZx9it4Bk/",
+   "date": "2026-11-05T15:56:14Z",
+   "dateLabel": "5 Nov 2026",
+   "caption": "I do this for the culture😤‼️",
+   "wide": false
+  },
+  {
+   "code": "DfUkj4-tmvy",
+   "url": "https://www.instagram.com/reel/DfUkj4-tmvy/",
+   "date": "2026-11-04T13:34:57Z",
+   "dateLabel": "4 Nov 2026",
+   "caption": "a.n.s.f music video out on youtube‼️",
+   "wide": false
+  },
+  {
+   "code": "DfFT11dtRy5",
+   "url": "https://www.instagram.com/reel/DfFT11dtRy5/",
+   "date": "2026-10-29T15:20:00Z",
+   "dateLabel": "29 Oct 2026",
+   "caption": "ain’t.no.shit.freestyle (music video) out now ‼️",
+   "wide": false
+  },
+  {
+   "code": "DfBvlDFtWZo",
+   "url": "https://www.instagram.com/reel/DfBvlDFtWZo/",
+   "date": "2026-10-28T06:05:52Z",
+   "dateLabel": "28 Oct 2026",
+   "caption": "a.n.s.f kal raat 12 baje. Music Video on 4th Nov‼️",
+   "wide": false
+  },
+  {
+   "code": "DeZuGxctYCH",
+   "url": "https://www.instagram.com/reel/DeZuGxctYCH/",
+   "date": "2026-10-12T17:03:07Z",
+   "dateLabel": "12 Oct 2026",
+   "caption": "Bhot khaali time tha yaar 😮‍💨 what do you think ?",
+   "wide": false
+  },
+  {
+   "code": "DeV7c5JNMc_",
+   "url": "https://www.instagram.com/reel/DeV7c5JNMc_/",
+   "date": "2026-10-11T05:43:50Z",
+   "dateLabel": "11 Oct 2026",
+   "caption": "Full music video link in my bio ‼️",
+   "wide": true
+  },
+  {
+   "code": "DeM880ntT-i",
+   "url": "https://www.instagram.com/reel/DeM880ntT-i/",
+   "date": "2026-10-07T18:01:55Z",
+   "dateLabel": "7 Oct 2026",
+   "caption": "",
+   "wide": false
+  }
+ ],
+ "links": {
+  "spotify": "https://open.spotify.com/artist/0k1QoIyQOMeSOh9X8JTtSJ",
+  "apple": "https://music.apple.com/in/artist/yogie/1498321517",
+  "youtube": "https://www.youtube.com/@yogiemusic19",
+  "instagram": "https://www.instagram.com/yogiemusic/"
+ }
+}

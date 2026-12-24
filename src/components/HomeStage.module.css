@@ -1,0 +1,582 @@
+/*
+ * --k is one design pixel of the hero (390 x 844, 768 x 1024 or 1440 x 840), scaled to the screen.
+ * --s is one millimetre on the shelf. The 3D stage reads the resulting boxes, so layout lives only here.
+ */
+.track {
+  --k: clamp(0.6px, min(calc(100vw / 390), calc(100svh / 844)), 1.6px);
+  --s: max(2.28px, min(calc((100vw - 32px) / 125), calc((100svh - 190px) / 262.2)));
+  --stage: max(100svh, calc(262.2 * var(--s) + 190px));
+  position: relative;
+}
+.pin {
+  --p: 0;
+  position: relative;
+}
+.target {
+  position: absolute;
+  bottom: calc(100svh - var(--header));
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.canvas canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- hero ---- */
+.hero {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+}
+.hero + .canvas + .hero {
+  margin-top: -100svh;
+}
+.mark {
+  position: absolute;
+  left: 16px;
+  top: calc(66 * var(--k));
+  width: calc(358 * var(--k));
+}
+.mark svg {
+  width: 100%;
+  overflow: visible;
+}
+.group {
+  transform: translateY(calc(clamp(0, (var(--p) - 0.1 - var(--i) * 0.035) * 3.2, 1) * clamp(0, (var(--p) - 0.1 - var(--i) * 0.035) * 3.2, 1) * 560px));
+}
+.group path {
+  animation: settle 700ms var(--out) calc(var(--i) * 60ms) backwards;
+}
+@keyframes settle {
+  from {
+    transform: translateY(8px);
+  }
+}
+.heroCd :global(p) {
+  opacity: clamp(0, 1 - (var(--p) - 0.04) * 9, 1);
+}
+/* On a phone the hint shares the line with the artist and date. */
+.heroCd :global(p) {
+  top: calc(100svh - 304 * var(--k) - 74px);
+  left: auto;
+  right: calc(156 * var(--k) + 16px - 50vw);
+  line-height: 18px;
+}
+.heroCd {
+  --mm: calc(2.2 * var(--k));
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(250 * var(--k));
+  transform: translateX(-50%);
+}
+.copy {
+  position: absolute;
+  inset: auto 16px calc(40 * var(--k));
+  z-index: 2;
+  opacity: clamp(0, 1 - (var(--p) - 0.04) * 9, 1);
+}
+.role {
+  display: none;
+}
+.copy .subtitle {
+  font-size: calc(33 * var(--k));
+  white-space: nowrap;
+}
+.by {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  color: #a6a6a6;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: calc(14 * var(--k));
+}
+.actions :global(.button) {
+  flex: 1;
+  padding-inline: 18px;
+}
+.actions :global(.link) {
+  white-space: nowrap;
+}
+.cue {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 2px;
+  height: calc(20 * var(--k));
+  padding-inline: var(--margin);
+  transform: translateY(calc(var(--p) * 900%));
+}
+.cue span {
+  flex: 1;
+  box-shadow: inset 0 1px 0 #6a6a6a, inset 1px 0 0 #3a3a3a, inset -1px 0 0 #3a3a3a;
+}
+
+/* ---- shelf ---- */
+.shelf {
+  position: relative;
+  padding: calc(var(--header) + 4px) var(--margin) 32px;
+}
+.shelfTop {
+  display: grid;
+  gap: 2px;
+}
+.shelfTitle {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.shelfInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  white-space: nowrap;
+}
+.shelfInfo p {
+  color: #a6a6a6;
+}
+.mouseOnly,
+.order {
+  display: none;
+}
+.spines {
+  position: relative;
+  width: calc(125 * var(--s));
+  margin: 0 auto;
+}
+.spines li {
+  height: calc(11.4 * var(--s));
+}
+.spines li:nth-child(even) {
+  transform: translateX(4px);
+}
+.spines li:nth-child(odd) {
+  transform: translateX(-4px);
+}
+.spine {
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--s));
+  width: 100%;
+  height: calc(10.4 * var(--s));
+  padding: calc(1.2 * var(--s));
+  padding-right: calc(3 * var(--s));
+  background: var(--paper-tone);
+  color: var(--ink-tone);
+  box-shadow: inset 0 0 0 1px #6a6a6a;
+  white-space: nowrap;
+}
+.spine img {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  filter: grayscale(1);
+}
+.spineTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(6 * var(--s));
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.spineTitle[data-long] {
+  font-size: calc(4.6 * var(--s));
+}
+.spineArtist,
+.spineYear {
+  font-size: calc(3.7 * var(--s));
+  line-height: 1;
+  font-weight: 500;
+}
+.pin[data-ready] .spine {
+  background: transparent;
+  box-shadow: none;
+}
+.pin[data-ready] .spine > * {
+  opacity: 0;
+}
+.spine:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.pin[data-ready] .spine:focus-visible {
+  outline: none;
+}
+
+/* ---- held ---- */
+.held {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: 100svh;
+  visibility: hidden;
+}
+.held[data-open],
+.held[data-busy] {
+  visibility: visible;
+}
+.heldCd {
+  --mm: min(calc((100vw - 48px) / 142), calc((56svh - 84px) / 194));
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(var(--header) + 8px);
+  transform: translateX(-50%);
+}
+.heldCd :global(p) {
+  display: none;
+}
+.panel {
+  position: absolute;
+  inset: 57svh 0 var(--player);
+  padding: 12px var(--margin) 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 250ms,
+    transform 450ms var(--out);
+}
+.held[data-open] .panel {
+  opacity: 1;
+  transform: none;
+}
+.panel h3 {
+  font-size: clamp(34px, 5vw, 72px);
+}
+.panel h3[data-long] {
+  font-size: clamp(28px, 3.4vw, 48px);
+}
+.panelBy {
+  margin-top: 10px;
+  font-weight: 600;
+}
+.panelTracks {
+  margin-top: 16px;
+}
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---- the pinned version ---- */
+:global(html[data-view="3d"]) .track {
+  height: calc(var(--stage) + 110svh);
+}
+:global(html[data-view="3d"]) .pin {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--stage)));
+  height: var(--stage);
+  overflow: clip;
+}
+:global(html[data-view="3d"]) .shelf {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+}
+:global(html[data-view="3d"]) .shelfTop {
+  opacity: clamp(0, (var(--p) - 0.72) * 6, 1);
+  transition: opacity 250ms;
+}
+:global(html[data-view="3d"]) .pin:not([data-phase="shelf"]) .shelf {
+  pointer-events: none;
+}
+:global(html[data-view="3d"]) .pin:not([data-phase="shelf"]):not([data-ready]) .spines {
+  opacity: 0;
+}
+:global(html[data-view="3d"]) .pin[data-phase="shelf"] .hero {
+  pointer-events: none;
+}
+:global(html[data-view="3d"]) .pin[data-phase="shelf"] :is(.heroCd, .mark) {
+  visibility: hidden;
+}
+:global(html[data-view="3d"]) .pin:not([data-ready])[data-phase="shelf"] .hero {
+  visibility: hidden;
+}
+:global(html[data-view="3d"]) .pin[data-held] .shelfTop,
+:global(html[data-view="3d"]) .pin[data-held] .spines::after {
+  opacity: 0;
+}
+
+/* ---- the flat version: hero, then shelf, then a plain panel over the shelf ---- */
+:global(html[data-view="flat"]) .held {
+  background: var(--ink);
+}
+:global(html[data-view="flat"]) .cue {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mouseOnly {
+    display: inline;
+  }
+  .touchOnly {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .track {
+    --k: clamp(0.6px, min(calc(100vw / 768), calc(100svh / 1024)), 1.6px);
+    --s: min(calc(54vw / 125), calc((100svh - 120px - var(--player)) / 262.2));
+    --stage: 100svh;
+  }
+  .mark {
+    left: var(--margin);
+    top: calc(96 * var(--k));
+    width: calc(480 * var(--k));
+  }
+  .heroCd {
+    --mm: calc(2.9 * var(--k));
+    left: auto;
+    right: calc(var(--margin) + 14 * var(--k));
+    top: calc(350 * var(--k));
+    transform: none;
+  }
+  .heroCd :global(p) {
+    top: calc(484 * var(--k));
+    right: 0;
+    width: auto;
+    line-height: 20px;
+  }
+  .order {
+    display: inline;
+  }
+  .role {
+    display: block;
+    position: absolute;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .copy {
+    inset: 0;
+    pointer-events: none;
+  }
+  .copy > * {
+    pointer-events: auto;
+  }
+  .role {
+    left: calc(var(--margin) + 496 * var(--k));
+    top: calc(92 * var(--k));
+  }
+  .copy .subtitle {
+    position: absolute;
+    left: var(--margin);
+    top: calc(764 * var(--k));
+    font-size: calc(62 * var(--k));
+  }
+  .by {
+    position: absolute;
+    left: var(--margin);
+    top: calc(834 * var(--k));
+    margin: 0;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .actions {
+    position: absolute;
+    left: var(--margin);
+    top: calc(884 * var(--k));
+    gap: 24px;
+    margin: 0;
+  }
+  .actions :global(.button) {
+    flex: none;
+    padding-inline: 24px;
+  }
+
+  .heldCd {
+    --mm: min(calc((100vw - 96px) / 232), calc((54svh - 90px) / 134));
+    top: calc(var(--header) + 24px);
+  }
+  .panel {
+    inset: 56svh 0 var(--player);
+    padding-top: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .track {
+    --k: clamp(0.6px, min(calc(100vw / 1440), calc(100svh / 840)), 1.6px);
+  }
+  .mark {
+    top: calc(96 * var(--k));
+    width: calc(640 * var(--k));
+  }
+  .heroCd {
+    --mm: calc(3.34 * var(--k));
+    left: calc(var(--margin) + 578 * var(--k));
+    right: auto;
+    top: calc(170 * var(--k));
+  }
+  /* The hint would sit on the title, so it moves down to the row of controls. */
+  .heroCd :global(p) {
+    top: calc(596 * var(--k));
+    left: auto;
+    right: 0;
+    width: auto;
+    line-height: 56px;
+  }
+  .role {
+    left: calc(var(--margin) + 660 * var(--k));
+    top: calc(92 * var(--k));
+  }
+  .copy .subtitle {
+    left: calc(var(--margin) + 660 * var(--k));
+    top: calc(640 * var(--k));
+    font-size: calc(68 * var(--k));
+  }
+  .by {
+    left: calc(var(--margin) + 662 * var(--k));
+    top: calc(714 * var(--k));
+  }
+  .actions {
+    left: calc(var(--margin) + 660 * var(--k));
+    top: calc(750 * var(--k));
+  }
+  .heldCd {
+    --mm: min(calc((58vw - 72px) / 236), calc((100svh - 240px) / 134));
+    left: 29%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .panel {
+    inset: 0 0 var(--player) 58.33%;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--header) + 24px) var(--margin) 40px 0;
+    background: none;
+  }
+  .panel > :first-child {
+    margin-top: auto;
+  }
+  .panel > :last-child {
+    margin-bottom: auto;
+  }
+  .panelTracks {
+    flex: none;
+  }
+}
+
+/* Wide screens stand the cases up; tall ones keep the stack and set the heading beside it. */
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .track {
+    --s: min(calc((100vw - 2 * var(--margin)) / 261.2), calc((100svh - 250px - var(--player)) / 125));
+  }
+  .shelf {
+    padding-top: calc(var(--header) + 8px);
+  }
+  .shelfTop {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    height: 96px;
+  }
+  .shelfTitle {
+    font-size: 88px;
+    line-height: 84px;
+    margin-left: -0.04em;
+  }
+  .shelfTitle[data-long] {
+    font-size: 56px;
+  }
+  .shelfInfo {
+    display: grid;
+    justify-items: end;
+    gap: 0;
+  }
+  .spines {
+    position: absolute;
+    left: var(--margin);
+    bottom: calc(48px + var(--player));
+    display: flex;
+    gap: calc(1 * var(--s));
+    width: auto;
+    margin: 0;
+  }
+  .spines::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: calc(100vw - 2 * var(--margin));
+    height: 1px;
+    background: #a6a6a6;
+    opacity: clamp(0, (var(--p) - 0.4) * 4, 1);
+  }
+  .spines li,
+  .spines li:nth-child(n) {
+    height: auto;
+    transform: none;
+  }
+  .spine {
+    writing-mode: vertical-rl;
+    width: calc(10.4 * var(--s));
+    height: calc(125 * var(--s));
+    padding: calc(1.2 * var(--s));
+    padding-bottom: calc(3 * var(--s));
+  }
+  .spine img {
+    width: 100%;
+    height: auto;
+  }
+  :global(html[data-view="flat"]) .shelf {
+    height: 100svh;
+  }
+  :global(html[data-view="flat"]) .spines::after {
+    opacity: 1;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .shelf {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 32px;
+    align-content: start;
+  }
+  .spines {
+    grid-area: 1 / 1;
+    margin: 0 0 0 4px;
+  }
+  .shelfTop {
+    grid-area: 1 / 2;
+    align-content: start;
+    gap: 16px;
+  }
+  .shelfTitle {
+    font-size: 64px;
+    line-height: 60px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .shelfTitle[data-long] {
+    font-size: 40px;
+    line-height: 40px;
+  }
+  .shelfInfo {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    white-space: normal;
+  }
+}

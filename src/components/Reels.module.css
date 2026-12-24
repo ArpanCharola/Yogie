@@ -1,0 +1,118 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: clamp(32px, 5vw, 72px);
+}
+.sheet {
+  display: flex;
+  gap: 0 3px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin);
+  padding-inline: var(--margin);
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.cell {
+  flex: none;
+  width: calc((100vw - var(--margin)) / 1.4);
+  scroll-snap-align: start;
+}
+/* Film strip: black frames butted together with the frame numbers printed along the edge. */
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: var(--ink);
+  overflow: hidden;
+}
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Some covers were captured with rounded corners; crop them away. */
+  scale: 1.06;
+}
+.frame img[data-wide] {
+  scale: 1;
+  object-fit: contain;
+}
+.frame:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -6px;
+}
+.ring {
+  position: absolute;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  overflow: visible;
+}
+.ring path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 350ms var(--in-out),
+    opacity 0s 350ms;
+}
+.frame:focus-visible .ring path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.edge {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.caption {
+  filter: grayscale(1); /* emoji are the only colour a caption can bring */
+  padding: 10px 12px 0 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+@media (hover: hover) {
+  .frame:hover .ring path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+@media (min-width: 768px) {
+  .cell {
+    width: calc((100vw - var(--margin)) / 3.3);
+  }
+}
+@media (min-width: 1200px) {
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 40px 3px;
+    max-width: 1680px;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .cell {
+    width: auto;
+  }
+}

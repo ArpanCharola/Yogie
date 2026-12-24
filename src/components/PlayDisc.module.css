@@ -1,0 +1,48 @@
+.disc {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.ring {
+  position: absolute;
+  inset: 2px;
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke: currentColor;
+}
+.rail {
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.fill {
+  stroke-width: 3;
+}
+.disc[data-loading] .ring {
+  animation: turn 900ms linear 300ms infinite;
+}
+.disc[data-loading] .rail {
+  stroke-dasharray: 80 40;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .disc:hover .rail {
+    opacity: 1;
+    stroke-width: 2;
+  }
+}
+@keyframes turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}

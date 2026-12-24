@@ -1,0 +1,11 @@
+export const clock = (seconds: number) => {
+  const s = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+export const coverSrc = (slug: string, width: 96 | 320 | 640 | 1024) => `/img/cover/${slug}-${width}.webp`;
+
+export const coverSrcSet = (slug: string) =>
+  ([96, 320, 640, 1024] as const).map((w) => `${coverSrc(slug, w)} ${w}w`).join(", ");

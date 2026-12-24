@@ -1,0 +1,173 @@
+.header {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+  color: var(--white);
+  pointer-events: none;
+  transition:
+    transform 450ms var(--out),
+    color 200ms;
+}
+.header > * {
+  pointer-events: auto;
+}
+.header[data-over="paper"] {
+  color: var(--ink);
+}
+.header[data-away]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.home {
+  display: grid;
+  place-items: center start;
+  width: 44px;
+  height: 44px;
+  transition: opacity 200ms;
+}
+.mark {
+  width: 32px;
+  height: 32px;
+}
+.role {
+  display: none;
+}
+/* While the big mark is on screen the small one would only repeat it. */
+.header[data-hero] .home:not(:focus-visible) {
+  opacity: 0;
+}
+.nav {
+  display: none;
+  gap: 32px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 9px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--out);
+}
+.nav a[aria-current]::after {
+  transform: none;
+}
+@media (hover: hover) {
+  .nav a:hover::after {
+    transform: none;
+  }
+}
+.toggle {
+  height: 44px;
+  padding-inline: 8px;
+  margin-right: -8px;
+}
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: calc(100dvh - var(--player));
+  max-width: none;
+  max-height: none;
+  padding: 0 var(--margin) 24px;
+  border: 0;
+  background: var(--ink);
+  color: var(--white);
+  overflow-y: auto;
+}
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+.menu::backdrop {
+  background: none;
+}
+.menuTop {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+}
+.stack {
+  margin-top: 24px;
+}
+.stack li {
+  animation: drop 450ms var(--out) calc((3 - var(--i)) * 60ms) backwards;
+}
+.stack li + li {
+  margin-top: -1px;
+}
+.stack a {
+  display: flex;
+  align-items: center;
+  height: 88px;
+  padding-inline: 16px;
+  border: 1px solid var(--white);
+  background: var(--ink);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+.stack li:nth-child(even) {
+  transform: translateX(4px);
+}
+.stack li:nth-child(even) a {
+  background: var(--white);
+  color: var(--ink);
+}
+.stack a:active {
+  text-decoration: underline;
+}
+.profiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.profiles a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+@keyframes drop {
+  from {
+    translate: 0 -60vh;
+  }
+}
+@media (max-width: 767px) {
+  .header[data-hero] .home {
+    position: absolute;
+  }
+  .header[data-hero] .role {
+    display: block;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+  .header > .toggle {
+    display: none;
+  }
+}

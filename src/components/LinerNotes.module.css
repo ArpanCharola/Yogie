@@ -1,0 +1,32 @@
+.songs {
+  display: grid;
+  gap: 40px var(--gap);
+  margin-top: clamp(40px, 7vw, 112px);
+}
+.song {
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+}
+.song dt {
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 28px;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.song dd {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+@media (min-width: 768px) {
+  .songs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 56px;
+  }
+}
+@media (min-width: 1200px) {
+  .songs:not([data-few]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

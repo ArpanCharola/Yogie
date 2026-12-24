@@ -1,0 +1,71 @@
+.footer {
+  position: relative;
+  overflow: clip;
+  padding-top: var(--section);
+  padding-bottom: var(--player);
+}
+.columns {
+  display: grid;
+  gap: 40px;
+}
+.columns a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pages,
+.profiles {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.profiles {
+  color: var(--muted);
+}
+.hello {
+  font-weight: 700;
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.hello a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 72px;
+  padding-block: 16px;
+  border-top: 1px solid var(--rule);
+}
+.ending {
+  position: relative;
+  overflow: clip;
+  height: calc((100vw - 2 * var(--margin)) * 0.45);
+}
+.ending svg {
+  position: absolute;
+  left: var(--margin);
+  width: calc(100% - 2 * var(--margin));
+  overflow: visible;
+}
+@media (hover: hover) {
+  .columns a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    color: var(--white);
+  }
+}
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+  .hello {
+    text-align: right;
+  }
+}

@@ -1,0 +1,52 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: var(--ink);
+  color: var(--white);
+}
+.overlay[open] {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+.clip {
+  position: relative;
+  width: min(400px, calc(100vw - 32px));
+  height: min(80svh, 720px);
+  background: #1c1c1c;
+}
+.clip img,
+.clip iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+}
+.clip iframe {
+  opacity: 0;
+  transition: opacity 250ms;
+}
+.clip iframe[data-on] {
+  opacity: 1;
+  background: var(--white);
+}
+.failed {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16px;
+  background: var(--ink);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+}

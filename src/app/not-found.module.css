@@ -1,0 +1,37 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 32px;
+  min-height: 100svh;
+  padding-block: calc(var(--header) + 32px) 72px;
+}
+.title {
+  font-size: clamp(36px, 9.6vw, 160px);
+}
+.shelf {
+  order: -1;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  width: 100%;
+  height: min(38vh, 340px);
+  border-bottom: 1px solid var(--white);
+}
+/* One case has gone, so its neighbour leans into the gap. */
+.shelf span {
+  width: clamp(18px, 3.2vw, 46px);
+  height: 100%;
+  box-shadow: inset 0 0 0 1px #6a6a6a;
+}
+.shelf span:nth-child(3n + 2) {
+  background: var(--paper);
+}
+.shelf span:nth-child(5) {
+  visibility: hidden;
+}
+.shelf span:nth-child(6) {
+  transform-origin: 0 100%;
+  transform: rotate(-8.5deg);
+}

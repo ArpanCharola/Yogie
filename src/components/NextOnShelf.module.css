@@ -1,0 +1,45 @@
+.section {
+  display: grid;
+  gap: 3px;
+}
+.spine {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 88px;
+  padding-inline: var(--margin);
+  border-block: 1px solid #6a6a6a;
+  transition: padding 450ms var(--out);
+}
+.spine:last-child {
+  background: var(--paper);
+  color: var(--ink);
+}
+.title {
+  font-weight: 700;
+  font-size: clamp(24px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-block: 0.1em;
+}
+.where,
+.artist {
+  font-size: 14px;
+  font-weight: 600;
+}
+.spine:focus-visible {
+  outline-offset: -6px;
+}
+@media (hover: hover) {
+  .spine:hover {
+    padding-left: calc(var(--margin) + 24px);
+  }
+}
+@media (max-width: 767px) {
+  .artist {
+    display: none;
+  }
+}

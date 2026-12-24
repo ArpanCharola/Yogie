@@ -1,0 +1,23 @@
+.heading {
+  margin-bottom: clamp(32px, 5vw, 72px);
+}
+.grid {
+  display: grid;
+  gap: 40px var(--gap);
+}
+.grid + * {
+  margin-top: 72px;
+}
+@media (min-width: 768px) {
+  .grid:not([data-lone]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .grid:not([data-lone]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid[data-lone] {
+    max-width: 66%;
+  }
+}

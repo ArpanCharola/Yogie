@@ -1,0 +1,6 @@
+.page {
+  padding-block: calc(var(--header) + clamp(32px, 6vw, 88px)) var(--section);
+}
+.helper {
+  margin-top: 24px;
+}
