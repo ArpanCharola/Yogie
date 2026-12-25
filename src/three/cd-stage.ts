@@ -10,6 +10,8 @@ const FOV = 28;
 const TILT = (4 * Math.PI) / 180;
 const SLOW_FRAME_MS = 150;
 const SAMPLE = 60;
+const CREEP_MS = 60;
+const FORWARD_MM = 5; // how far the playing case stands out of the row; more would touch the heading
 const QUARTER = Math.PI / 2;
 const LANDED = 0.62; // share of the scroll from hero to shelf after which the case is in its slot
 const FACING = { rx: 0.08, ry: 0.42, rz: 0 };
@@ -62,6 +64,8 @@ type Options = {
   host: HTMLElement;
   getRatio: (slug: string) => number;
   isMoving: (stage: CdStage) => boolean;
+  /** The release in the player, and whether its song is running. */
+  getPlaying: () => { slug: string; running: boolean } | null;
   onFail: () => void;
 };
 
@@ -126,8 +130,11 @@ export class CdStage {
   private losses = 0;
   private quality: number;
   private lastFrame = 0;
+  private lastDraw = 0;
   private readonly times: number[] = [];
   private readonly cleanups: (() => void)[] = [];
+  private readonly sizes = new ResizeObserver(() => this.relayout());
+  private watched: Element | null = null;
   readonly stats = { frames: 0 };
 
   constructor(private readonly o: Options) {
@@ -158,10 +165,10 @@ export class CdStage {
       this.lastFrame = 0;
       this.wake();
     });
-    // The page grows and shrinks without a window resize: fonts, search results, the player bar.
-    const body = new ResizeObserver(() => this.relayout());
-    body.observe(document.body);
-    this.cleanups.push(() => body.disconnect());
+    // The page grows and shrinks without a window resize: fonts, search results, the player bar. The shelf
+    // does so within an unchanged page, so `show` watches it as well.
+    this.sizes.observe(document.body);
+    this.cleanups.push(() => this.sizes.disconnect());
     gsap.ticker.add(this.tick);
   }
 
@@ -393,6 +400,9 @@ export class CdStage {
     this.move.open = guest && view.kind === "home" ? 1 : 0;
     if (view.kind === "home") {
       this.lift = view.releases.map(() => 0);
+      if (this.watched) this.sizes.unobserve(this.watched);
+      this.watched = view.slots[0] ?? null;
+      if (this.watched) this.sizes.observe(this.watched);
       if (this.shelf) view.onShelf();
       this.measureSlots();
     }
@@ -705,10 +715,13 @@ export class CdStage {
     if (document.hidden || this.disposed) return;
     const now = performance.now();
     const turning = (this.cd.root.visible || this.endCd?.root.visible) && this.o.isMoving(this);
-    if (now > this.wakeUntil && !turning) {
+    // The line on the playing spine creeps; it does not need every frame.
+    const creeping = this.shelf?.mesh.visible && now - this.lastDraw > CREEP_MS && this.o.getPlaying()?.running;
+    if (now > this.wakeUntil && !turning && !creeping) {
       this.lastFrame = 0;
       return;
     }
+    this.lastDraw = now;
     const drew = this.draw();
     if (drew && this.lastFrame) this.judgeSpeed(now - this.lastFrame);
     this.lastFrame = drew ? now : 0;
@@ -736,7 +749,7 @@ export class CdStage {
       if (p >= LANDED) return false;
       const a = this.home();
       const b = this.slotPose(0);
-      const t = smooth(segment(p, 0.1, LANDED));
+      const t = smooth(segment(p, this.upright ? 0.1 : 0.02, LANDED));
       Object.assign(pose, mix(a, b, t), { lid: 0, out: 1, away: segment(p, 0.02, 0.24), ticks: 1 - segment(p, 0.01, 0.06) });
       pose.z += Math.sin(Math.min(1, t) * Math.PI) * 30 * a.scale;
     } else {
@@ -757,8 +770,10 @@ export class CdStage {
     const area = view.shelf.getBoundingClientRect();
     if (area.top > this.height + this.over || area.bottom < -this.over || move.open >= 1) return false;
     const last = slots.length - 1;
+    const now = this.o.getPlaying();
+    const playing = now ? view.releases.findIndex((r) => r.slug === now.slug) : -1;
     slots.forEach((slot, i) => {
-      const want = i === this.hover ? 16 : 0;
+      const want = i === this.hover ? 16 : i === playing ? FORWARD_MM : 0;
       const d = want - this.lift[i];
       this.lift[i] += d * 0.22;
       if (Math.abs(d) > 0.05) settle.on = true;
@@ -769,11 +784,12 @@ export class CdStage {
       const gap = i - this.pulled;
       const e = segment(move.open, Math.min(Math.abs(gap), 12) * 0.03, 0.62 + Math.min(Math.abs(gap), 12) * 0.03);
       const apart = this.pulled >= 0 ? Math.sign(gap) * e * e * (3 - 2 * e) * (slot.lying ? this.height * 1.6 : this.width) : 0;
+      const forward = i === playing ? Math.min(1, this.lift[i] / FORWARD_MM) * (slot.lying ? 8 : 4 * slot.scale) : 0;
       // Cases come up leaning on each other and straighten from the left as the shelf arrives.
       const stand = smooth(segment(p, 0.3 + (i / last) * 0.3, 0.6 + (i / last) * 0.36));
       shelf.place(i, slot, {
-        x: at.x + (slot.lying ? 0 : part + apart),
-        y: at.y - (slot.lying ? part + apart : 0),
+        x: at.x + (slot.lying ? forward : part + apart),
+        y: at.y + (slot.lying ? -part - apart : forward),
         z: this.lift[i] * slot.scale + i * 0.02,
         lean: slot.lying ? 0 : -0.2 * (1 - stand),
         visible: i !== this.pulled && !(i === 0 && this.following && p < LANDED) && !(i === 0 && this.pulled < 0 && !this.following && p < LANDED),
@@ -781,6 +797,7 @@ export class CdStage {
     });
     shelf.light((tilt.y / TILT) * this.width * 0.5, (-tilt.x / TILT) * this.height * 0.5, Math.max(this.width, this.height) * 0.34);
     shelf.active = this.hover;
+    shelf.setPlaying(playing, now ? this.o.getRatio(now.slug) : 0);
     return true;
   }
 

@@ -38,7 +38,7 @@ export function ShortsGrid({ shorts }: { shorts: Video[] }) {
         onIndex={setOpen}
         items={shorts.map((v) => ({
           id: v.id, label: v.title, url: `https://www.youtube.com/shorts/${v.id}`,
-          src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1`, poster: poster(v.id, 960),
+          youtubeId: v.id, poster: poster(v.id, 960),
         }))}
       />
     </>

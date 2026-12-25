@@ -27,7 +27,7 @@ export class ShelfModel {
       vertexShader: SHELF_VERTEX,
       fragmentShader: SHELF_FRAGMENT,
       uniforms: {
-        uAtlas: { value: atlas.map }, uGrid: { value: new Vector2(atlas.cols, atlas.rows) }, uActive: { value: -1 }, uLamp: { value: new Vector3(0, 0, 1) },
+        uAtlas: { value: atlas.map }, uGrid: { value: new Vector2(atlas.cols, atlas.rows) }, uActive: { value: -1 }, uPlaying: { value: -1 }, uPlayed: { value: 0 }, uLamp: { value: new Vector3(0, 0, 1) },
       },
     });
     this.mesh = new InstancedMesh(geometry, material, count);
@@ -36,6 +36,12 @@ export class ShelfModel {
 
   set active(i: number) {
     this.mesh.material.uniforms.uActive.value = i;
+  }
+
+  /** The case whose song is in the player, -1 for none, and how far the song is. */
+  setPlaying(i: number, played: number) {
+    this.mesh.material.uniforms.uPlaying.value = i;
+    this.mesh.material.uniforms.uPlayed.value = played;
   }
 
   setAtlas(atlas: SpineAtlas) {

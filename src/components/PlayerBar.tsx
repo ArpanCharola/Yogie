@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePlayer } from "@/lib/hooks";
 import { player } from "@/lib/player";
 import { Cover } from "./Cover";
@@ -16,8 +16,20 @@ export function PlayerBar() {
   useEffect(() => {
     if (audio.current) player.attach(audio.current);
   }, []);
-  useEffect(() => {
-    document.documentElement.toggleAttribute("data-player", open);
+  // Everything that must stay clear of the bar uses this one number.
+  const bar = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = bar.current;
+    const root = document.documentElement;
+    if (!open || !el) return;
+    const measure = () => root.style.setProperty("--player", `${el.offsetHeight}px`);
+    measure();
+    const size = new ResizeObserver(measure);
+    size.observe(el);
+    return () => {
+      size.disconnect();
+      root.style.removeProperty("--player");
+    };
   }, [open]);
 
   const busy = status === "playing" || status === "loading";
@@ -31,7 +43,7 @@ export function PlayerBar() {
         {live}
       </p>
       {loaded && (
-        <section className={s.bar} data-player-bar="" aria-label="Player">
+        <section ref={bar} className={s.bar} data-player-bar="" aria-label="Player">
           <div className={s.cover}>
             <Cover slug={loaded.release.slug} title={loaded.release.title} sizes="48px" held eager decorative />
           </div>
@@ -48,7 +60,13 @@ export function PlayerBar() {
             <Link href={`/music/${loaded.release.slug}`} className={s.title} lang="hi-Latn">
               {loaded.track.title}
             </Link>
-            <span className={s.artists}>{failed ? "Preview unavailable. Listen on Spotify." : `Preview. ${loaded.track.artists}`}</span>
+            {failed ? (
+              <a className={s.artists} href={loaded.track.spotify} target="_blank" rel="noreferrer">
+                No preview. Listen on Spotify
+              </a>
+            ) : (
+              <span className={s.artists}>Preview. {loaded.track.artists}</span>
+            )}
           </div>
           <TickRuler title={loaded.track.title} duration={duration} moving={busy} />
           <PlayTime duration={duration} moving={busy} />

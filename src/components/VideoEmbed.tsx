@@ -1,38 +1,48 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { Video } from "@/content/types";
+import { useYouTube } from "@/lib/youtube";
+import { CloseIcon } from "./icons";
 import s from "./VideoEmbed.module.css";
 
-const GIVE_UP_MS = 8000;
-
-/** YouTube is only contacted once this is mounted, and the still behind it stays until the player is there. */
-export function VideoEmbed({ video }: { video: Video }) {
-  const [state, setState] = useState<"loading" | "playing" | "failed">("loading");
+/** YouTube is only contacted once this is mounted. The still behind it stays until the video moves. */
+export function VideoEmbed({ video, onClose }: { video: Video; onClose: () => void }) {
+  const { state, frame } = useYouTube(video.id);
+  const close = useRef<HTMLButtonElement>(null);
+  const stop = useRef(onClose);
   useEffect(() => {
-    if (state !== "loading") return;
-    const id = setTimeout(() => setState("failed"), GIVE_UP_MS);
-    return () => clearTimeout(id);
-  }, [state]);
+    stop.current = onClose;
+  });
 
-  if (state === "failed")
-    return (
-      <div className={s.failed} role="alert">
-        <p>This video did not load.</p>
-        <a className="link ui" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">
-          Watch on YouTube
-        </a>
-      </div>
-    );
+  useEffect(() => {
+    close.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      e.stopImmediatePropagation();
+      stop.current();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, []);
+
   return (
     <div className={s.stage} data-on={state === "playing" || undefined}>
-      <iframe
-        style={{ aspectRatio: video.ratio }}
-        src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1`}
-        title={video.title}
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-        allowFullScreen
-        onLoad={() => setState("playing")}
-      />
+      <div className={s.bar}>
+        <button ref={close} type="button" className="ui" onClick={onClose}>
+          Close video
+          <CloseIcon size={14} />
+        </button>
+      </div>
+      {state === "failed" ? (
+        <div className={s.failed} role="alert">
+          <p>This video did not load.</p>
+          <a className="link ui" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">
+            Watch on YouTube
+          </a>
+        </div>
+      ) : (
+        <iframe {...frame} title={video.title} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
+      )}
       {state === "loading" && (
         <span className={`${s.loading} button`} role="status">
           Loading

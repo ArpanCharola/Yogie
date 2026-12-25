@@ -40,7 +40,6 @@ const CAPTION_OVERRIDE: Record<string, string> = {
   DeV7c5JNMc_: "Full music video link in my bio ‼️",
   DeM880ntT: "",
 };
-const WIDE_REELS = new Set(["DeV7c5JNMc_", "DhDJkOPt0ug"]);
 
 const formatDate = (iso: string) =>
   new Date(iso.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-GB", {
@@ -157,7 +156,7 @@ const catalog: Catalog = {
   videos: byNewest(raw.videos.map((v) => toVideo(v, false))),
   shorts: byNewest(raw.shorts.map((v) => toVideo(v, true))),
   reels: raw.reels.map((r) => ({
-    code: r.shortcode, url: r.url, date: r.date, dateLabel: formatDate(r.date), caption: reelCaption(r), wide: WIDE_REELS.has(r.shortcode),
+    code: r.shortcode, url: r.url, date: r.date, dateLabel: formatDate(r.date), caption: reelCaption(r),
   })),
   links: {
     spotify: raw.artist.spotify.url, apple: raw.artist.itunes.url,

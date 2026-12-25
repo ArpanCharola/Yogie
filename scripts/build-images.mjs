@@ -19,6 +19,47 @@ const ratios = new Map([
   ...catalog.shorts.map((v) => [v.id, 9 / 16]),
 ]);
 
+// Black or white edges, and lines of a song, that are part of the picture file: what to keep, in source pixels.
+const KEEP = {
+  "yt-t_ew_AgG8kw": { left: 0, top: 58, width: 1280, height: 604 },
+  "yt-SB2wai6iIz0": { left: 0, top: 38, width: 1280, height: 566 },
+  "yt-8az4Kqvs3m0": { left: 28, top: 12, width: 1224, height: 696 },
+  "yt-_3Nbi5s0AvM": { left: 28, top: 12, width: 1224, height: 696 },
+  "yt-4IwzlXXkJtQ": { left: 9, top: 0, width: 1234, height: 720 },
+  "yt-DpbJXdeCPEU": { left: 9, top: 0, width: 1262, height: 720 },
+  "yt-DNUjPk7sqrw": { left: 9, top: 0, width: 1262, height: 720 },
+  "yt-Z7QsC6J_kAc": { left: 280, top: 0, width: 720, height: 720 },
+  "yt-gWlraylN37w": { left: 680, top: 30, width: 600, height: 450 },
+};
+// The booklet shows reels as full 9:16 pages. These are the pictures that survive it; the others stay whole.
+const PAGE = {
+  DfFT11dtRy5: { left: 382, top: 622, width: 442, height: 786 },
+  "DfUkj4-tmvy": { left: 400, top: 622, width: 442, height: 786 },
+  DeV7c5JNMc_: { left: 226, top: 6, width: 264, height: 470 },
+  DhDJkOPt0ug: { left: 234, top: 12, width: 290, height: 516 },
+};
+// Pictures on a plain ground of their own colour: the ground is laid again, without its seams and corners.
+const LEVEL = { DhGXrjit1xI: [610, 1486], DhLrkqQtteO: [464, 1632] };
+
+async function reelPage(file, code) {
+  const todo = [360, 720].map((w) => ({ w, out: join(OUT, "reel", `${code}-page-${w}.webp`) })).filter((t) => !existsSync(t.out));
+  if (!todo.length) return 0;
+  let base = sharp(join(SRC, file));
+  if (PAGE[code]) base = base.extract(PAGE[code]);
+  else if (LEVEL[code]) {
+    const { width, height } = await base.metadata();
+    const [top, bottom] = LEVEL[code];
+    // stats() reads the file as it is, so the sample has to be cut out first.
+    const sample = await sharp(join(SRC, file)).extract({ left: 200, top: 200, width: 100, height: 100 }).png().toBuffer();
+    const { channels } = await sharp(sample).stats();
+    const [r, g, b] = channels.map((c) => Math.round(c.mean));
+    base = base.extract({ left: 0, top, width, height: bottom - top }).extend({ top, bottom: height - bottom, background: { r, g, b } });
+  }
+  const page = await base.png({ compressionLevel: 1 }).toBuffer();
+  for (const t of todo) await sharp(page).resize(t.w, Math.round((t.w * 16) / 9), { fit: "cover" }).greyscale().webp(WEBP).toFile(t.out);
+  return todo.length;
+}
+
 function plan(file) {
   const name = file.replace(/\.jpg$/, "");
   if (name.startsWith("yt-"))
@@ -38,15 +79,18 @@ async function convert(file) {
   if (!p) return 0;
   const outDir = join(OUT, p.dir);
   mkdirSync(outDir, { recursive: true });
+  const pages = p.dir === "reel" ? await reelPage(file, p.name) : 0;
   const todo = p.widths
     .map((w) => ({ w, out: join(outDir, `${p.name}-${w}.webp`) }))
     .filter((t) => !existsSync(t.out));
-  if (!todo.length) return 0;
+  if (!todo.length) return pages;
 
   // Decode the large original once, then derive every size from the reduced copy.
   const largest = Math.max(...p.widths);
   let base = sharp(join(SRC, file));
-  if (p.dir === "video") {
+  const keep = KEEP[file.replace(/\.jpg$/, "")];
+  if (keep) base = base.extract(keep);
+  else if (p.dir === "video") {
     const { width, height } = await base.metadata();
     const w = Math.round(height * (ratios.get(p.name) ?? 16 / 9));
     if (w < width - 4)
@@ -62,7 +106,7 @@ async function convert(file) {
       .webp(WEBP)
       .toFile(t.out);
   }
-  return todo.length;
+  return pages + todo.length;
 }
 
 const files = readdirSync(SRC).filter((f) => f.endsWith(".jpg"));

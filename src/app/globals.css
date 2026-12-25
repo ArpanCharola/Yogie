@@ -1,3 +1,9 @@
+/* The part of the music section the player takes away. Registered, so that the change can be eased. */
+@property --room {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
 :root {
   --ink: #0a0a0a;
   --paper: #f2f2f2;
@@ -7,7 +13,7 @@
   --columns: 4;
   --section: 72px;
   --header: 56px;
-  --player: 0px;
+  --player: 0px; /* PlayerBar writes its real height here */
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --font: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;

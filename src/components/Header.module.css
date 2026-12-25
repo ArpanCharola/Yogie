@@ -18,8 +18,24 @@
 .header > * {
   pointer-events: auto;
 }
+/* Once there is a page behind it, the header stands on its own ground: the colour of the section below. */
+.header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--ink);
+  opacity: 0;
+  transition: background-color 200ms;
+}
+.header[data-solid]::before {
+  opacity: 1;
+}
 .header[data-over="paper"] {
   color: var(--ink);
+}
+.header[data-over="paper"]::before {
+  background: var(--paper);
 }
 .header[data-away]:not(:focus-within) {
   transform: translateY(-100%);

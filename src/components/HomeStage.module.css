@@ -1,13 +1,19 @@
 /*
  * --k is one design pixel of the hero, scaled to the screen: 390 x 844 on a phone, 768 x 1024 on a
  * tablet, 1440 x 840 when the window is wider than it is tall. The 3D stage reads the resulting boxes.
+ * --free is the window above the player; the hero and the shelf fit themselves into it.
  */
 .music {
-  --k: min(calc(100vw / 390), calc(100svh / 844), 1.6px);
+  --room: var(--player);
+  --free: calc(100svh - var(--room));
+  /* On a phone 150px of the column do not scale: header, button and small print. */
+  --k: min(calc(100vw / 390), calc((var(--free) - 150px) / 620), 1.6px);
+  transition: --room 450ms var(--out);
+  /* How far the hero has scrolled away, 0 to 1. */
+  --p: 0;
   position: relative;
 }
 .hero {
-  --p: 0;
   position: relative;
   height: 100svh;
   overflow: clip;
@@ -22,6 +28,8 @@
 .mark svg {
   width: 100%;
   overflow: visible;
+  /* On tall screens the whole name sinks with the page, or an empty screen would follow it. */
+  transform: translateY(calc(var(--p) * 75svh));
 }
 /* Each letter falls further than the one before it, so the name comes apart as it sinks. */
 .group {
@@ -42,7 +50,9 @@
   letter-spacing: -0.02em;
 }
 .role,
-.copy,
+.subtitle,
+.by,
+.actions,
 .heroCd :global(p) {
   opacity: clamp(0, 1 - (var(--p) - 0.04) * 6, 1);
 }
@@ -57,7 +67,7 @@
   z-index: 4;
   inset: calc(56px + 572 * var(--k)) 16px auto;
 }
-.subtitle {
+.copy .subtitle {
   font-size: calc(36 * var(--k));
   white-space: nowrap;
 }
@@ -73,6 +83,9 @@
   align-items: center;
   gap: 16px;
   margin-top: calc(14 * var(--k));
+  /* Last to go: it stays below the falling case until the shelf comes up. */
+  opacity: clamp(0, 1 - (var(--p) - 0.14) * 8, 1);
+  transform: translateY(calc(var(--p) * 45svh));
 }
 .actions :global(.button) {
   flex: 1;
@@ -89,7 +102,7 @@
 
 @media (min-width: 600px) {
   .music {
-    --k: min(calc(100vw / 768), calc(100svh / 1024), 1.6px);
+    --k: min(calc(100vw / 768), calc(var(--free) / 1024), 1.6px);
   }
   .mark {
     left: var(--margin);
@@ -110,16 +123,16 @@
   }
   /* The hint would sit on the title, so it moves down to the row of controls. */
   .heroCd :global(p) {
-    top: calc(100svh - 510 * var(--k) - 56px);
+    top: calc(var(--free) - 510 * var(--k) - 56px);
     left: auto;
     right: 0;
     width: auto;
     line-height: 56px;
   }
   .copy {
-    inset: auto var(--margin) calc(36 * var(--k));
+    inset: auto var(--margin) calc(36 * var(--k) + var(--room));
   }
-  .subtitle {
+  .copy .subtitle {
     font-size: calc(62 * var(--k));
   }
   .by {
@@ -129,6 +142,7 @@
   }
   .actions {
     gap: 24px;
+    transform: translateY(calc(var(--p) * 15svh));
   }
   .actions :global(.button) {
     flex: none;
@@ -138,11 +152,14 @@
 
 @media (min-width: 600px) and (min-aspect-ratio: 1/1) {
   .music {
-    --k: min(calc(100vw / 1440), calc(100svh / 840), 1.6px);
+    --k: min(calc(100vw / 1440), calc(var(--free) / 840), 1.6px);
   }
   .mark {
     top: calc(96 * var(--k));
     width: calc(640 * var(--k));
+  }
+  .mark svg {
+    transform: none;
   }
   .role {
     left: calc(var(--margin) + 660 * var(--k));
@@ -155,13 +172,17 @@
     top: calc(170 * var(--k));
   }
   .heroCd :global(p) {
-    top: calc(100svh - 204 * var(--k) - 56px);
+    top: calc(var(--free) - 204 * var(--k) - 56px);
   }
   .copy {
-    inset: auto auto calc(34 * var(--k)) calc(var(--margin) + 660 * var(--k));
+    inset: auto auto calc(34 * var(--k) + var(--room)) calc(var(--margin) + 660 * var(--k));
   }
-  .subtitle {
+  .copy .subtitle {
     font-size: calc(68 * var(--k));
+  }
+  .actions {
+    opacity: clamp(0, 1 - (var(--p) - 0.04) * 6, 1);
+    transform: none;
   }
 }
 @media (max-height: 520px) {

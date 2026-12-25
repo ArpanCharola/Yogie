@@ -60,7 +60,7 @@ export function SongList({ releases, appearsOn }: { releases: Release[]; appears
         </div>
       </div>
       <p className="sr" role="status">
-        {wanted || type ? `${plural(count, "song")} shown` : ""}
+        {wanted || type ? `${plural(count, "track")} shown` : ""}
       </p>
       {count === 0 && (
         <div className={s.empty}>

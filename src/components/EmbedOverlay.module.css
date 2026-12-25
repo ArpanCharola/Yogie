@@ -17,8 +17,9 @@
 }
 .clip {
   position: relative;
-  width: min(400px, calc(100vw - 32px));
-  height: min(80svh, 720px);
+  /* Always 9:16, so that a whole still fills it. */
+  width: min(405px, calc(100vw - 32px), calc((100dvh - 120px) * 9 / 16));
+  aspect-ratio: 9 / 16;
   background: #1c1c1c;
 }
 .clip img,
@@ -37,6 +38,12 @@
 .clip iframe[data-on] {
   opacity: 1;
   background: var(--white);
+}
+.watch {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
 }
 .failed {
   position: absolute;

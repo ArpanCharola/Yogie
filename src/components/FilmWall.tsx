@@ -38,6 +38,11 @@ export function FilmWall({ plates, label }: FilmWallProps) {
     setOpen(i);
   };
 
+  const stop = () => {
+    videoStore.stop();
+    requestAnimationFrame(() => strips.current[open]?.focus({ preventScroll: true }));
+  };
+
   const slide = (e: PointerEvent) => {
     // A running video is only left on purpose, with a press.
     if (running >= 0 || (e.pointerType !== "mouse" && e.buttons === 0)) return;
@@ -73,7 +78,7 @@ export function FilmWall({ plates, label }: FilmWallProps) {
         aria-label={label}
         data-reveal="deal"
         data-album={plates[open].videos.length > 1 || undefined}
-        style={{ "--n": plates.length, "--pairs": Math.ceil(plates[open].videos.length / 2), "--threes": Math.ceil(plates[open].videos.length / 3) } as CSSProperties}
+        style={{ "--n": plates.length, "--pairs": Math.ceil(plates[open].videos.length / 2), "--threes": Math.ceil(plates[open].videos.length / 3), "--lines": plates[open].videos[0].credits.length } as CSSProperties}
         onPointerMove={slide}
         onPointerDown={() => (openWhenPressed.current = open)}
       >
@@ -94,7 +99,7 @@ export function FilmWall({ plates, label }: FilmWallProps) {
                   draggable={false}
                 />
                 {playing === video.id && isOpen ? (
-                  <VideoEmbed key={video.id} video={video} />
+                  <VideoEmbed key={video.id} video={video} onClose={stop} />
                 ) : (
                   <a
                     ref={(el) => {

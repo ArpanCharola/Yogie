@@ -16,7 +16,7 @@
   position: absolute;
   z-index: 1;
   left: 29%;
-  top: calc(50% - var(--player) / 2 + 12px);
+  top: calc(50% - var(--room) / 2 + 12px);
   transform: translate(-50%, -50%);
 }
 .held:not([data-arrived]) .cd :global(p) {
@@ -33,7 +33,7 @@
 }
 .panel {
   position: absolute;
-  inset: calc(var(--header) + 72px) 0 var(--player) 58.33%;
+  inset: calc(var(--header) + 72px) 0 var(--room) 58.33%;
   display: flex;
   flex-direction: column;
   padding: 0 var(--margin) 32px 0;
@@ -114,7 +114,7 @@
     top: 10px;
   }
   .panel {
-    inset: calc(74px + 130 * var(--mm) + 24px) 0 var(--player);
+    inset: calc(74px + 130 * var(--mm) + 24px) 0 var(--room);
     padding: 12px var(--margin) 32px;
     overscroll-behavior: contain;
   }
@@ -127,7 +127,7 @@
 }
 @media (max-width: 1023px) and (min-aspect-ratio: 1/1), (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .held {
-    --mm: min(calc((50vw - 32px) / 226), calc((100svh - 120px - var(--player)) / 134));
+    --mm: min(calc((50vw - 32px) / 226), calc((100svh - 120px - var(--room)) / 134));
   }
   .cd {
     left: var(--margin);
@@ -135,7 +135,7 @@
     transform: none;
   }
   .panel {
-    inset: 62px 0 var(--player) 52%;
+    inset: 62px 0 var(--room) 52%;
     padding-top: 0;
   }
 }

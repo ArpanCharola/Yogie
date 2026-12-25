@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Catalog } from "@/content/types";
+import { useLayer } from "@/lib/layers";
 import { lockScroll } from "@/lib/scroll";
 import { Mark } from "./Mark";
 import s from "./Header.module.css";
@@ -20,6 +21,7 @@ export function Header({ links }: { links: Catalog["links"] }) {
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const hide = () => setOpen(false);
+  useLayer(open, hide);
 
   // Not showModal(): that would also switch off the player bar, which has to keep working here.
   useEffect(() => {

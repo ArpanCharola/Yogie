@@ -53,7 +53,7 @@ export type Video = {
   short: boolean;
 };
 
-export type Reel = { code: string; url: string; date: string; dateLabel: string; caption: string; wide: boolean };
+export type Reel = { code: string; url: string; date: string; dateLabel: string; caption: string };
 
 export type Catalog = {
   releases: Release[];

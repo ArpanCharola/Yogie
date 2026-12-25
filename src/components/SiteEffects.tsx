@@ -1,7 +1,8 @@
 "use client";
 import Lenis from "lenis";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { layers } from "@/lib/layers";
 import { player } from "@/lib/player";
 import { setLenis } from "@/lib/scroll";
 import { videoStore } from "@/lib/video-store";
@@ -13,6 +14,28 @@ const isControl = (el: EventTarget | null) =>
 export function SiteEffects() {
   const path = usePathname();
   const lastPath = useRef(path);
+  const router = useRouter();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    window.addEventListener("popstate", layers.onPopState);
+    const [depth, y] = (root.dataset.layer ?? "0 0").split(" ").map(Number);
+    layers.restore(depth, y);
+    delete root.dataset.layer;
+    // Before React sees it, so that the link itself still closes the menu but leaves the way to us.
+    const onLink = (e: MouseEvent) => {
+      if (!layers.open || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!link || link.target || link.origin !== location.origin || link.closest("[data-shelf]")) return;
+      e.preventDefault();
+      layers.leave(() => router.push(link.pathname + link.search + link.hash), link.pathname === location.pathname);
+    };
+    document.addEventListener("click", onLink, true);
+    return () => {
+      window.removeEventListener("popstate", layers.onPopState);
+      document.removeEventListener("click", onLink, true);
+    };
+  }, [router]);
 
   // Smooth wheel scrolling. Touch keeps the native feel; reduced motion turns it off.
   useEffect(() => {
@@ -79,6 +102,7 @@ export function SiteEffects() {
         const mark = bigMark?.getBoundingClientRect();
         header.toggleAttribute("data-hero", Boolean(mark && mark.top < vh * 0.7 && mark.bottom > 100));
         header.dataset.over = under.at(-1)?.dataset.tone ?? "ink";
+        header.toggleAttribute("data-solid", y > 8);
         if (Math.abs(y - last) > 6) header.toggleAttribute("data-away", y > last && y > 120);
       }
       last = y;

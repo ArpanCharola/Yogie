@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Release, Track } from "@/content/types";
 import { useIsLoadedRelease, usePlayer } from "@/lib/hooks";
+import { useLayer } from "@/lib/layers";
 import { player } from "@/lib/player";
 import { scrollToY } from "@/lib/scroll";
 import { stageHost, useStage } from "@/lib/stage-host";
@@ -19,6 +20,8 @@ import s from "./HomeStage.module.css";
 type HomeStageProps = { releases: Release[]; heroTrackId: string };
 /** Which case is in front of the shelf, whether it has arrived there, and whether WebGL draws it. */
 type Held = { index: number; arrived: boolean; drawn: boolean };
+
+const playerHeight = () => document.querySelector("[data-player-bar]")?.clientHeight ?? 0;
 
 const playingTrack = (release: Release) => {
   const now = player.getState().loaded;
@@ -37,6 +40,8 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
 
   const [held, setHeld] = useState<Held | null>(null);
   const heldNow = useRef<Held | null>(null);
+  /** The page moves up to the shelf when a case is taken out, and back again if the reader has not moved on. */
+  const moved = useRef<{ from: number; to: number } | null>(null);
   const [shown, setShown] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
@@ -67,7 +72,13 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
       const flying = stageHost.get()?.pull(index, track) ?? false;
       hold({ index, arrived: !flying, drawn: flying });
       const box = shelf.current?.getBoundingClientRect();
-      if (box && !window.matchMedia(SHEET).matches && Math.abs(box.top) > 1) scrollToY(window.scrollY + box.top);
+      moved.current = null;
+      if (box && !window.matchMedia(SHEET).matches && Math.abs(box.top) > 1) {
+        const to = window.scrollY + box.top;
+        moved.current = { from: window.scrollY, to };
+        // Lenis ends every scroll at the end of a click on a link, and a spine is one.
+        requestAnimationFrame(() => scrollToY(to));
+      }
     },
     [releases, hold],
   );
@@ -81,12 +92,16 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
       setTime(null);
       const slug = releases[now.index].slug;
       if (now.drawn) stageHost.get()?.putBack(now.index === 0 && player.getState().loaded?.release.slug === slug);
+      const back = moved.current;
+      moved.current = null;
       if (!follow) return;
+      const stayed = back && Math.abs(window.scrollY - back.to) < 4;
+      if (stayed) scrollToY(back.from);
       requestAnimationFrame(() => {
         const spine = spines.current[now.index];
         spine?.focus({ preventScroll: true });
         const box = spine?.getBoundingClientRect();
-        if (box && (box.top < 60 || box.bottom > window.innerHeight - 110)) {
+        if (!stayed && box && (box.top < 60 || box.bottom > window.innerHeight - playerHeight())) {
           const lying = box.width > box.height;
           const target = lying ? box.top - window.innerHeight / 2 : (shelf.current?.getBoundingClientRect().top ?? 0);
           scrollToY(window.scrollY + target);
@@ -95,6 +110,8 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
     },
     [releases, hold],
   );
+
+  useLayer(held !== null, () => putBack(true));
 
   // Give the stage this page's boxes, for as long as the page is here.
   const callbacks = useRef({ pull, putBack });
@@ -132,7 +149,7 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
     const read = () => {
       frame = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / el.offsetHeight));
-      el.style.setProperty("--p", p.toFixed(4));
+      el.parentElement?.style.setProperty("--p", p.toFixed(4));
     };
     const queue = () => {
       frame ||= requestAnimationFrame(read);

@@ -1,10 +1,13 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useLayer } from "@/lib/layers";
 import { player } from "@/lib/player";
 import { videoStore } from "@/lib/video-store";
+import { useYouTube } from "@/lib/youtube";
+import { PlayIcon } from "./icons";
 import s from "./EmbedOverlay.module.css";
 
-export type EmbedItem = { id: string; label: string; src: string; url: string; poster: string };
+export type EmbedItem = { id: string; label: string; url: string; poster: string; youtubeId?: string };
 
 type EmbedOverlayProps = {
   items: EmbedItem[];
@@ -14,13 +17,12 @@ type EmbedOverlayProps = {
   onIndex: (i: number | null) => void;
 };
 
-const GIVE_UP_MS = 8000;
-
 /** One modal for vertical clips. The browser's own dialog traps focus and hands it back on close. */
 export function EmbedOverlay({ items, index, service, noun, onIndex }: EmbedOverlayProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const open = index !== null;
+  useLayer(open, () => onIndex(null));
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;
@@ -50,6 +52,11 @@ export function EmbedOverlay({ items, index, service, noun, onIndex }: EmbedOver
     };
   }, [open]);
 
+  // Changing the clip can remove the focused frame, and the arrow keys would stop working with it.
+  useEffect(() => {
+    if (index !== null && document.activeElement === document.body) close.current?.focus();
+  }, [index]);
+
   const item = index === null ? null : items[index];
   const step = (by: number) => index !== null && onIndex((index + by + items.length) % items.length);
 
@@ -68,7 +75,7 @@ export function EmbedOverlay({ items, index, service, noun, onIndex }: EmbedOver
     >
       {item && (
         <>
-          <Clip key={item.id} item={item} service={service} noun={noun} />
+          <Clip item={item} service={service} noun={noun} />
           <div className={s.controls}>
             <button type="button" className="link ui" onClick={() => step(-1)}>
               Previous
@@ -76,9 +83,11 @@ export function EmbedOverlay({ items, index, service, noun, onIndex }: EmbedOver
             <button type="button" className="link ui" onClick={() => step(1)}>
               Next
             </button>
-            <a className="link ui" href={item.url} target="_blank" rel="noreferrer">
-              Open on {service}
-            </a>
+            {item.youtubeId && (
+              <a className="link ui" href={item.url} target="_blank" rel="noreferrer">
+                Open on {service}
+              </a>
+            )}
             <button ref={close} type="button" className="link ui" onClick={() => onIndex(null)}>
               Close
             </button>
@@ -89,30 +98,39 @@ export function EmbedOverlay({ items, index, service, noun, onIndex }: EmbedOver
   );
 }
 
+/** A Short plays here. A reel is shown whole; Instagram's own frame crops it, so its button leads there. */
 function Clip({ item, service, noun }: { item: EmbedItem; service: string; noun: string }) {
-  const [state, setState] = useState<"loading" | "on" | "failed">("loading");
-  useEffect(() => {
-    if (state !== "loading") return;
-    const id = setTimeout(() => setState("failed"), GIVE_UP_MS);
-    return () => clearTimeout(id);
-  }, [state]);
   return (
     <div className={s.clip}>
       <img src={item.poster} alt="" />
-      {state === "failed" ? (
-        <p className={s.failed} role="alert">
-          {service} did not load this {noun}.
-        </p>
+      {item.youtubeId ? (
+        <Short key={item.youtubeId} id={item.youtubeId} label={item.label} />
       ) : (
-        <iframe
-          src={item.src}
-          title={item.label}
-          data-on={state === "on" || undefined}
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-          allowFullScreen
-          onLoad={() => setState("on")}
-        />
+        <a className={`${s.watch} button`} href={item.url} target="_blank" rel="noreferrer">
+          <PlayIcon />
+          Watch this {noun} on {service}
+        </a>
       )}
     </div>
+  );
+}
+
+function Short({ id, label }: { id: string; label: string }) {
+  const { state, frame } = useYouTube(id);
+  if (state === "failed")
+    return (
+      <p className={s.failed} role="alert">
+        YouTube did not load this Short.
+      </p>
+    );
+  return (
+    <>
+      <iframe {...frame} title={label} data-on={state === "playing" || undefined} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
+      {state === "loading" && (
+        <span className={`${s.watch} button`} role="status">
+          Loading
+        </span>
+      )}
+    </>
   );
 }

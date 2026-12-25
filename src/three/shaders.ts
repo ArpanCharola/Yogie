@@ -285,11 +285,14 @@ export const TICKS_FRAGMENT = /* glsl */ `
 const SPINE_SAMPLE = /* glsl */ `
   uniform sampler2D uAtlas;
   uniform vec2 uGrid;
-  vec3 spineInk(float index, vec2 along) {
+  vec3 spinePrint(float index, vec2 along) {
     float col = floor(index / uGrid.y);
     float row = index - col * uGrid.y;
     vec2 uv = vec2((along.x + col) / uGrid.x, 1.0 - (row + 1.0 - along.y) / uGrid.y);
-    vec3 c = texture2D(uAtlas, uv).rgb;
+    return texture2D(uAtlas, uv).rgb;
+  }
+  vec3 spineInk(float index, vec2 along) {
+    vec3 c = spinePrint(index, along);
     return vec3(dot(c, vec3(0.2126, 0.7152, 0.0722)));
   }
   vec3 spineFace(vec2 face, float index, float light) {
@@ -334,6 +337,8 @@ export const SHELF_VERTEX = /* glsl */ `
 `;
 
 export const SHELF_FRAGMENT = /* glsl */ `
+  uniform float uPlaying; // index of the case whose song is in the player, -1 for none
+  uniform float uPlayed; // how far that song is, 0 to 1
   uniform float uActive; // index under the pointer or focus, -1 for none
   uniform vec3 uLamp; // x, y in stage pixels and reach
   varying float vIndex;
@@ -348,6 +353,13 @@ export const SHELF_FRAGMENT = /* glsl */ `
     if (vNormalL.z > 0.5) {
       float light = studio(reflect(-v, normalize(vNormalW)));
       c = spineFace(vUv, vIndex, light);
+      if (abs(vIndex - uPlaying) < 0.5) {
+        // Only the small cover is printed in colour, so the whole spine can show it.
+        c = mix(c, spinePrint(vIndex, vec2(1.0 - vUv.y, vUv.x)), 0.92);
+        float ink = 1.0 - step(0.5, spineInk(vIndex, vec2(0.6, 0.06)).r);
+        float done = step(1.0 - uPlayed, vUv.y);
+        c = mix(c, vec3(mix(1.0 - ink, ink, done)), fill(vUv.x - 0.085) * done);
+      }
       if (abs(vIndex - uActive) < 0.5) {
         vec2 e = min(vUv, 1.0 - vUv) * vec2(10.4, 125.0);
         float ground = spineInk(vIndex, vec2(0.6, 0.06)).r;

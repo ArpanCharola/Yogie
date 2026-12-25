@@ -70,6 +70,10 @@ class StageHost {
           host: this.host,
           getRatio: (slug) => (player.getState().loaded?.release.slug === slug ? player.ratio : 0),
           isMoving: (s) => player.moving && s.slugs.includes(player.getState().loaded?.release.slug),
+          getPlaying: () => {
+            const { loaded } = player.getState();
+            return loaded && { slug: loaded.release.slug, running: player.moving };
+          },
           onFail: fallBackToFlat,
         });
         this.set(stage);

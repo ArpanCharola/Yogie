@@ -1,4 +1,5 @@
 import type { Release, Track } from "@/content/types";
+import { fold } from "./format";
 import { videoStore } from "./video-store";
 
 export type Loaded = { track: Track; release: Pick<Release, "slug" | "title"> };
@@ -10,6 +11,9 @@ const GIVE_UP_MS = 10_000;
 const SEEK_EVERY_MS = 90;
 const REWIND_MS = 600;
 const EMPTY: PlayerState = { loaded: null, status: "idle", duration: 0 };
+
+/** The same recording often stands on an EP and again as a single. */
+const songKey = ({ track }: Loaded) => `${fold(track.title)}|${fold(track.artists)}`;
 
 /**
  * The one audio source of the site. React reads it through usePlayer(); the WebGL stage and the
@@ -28,6 +32,11 @@ class Player {
   private rewind: { from: number; start: number } | null = null;
   private giveUp = 0;
   private queue: Promise<Loaded[]> | null = null;
+  /** What was really played, for the way back, and where in it we are. */
+  private past: Loaded[] = [];
+  private at = -1;
+  /** Songs heard since the listener last chose one by hand. They are not played twice. */
+  private heard = new Set<string>();
 
   subscribe = (fn: () => void) => {
     this.listeners.add(fn);
@@ -93,21 +102,44 @@ class Player {
     this.start();
   }
 
+  private remember(loaded: Loaded) {
+    this.past.splice(++this.at, Infinity, loaded);
+    this.heard.add(songKey(loaded));
+  }
+
   /**
-   * Goes to the next or previous song in shelf order. After the last song of the shelf the music
-   * stops, unless the listener asked for more with the button.
+   * Forwards in shelf order, leaving out songs that were already heard; backwards through what was
+   * really played. After the last song the music stops, unless the listener asked for more with the button.
    */
   async step(by: 1 | -1, atEnd = false) {
     const before = this.state.loaded;
     if (!before) return;
     const queue = await this.getQueue();
     if (this.state.loaded !== before) return;
+    const known = this.past[this.at + by];
+    if (known && this.past[this.at] === before) {
+      this.at += by;
+      return this.go(known, atEnd);
+    }
     const at = queue.findIndex((q) => q.release.slug === before.release.slug && q.track.id === before.track.id);
     // Guest releases are not on the shelf, so they lead to its two ends.
-    const to = at < 0 && by < 0 ? queue.length - 1 : at + by;
+    let to = at < 0 && by < 0 ? queue.length - 1 : at + by;
+    if (by > 0) while (to < queue.length && this.heard.has(songKey(queue[to]))) to++;
     if (!queue.length || (atEnd && to >= queue.length)) return this.rest();
+    // Round the end of the shelf the run starts anew.
+    if (to >= queue.length) this.heard.clear();
+    const next = queue[(to + queue.length) % queue.length];
+    if (by > 0) this.remember(next);
+    else {
+      this.past.unshift(next);
+      this.at = 0;
+    }
+    this.go(next, atEnd);
+  }
+
+  private go(next: Loaded, atEnd: boolean) {
     const { rewind } = this;
-    this.load(queue[(to + queue.length) % queue.length]);
+    this.put(next);
     if (atEnd) this.rewind = rewind;
     this.start(true);
   }
@@ -130,7 +162,14 @@ class Player {
     window.setTimeout(() => this.emit(), REWIND_MS + 40);
   }
 
+  /** A song chosen by hand always plays, and a new run begins with it. */
   load(loaded: Loaded) {
+    this.heard.clear();
+    this.remember(loaded);
+    this.put(loaded);
+  }
+
+  private put(loaded: Loaded) {
     if (!this.audio) return;
     this.usingFallback = false;
     this.pendingRatio = null;
@@ -196,6 +235,9 @@ class Player {
   close() {
     window.clearTimeout(this.giveUp);
     this.audio?.pause();
+    this.past = [];
+    this.at = -1;
+    this.heard.clear();
     this.set(EMPTY);
   }
 

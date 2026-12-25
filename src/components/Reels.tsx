@@ -6,6 +6,8 @@ import { Mark } from "./Mark";
 import s from "./Reels.module.css";
 
 const poster = (code: string, w: 360 | 720) => `/img/reel/${code}-${w}.webp`;
+/** The same still, fitted to a page of the booklet. */
+const page = (code: string, w: 360 | 720) => `/img/reel/${code}-page-${w}.webp`;
 const DRAG_PX = 6;
 
 /** The reels are the pages of a CD booklet folded like a concertina, which opens as the page scrolls. */
@@ -61,13 +63,12 @@ export function Reels({ reels, profile }: { reels: Reel[]; profile: string }) {
               <button type="button" className={s.page} onClick={() => setOpen(i)} aria-label={`Open reel ${i + 1}, ${r.dateLabel}${r.caption ? `: ${r.caption}` : ""}`}>
                 <span className={s.picture}>
                   <img
-                    src={poster(r.code, 720)}
-                    srcSet={`${poster(r.code, 360)} 360w, ${poster(r.code, 720)} 720w`}
+                    src={page(r.code, 720)}
+                    srcSet={`${page(r.code, 360)} 360w, ${page(r.code, 720)} 720w`}
                     sizes="(min-width: 768px) 340px, 64vw"
                     alt=""
                     loading="lazy"
                     draggable={false}
-                    data-wide={r.wide || undefined}
                   />
                 </span>
                 <span className={s.foot}>
@@ -86,7 +87,7 @@ export function Reels({ reels, profile }: { reels: Reel[]; profile: string }) {
         index={open}
         onIndex={setOpen}
         items={reels.map((r) => ({
-          id: r.code, label: `Reel from ${r.dateLabel}`, url: r.url, src: `https://www.instagram.com/reel/${r.code}/embed/`, poster: poster(r.code, 720),
+          id: r.code, label: `Reel from ${r.dateLabel}`, url: r.url, poster: poster(r.code, 720),
         }))}
       />
     </section>

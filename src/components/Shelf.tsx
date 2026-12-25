@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type RefObject } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type RefObject } from "react";
 import type { Release } from "@/content/types";
 import { coverSrc } from "@/lib/format";
+import { usePlayer, useTicker } from "@/lib/hooks";
+import { player } from "@/lib/player";
 import { spineTone } from "@/lib/spine";
 import s from "./Shelf.module.css";
 
@@ -20,6 +22,10 @@ type ShelfProps = {
 export function Shelf({ ref, releases, drawn, away, onHover, onPull }: ShelfProps) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [entry, setEntry] = useState(0);
+  const { loaded, status } = usePlayer();
+  const list = useRef<HTMLOListElement>(null);
+  // In 3D the stage draws this line itself.
+  useTicker(() => list.current?.style.setProperty("--played", player.ratio.toFixed(3)), !drawn && status === "playing");
   const heading = hovered === null ? "The shelf" : releases[hovered].title;
 
   const hover = (i: number | null) => {
@@ -62,7 +68,7 @@ export function Shelf({ ref, releases, drawn, away, onHover, onPull }: ShelfProp
           </Link>
         </div>
       </div>
-      <ol className={s.spines} onPointerLeave={() => hover(null)}>
+      <ol ref={list} className={s.spines} onPointerLeave={() => hover(null)}>
         {releases.map((r, i) => {
           const tone = spineTone(i);
           return (
@@ -73,6 +79,7 @@ export function Shelf({ ref, releases, drawn, away, onHover, onPull }: ShelfProp
                 }}
                 href={`/music/${r.slug}`}
                 className={s.spine}
+                data-playing={r.slug === loaded?.release.slug || undefined}
                 style={{ "--paper-tone": tone.paper, "--ink-tone": tone.ink } as CSSProperties}
                 tabIndex={i === entry ? 0 : -1}
                 onClick={(e) => click(e, i)}
@@ -89,6 +96,7 @@ export function Shelf({ ref, releases, drawn, away, onHover, onPull }: ShelfProp
                   {r.title}
                 </span>
                 <span className={s.spineArtist}>{r.artist}</span>
+                {r.slug === loaded?.release.slug && <span className="sr">{status === "playing" ? "Playing now" : "In the player"}</span>}
                 {!r.reissue && <span className={s.spineYear}>{r.date.slice(0, 4)}</span>}
               </a>
             </li>
