@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { Video } from "@/content/types";
 import { EmbedOverlay } from "./EmbedOverlay";
 import { PlayIcon } from "./icons";
@@ -9,12 +9,19 @@ const poster = (id: string, w: 480 | 960) => `/img/video/${id}-${w}.webp`;
 
 export function ShortsGrid({ shorts }: { shorts: Video[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  const frames = useRef<(HTMLButtonElement | null)[]>([]);
+  const focus = useCallback((i: number) => frames.current[i]?.focus(), []);
   return (
     <>
       <ul className={s.grid}>
         {shorts.map((v, i) => (
           <li key={v.id}>
-            <button type="button" className={s.frame} onClick={() => setOpen(i)} aria-label={`Play Short: ${v.title}`}>
+            <button
+              ref={(el) => {
+                frames.current[i] = el;
+              }}
+              type="button"
+              className={s.frame} onClick={() => setOpen(i)} aria-label={`Play Short: ${v.title}`}>
               <img
                 src={poster(v.id, 480)}
                 alt=""
@@ -36,9 +43,10 @@ export function ShortsGrid({ shorts }: { shorts: Video[] }) {
         noun="Short"
         index={open}
         onIndex={setOpen}
+        onClosed={focus}
         items={shorts.map((v) => ({
           id: v.id, label: v.title, url: `https://www.youtube.com/shorts/${v.id}`,
-          youtubeId: v.id, poster: poster(v.id, 960),
+          date: v.dateLabel, caption: v.title, youtubeId: v.id, poster: poster(v.id, 960),
         }))}
       />
     </>

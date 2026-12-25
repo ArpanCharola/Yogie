@@ -35,8 +35,8 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.cd[data-armed] .disc {
-  touch-action: none;
+.cd[data-active] .disc {
+  touch-action: pan-y;
 }
 .disc[tabindex="-1"] {
   outline: none;

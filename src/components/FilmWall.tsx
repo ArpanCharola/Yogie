@@ -10,6 +10,9 @@ import { Title } from "./Title";
 import { VideoEmbed } from "./VideoEmbed";
 import s from "./FilmWall.module.css";
 
+/** A finger that moved further than this was scrolling. */
+const TAP_PX = 10;
+
 type FilmWallProps = { plates: Plate[]; label: string };
 
 const play = (video: Video) => {
@@ -28,7 +31,7 @@ export function FilmWall({ plates, label }: FilmWallProps) {
   const [picked, setPicked] = useState<Record<string, number>>({});
   const playing = useActiveVideo();
   const strips = useRef<(HTMLAnchorElement | null)[]>([]);
-  const openWhenPressed = useRef(0);
+  const pressed = useRef({ open: 0, x: 0, y: 0 });
   const last = plates.length - 1;
   const running = plates.findIndex((p) => p.videos.some((v) => v.id === playing));
 
@@ -44,8 +47,8 @@ export function FilmWall({ plates, label }: FilmWallProps) {
   };
 
   const slide = (e: PointerEvent) => {
-    // A running video is only left on purpose, with a press.
-    if (running >= 0 || (e.pointerType !== "mouse" && e.buttons === 0)) return;
+    // A finger or pen on its way over the wall is scrolling. A running video is only left with a press.
+    if (running >= 0 || e.pointerType !== "mouse") return;
     const strip = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-strip]");
     if (strip && e.currentTarget.contains(strip)) show(Number(strip.dataset.strip));
   };
@@ -53,7 +56,9 @@ export function FilmWall({ plates, label }: FilmWallProps) {
   const press = (e: MouseEvent, i: number, video: Video) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    const wasOpen = e.detail === 0 ? open === i : openWhenPressed.current === i;
+    const byKey = e.detail === 0;
+    if (!byKey && Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) > TAP_PX) return;
+    const wasOpen = byKey ? open === i : pressed.current.open === i;
     if (wasOpen) play(video);
     else show(i);
   };
@@ -80,7 +85,7 @@ export function FilmWall({ plates, label }: FilmWallProps) {
         data-album={plates[open].videos.length > 1 || undefined}
         style={{ "--n": plates.length, "--pairs": Math.ceil(plates[open].videos.length / 2), "--threes": Math.ceil(plates[open].videos.length / 3), "--lines": plates[open].videos[0].credits.length } as CSSProperties}
         onPointerMove={slide}
-        onPointerDown={() => (openWhenPressed.current = open)}
+        onPointerDown={(e) => (pressed.current = { open, x: e.clientX, y: e.clientY })}
       >
         {plates.map((p, i) => {
           const at = picked[p.id] ?? 0;

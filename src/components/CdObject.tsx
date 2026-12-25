@@ -35,9 +35,6 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
   const caseEl = useRef<HTMLDivElement>(null);
   const discEl = useRef<HTMLDivElement>(null);
   const print = useRef<SVGSVGElement>(null);
-  // On touch only a disc that was tapped may take over the finger, so the page still scrolls across others.
-  const [armedFor, setArmedFor] = useState<string | null>(null);
-  const armed = armedFor === release.slug;
   const [turned, setTurned] = useState(true);
   const drag = useRef<{ id: number; angle: number; from: number; sum: number; target: number; x: number; y: number; at: number; moved: boolean; wasPlaying: boolean } | null>(null);
   const scrubEnd = useRef(0);
@@ -56,7 +53,10 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
     const ratio = active ? player.ratio : 0;
     if (print.current) print.current.style.transform = `rotate(${ratio * 360}deg)`;
     const el = discEl.current;
-    if (el && duration && active) {
+    if (el && !active) {
+      el.setAttribute("aria-valuenow", "0");
+      el.setAttribute("aria-valuetext", "Not playing");
+    } else if (el && duration) {
       const now = Math.round(ratio * duration);
       if (el.getAttribute("aria-valuenow") !== String(now)) {
         el.setAttribute("aria-valuenow", String(now));
@@ -89,15 +89,18 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
       id: e.pointerId, angle: angleAt(e).angle, from: ratio, sum: 0, target: ratio, x: e.clientX, y: e.clientY,
       at: performance.now(), moved: false, wasPlaying: active && status === "playing",
     };
-    if (e.pointerType === "mouse" || armed) e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.pointerType === "mouse" || active) e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const move = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     if (!d.moved) {
-      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < CLICK_PX) return;
-      if (e.pointerType !== "mouse" && !armed) return;
+      const across = Math.abs(e.clientX - d.x);
+      const down = Math.abs(e.clientY - d.y);
+      if (Math.hypot(across, down) < CLICK_PX) return;
+      // A finger turns only the disc of the song in the player, and only sideways: up and down is the page.
+      if (e.pointerType !== "mouse" && (!active || down > across)) return;
       d.moved = true;
       d.angle = angleAt(e).angle;
       if (!active) player.load(loadedTrack);
@@ -134,7 +137,6 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
     }
     const still = Math.hypot(e.clientX - d.x, e.clientY - d.y) < CLICK_PX;
     if (still && performance.now() - d.at < CLICK_MS * 3) {
-      setArmedFor(release.slug);
       player.toggle(loadedTrack);
     }
   };
@@ -155,7 +157,7 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
   };
 
   return (
-    <div className={s.cd} data-covered={covered || undefined} data-armed={armed || undefined}>
+    <div className={s.cd} data-covered={covered || undefined} data-active={active || undefined}>
       <div ref={caseEl} className={s.case}>
         <Cover slug={release.slug} title={release.title} sizes="(min-width: 768px) 480px, 312px" held={held} eager />
       </div>
@@ -182,8 +184,14 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
       </div>
       {interactive && !turned && (
         <p className={`${s.hint} small`} aria-hidden="true">
-          <span className={s.mouse}>Click the disc, then turn it</span>
-          <span className={s.touch}>Tap the disc, then turn it</span>
+          {active && status === "playing" ? (
+            "Turn the disc"
+          ) : (
+            <>
+              <span className={s.mouse}>Click the disc, then turn it</span>
+              <span className={s.touch}>Tap the disc, then turn it</span>
+            </>
+          )}
         </p>
       )}
     </div>

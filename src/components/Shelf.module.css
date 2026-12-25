@@ -91,10 +91,14 @@
 }
 /* The case whose song is in the player stands forward, with its cover in colour and a line that grows. */
 .spine[data-playing] {
+  --forward: translateX(8px);
   position: relative;
   z-index: 1;
-  transform: translateX(8px);
   box-shadow: inset 0 0 0 1px var(--ink-tone);
+}
+/* Only without WebGL: the stage measures these boxes and moves the case itself. */
+:global(html:not([data-view="3d"])) .spine[data-playing] {
+  transform: var(--forward);
 }
 .spine[data-playing] img {
   filter: none;
@@ -174,10 +178,10 @@
   }
   .spines {
     position: absolute;
-    left: var(--margin);
-    bottom: calc(48px + var(--room));
+    inset: auto var(--margin) calc(48px + var(--room));
     display: flex;
-    gap: calc(1 * var(--s));
+    /* Lower cases, when the player takes room, still fill the whole board. */
+    justify-content: space-between;
     width: auto;
     margin: 0;
   }
@@ -186,7 +190,7 @@
     position: absolute;
     left: 0;
     top: 100%;
-    width: calc(100vw - 2 * var(--margin));
+    width: 100%;
     height: 1px;
     background: #a6a6a6;
     transition: opacity 250ms;
@@ -200,11 +204,13 @@
     writing-mode: vertical-rl;
     width: calc(10.4 * var(--s));
     height: calc(125 * var(--s));
+    /* Reached by key, a case brings the whole shelf into place, heading included. */
+    scroll-margin-block: calc(100svh - 48px - var(--room) - 125 * var(--s)) calc(48px + var(--room));
     gap: calc(3 * var(--s));
     padding: calc(1.2 * var(--s)) calc(1.2 * var(--s)) calc(3 * var(--s));
   }
   .spine[data-playing] {
-    transform: translateY(calc(-4 * var(--s)));
+    --forward: translateY(calc(-4 * var(--s)));
   }
   .spine[data-playing]::after {
     bottom: auto;

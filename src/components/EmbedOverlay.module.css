@@ -6,21 +6,53 @@
   max-width: none;
   max-height: none;
   border: 0;
+  /* It can be opened from a paper section, whose buttons are black. */
+  --fg: var(--white);
+  --bg: var(--ink);
+  --muted: #a6a6a6;
   background: var(--ink);
   color: var(--white);
 }
 .overlay[open] {
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: 16px;
+  gap: 14px;
+  touch-action: pan-y;
 }
 .clip {
+  --side: min(405px, calc(100vw - 32px), calc((100dvh - 236px) * 9 / 16));
   position: relative;
   /* Always 9:16, so that a whole still fills it. */
-  width: min(405px, calc(100vw - 32px), calc((100dvh - 120px) * 9 / 16));
+  width: var(--side);
   aspect-ratio: 9 / 16;
+  margin-inline: auto;
   background: #1c1c1c;
+}
+.words {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: calc(100vw - 32px);
+  max-width: 405px;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+/* Two lines are always kept, so the buttons stay in place from one clip to the next. */
+.caption {
+  height: 40px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  filter: grayscale(1); /* emoji are the only colour a caption can bring */
 }
 .clip img,
 .clip iframe {
@@ -54,6 +86,50 @@
 .controls {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 24px;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+@media (max-width: 359px) {
+  .controls {
+    column-gap: 8px;
+  }
+  .controls :global(.link) {
+    font-size: 15px;
+  }
+}
+@media (min-width: 768px) {
+  .overlay[open] {
+    grid-template-columns: auto minmax(0, 520px);
+    align-items: end;
+    gap: clamp(32px, 5vw, 80px);
+    padding-inline: var(--margin);
+  }
+  .clip {
+    --side: min(46vw, calc((100dvh - 96px) * 9 / 16));
+  }
+  .words {
+    gap: 28px;
+    width: auto;
+    max-width: none;
+    justify-items: start;
+  }
+  .meta {
+    display: grid;
+    gap: 4px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .caption {
+    height: auto;
+    font-size: clamp(32px, 3.6vw, 56px);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .caption[data-long] {
+    font-size: clamp(24px, 2.4vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
 }

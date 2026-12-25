@@ -59,6 +59,7 @@
   position: absolute;
   left: 16px;
   bottom: 16px;
+  outline: 1px solid var(--ink); /* some stills are white */
   opacity: 0;
   transition: opacity 150ms;
 }
@@ -193,7 +194,6 @@
     display: grid;
     height: auto;
     padding-top: var(--frame);
-    touch-action: pan-y;
     transition: none;
   }
   .wall[data-album] {

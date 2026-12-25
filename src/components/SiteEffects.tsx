@@ -7,6 +7,9 @@ import { player } from "@/lib/player";
 import { setLenis } from "@/lib/scroll";
 import { videoStore } from "@/lib/video-store";
 
+/** After a page change the browser may still restore a scroll position; that is not the reader scrolling. */
+const ARRIVE_MS = 500;
+
 const isControl = (el: EventTarget | null) =>
   el instanceof Element && el.closest("a, button, input, textarea, select, summary, [role=slider], dialog") !== null;
 
@@ -71,6 +74,8 @@ export function SiteEffects() {
       document.getElementById("main")?.animate([{ opacity: 0 }, { opacity: 1 }], 200);
     }
     const header = document.querySelector<HTMLElement>("[data-site-header]");
+    header?.removeAttribute("data-away");
+    const arrived = performance.now() + ARRIVE_MS;
 
     const reveal = new IntersectionObserver(
       (entries) => {
@@ -103,7 +108,8 @@ export function SiteEffects() {
         header.toggleAttribute("data-hero", Boolean(mark && mark.top < vh * 0.7 && mark.bottom > 100));
         header.dataset.over = under.at(-1)?.dataset.tone ?? "ink";
         header.toggleAttribute("data-solid", y > 8);
-        if (Math.abs(y - last) > 6) header.toggleAttribute("data-away", y > last && y > 120);
+        if (y <= 8 || performance.now() < arrived) header.removeAttribute("data-away");
+        else if (Math.abs(y - last) > 6) header.toggleAttribute("data-away", y > last && y > 120);
       }
       last = y;
       // Folded paper opens while it climbs from the bottom edge to the upper third of the window.

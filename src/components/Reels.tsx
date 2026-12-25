@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useCallback, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Reel } from "@/content/types";
 import { EmbedOverlay } from "./EmbedOverlay";
 import { Mark } from "./Mark";
@@ -13,6 +13,15 @@ const DRAG_PX = 6;
 /** The reels are the pages of a CD booklet folded like a concertina, which opens as the page scrolls. */
 export function Reels({ reels, profile }: { reels: Reel[]; profile: string }) {
   const [open, setOpen] = useState<number | null>(null);
+  const table = useRef<HTMLDivElement>(null);
+  const pages = useRef<(HTMLButtonElement | null)[]>([]);
+  /** The booklet comes back open at the reel that was seen last. */
+  const turnTo = useCallback((i: number) => {
+    const leaf = pages.current[i]?.parentElement;
+    if (!leaf || !table.current) return;
+    table.current.scrollLeft = leaf.offsetLeft + leaf.offsetWidth / 2 - table.current.clientWidth / 2;
+    pages.current[i]?.focus({ preventScroll: true });
+  }, []);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
 
   const down = (e: PointerEvent<HTMLDivElement>) => {
@@ -36,6 +45,7 @@ export function Reels({ reels, profile }: { reels: Reel[]; profile: string }) {
         </h2>
       </div>
       <div
+        ref={table}
         className={s.table}
         onPointerDown={down}
         onPointerMove={move}
@@ -60,7 +70,12 @@ export function Reels({ reels, profile }: { reels: Reel[]; profile: string }) {
           </li>
           {reels.map((r, i) => (
             <li key={r.code} className={s.leaf} style={{ "--i": i + 1 } as CSSProperties}>
-              <button type="button" className={s.page} onClick={() => setOpen(i)} aria-label={`Open reel ${i + 1}, ${r.dateLabel}${r.caption ? `: ${r.caption}` : ""}`}>
+              <button
+                ref={(el) => {
+                  pages.current[i] = el;
+                }}
+                type="button"
+                className={s.page} onClick={() => setOpen(i)} aria-label={`Open reel ${i + 1}, ${r.dateLabel}${r.caption ? `: ${r.caption}` : ""}`}>
                 <span className={s.picture}>
                   <img
                     src={page(r.code, 720)}
@@ -86,8 +101,9 @@ export function Reels({ reels, profile }: { reels: Reel[]; profile: string }) {
         noun="reel"
         index={open}
         onIndex={setOpen}
+        onClosed={turnTo}
         items={reels.map((r) => ({
-          id: r.code, label: `Reel from ${r.dateLabel}`, url: r.url, poster: poster(r.code, 720),
+          id: r.code, label: `Reel from ${r.dateLabel}`, url: r.url, poster: poster(r.code, 720), date: r.dateLabel, caption: r.caption,
         }))}
       />
     </section>
