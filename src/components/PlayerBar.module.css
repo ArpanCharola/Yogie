@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) repeat(4, 44px);
   align-items: center;
-  padding: 10px 4px calc(9px + env(safe-area-inset-bottom)) var(--margin);
+  padding: 10px 4px calc(9px + env(safe-area-inset-bottom)) var(--edge);
   background: var(--ink);
   color: var(--white);
   border-top: 1px solid #a6a6a6;
@@ -45,6 +45,7 @@
   }
 }
 .text {
+  position: relative;
   display: grid;
   min-width: 0;
   line-height: 20px;
@@ -58,6 +59,12 @@
   font-size: 14px;
   font-weight: 500;
   color: #a6a6a6;
+}
+/* The title is the link; both lines of text answer to it. */
+a.title::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
 }
 .title,
 .artists {
@@ -117,7 +124,7 @@
     grid-template-columns: 48px repeat(3, 44px) minmax(120px, 1.1fr) minmax(90px, 2fr) auto auto 44px;
     column-gap: 16px;
     height: calc(64px + env(safe-area-inset-bottom));
-    padding: 0 16px env(safe-area-inset-bottom) var(--margin);
+    padding: 0 max(16px, calc(var(--edge) - 16px)) env(safe-area-inset-bottom) var(--edge);
   }
   .cover {
     width: 48px;

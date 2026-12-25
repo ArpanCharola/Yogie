@@ -20,7 +20,6 @@ export function Footer({ links, newest }: FooterProps) {
   const { loaded } = usePlayer();
   const flat = useViewMode() === "flat";
   const { release, track } = loaded ?? newest;
-  const inColour = loaded !== null;
 
   useEffect(() => {
     const el = mark.current;
@@ -28,7 +27,7 @@ export function Footer({ links, newest }: FooterProps) {
     const near = new IntersectionObserver(
       ([e]) =>
         stageHost.setEnding(
-          e.isIntersecting ? { mark: el, release, track, inColour, onProgress: (p) => el.style.setProperty("--q", p.toFixed(4)) } : null,
+          e.isIntersecting ? { mark: el, release, track, onProgress: (p) => el.style.setProperty("--q", p.toFixed(4)) } : null,
         ),
       { rootMargin: "100% 0px" },
     );
@@ -38,7 +37,7 @@ export function Footer({ links, newest }: FooterProps) {
       stageHost.setEnding(null);
       el.style.removeProperty("--q");
     };
-  }, [flat, release, track, inColour]);
+  }, [flat, release, track]);
 
   return (
     <footer className={s.footer} data-tone="ink">

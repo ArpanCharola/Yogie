@@ -29,13 +29,12 @@
   color: var(--ink);
 }
 .title {
-  filter: grayscale(1);
   margin-top: 12px;
   font-size: 16px;
   line-height: 19px;
   font-weight: 700;
   letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;

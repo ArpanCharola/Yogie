@@ -23,7 +23,7 @@
 .booklet {
   display: flex;
   width: max-content;
-  padding: 24px var(--margin) 48px;
+  padding: 24px var(--edge) 48px;
   transform-style: preserve-3d;
   /* The pages fold away behind this flat box, which would take their clicks. */
   pointer-events: none;
@@ -96,7 +96,6 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  filter: grayscale(1); /* emoji are the only colour a caption can bring */
 }
 .date {
   grid-column: 2;

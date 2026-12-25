@@ -15,6 +15,7 @@ export type Track = {
 };
 
 export type Credits = {
+  /** Empty where a video has only one song and needs no heading. */
   song: string;
   lines: string[];
   /** Set when the YouTube description holds the lyrics. The site links there and never prints them. */
@@ -49,7 +50,7 @@ export type Video = {
   dateLabel: string;
   ratio: number;
   durationSeconds: number;
-  credits: string[];
+  credits: Credits[];
   short: boolean;
 };
 

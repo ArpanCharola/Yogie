@@ -7,7 +7,8 @@ import s from "./page.module.css";
 
 const { releases, appearsOn } = catalog;
 const count = (list: Release[]) => list.reduce((n, r) => n + r.tracks.length, 0);
-const summary = `${plural(count(releases), "track")} on ${plural(releases.length, "release")}, and ${count(appearsOn)} more on other artists’ releases.`;
+const all = [...releases, ...appearsOn];
+const summary = `${plural(count(all), "track")} on ${plural(all.length, "release")}.`;
 
 export const metadata: Metadata = {
   title: "All songs by Yogie",

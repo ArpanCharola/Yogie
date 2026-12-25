@@ -90,8 +90,7 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
       if (!now) return;
       hold(null);
       setTime(null);
-      const slug = releases[now.index].slug;
-      if (now.drawn) stageHost.get()?.putBack(now.index === 0 && player.getState().loaded?.release.slug === slug);
+      if (now.drawn) stageHost.get()?.putBack();
       const back = moved.current;
       moved.current = null;
       if (!follow) return;
@@ -108,7 +107,7 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
         }
       });
     },
-    [releases, hold],
+    [hold],
   );
 
   useLayer(held !== null, () => putBack(true));
@@ -162,7 +161,7 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
     };
   }, [flat]);
 
-  useEffect(() => stage?.setHero(heroShown, heroLoaded), [stage, heroShown, heroLoaded]);
+  useEffect(() => stage?.setHero(heroShown), [stage, heroShown]);
   useEffect(() => {
     if (held?.drawn && stage?.slugs[0] === release.slug) stage.setTrack(heldTrack);
   }, [stage, held, release, heldTrack]);
@@ -208,7 +207,7 @@ export function HomeStage({ releases, heroTrackId }: HomeStageProps) {
         </h1>
         <p className={s.role}>Rapper. Mumbai.</p>
         <div className={s.heroCd}>
-          <CdObject ref={heroCd} release={heroRelease} track={heroShown} covered={cdDrawn} held={heroLoaded} interactive={held === null} onScrub={setTime} />
+          <CdObject ref={heroCd} release={heroRelease} track={heroShown} covered={cdDrawn} interactive={held === null} onScrub={setTime} />
         </div>
         <div className={s.copy}>
           <p className={`${s.subtitle} subtitle`} lang="hi-Latn">

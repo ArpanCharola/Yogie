@@ -5,7 +5,7 @@
 .shelf {
   --s: calc((100vw - 2 * var(--margin) - 8px) / 125);
   position: relative;
-  padding: calc(var(--header) + 4px) var(--margin) 40px;
+  padding: calc(var(--header) + 4px) var(--edge) 40px;
 }
 .top {
   display: grid;
@@ -63,12 +63,13 @@
   color: var(--ink-tone);
   box-shadow: inset 0 0 0 1px #6a6a6a;
   white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .spine img {
   height: 100%;
   width: auto;
   aspect-ratio: 1;
-  filter: grayscale(1);
 }
 .spineTitle {
   flex: 1;
@@ -89,7 +90,7 @@
   line-height: 1;
   font-weight: 500;
 }
-/* The case whose song is in the player stands forward, with its cover in colour and a line that grows. */
+/* The case whose song is in the player stands forward, with a line that grows. */
 .spine[data-playing] {
   --forward: translateX(8px);
   position: relative;
@@ -99,9 +100,6 @@
 /* Only without WebGL: the stage measures these boxes and moves the case itself. */
 :global(html:not([data-view="3d"])) .spine[data-playing] {
   transform: var(--forward);
-}
-.spine[data-playing] img {
-  filter: none;
 }
 .spine[data-playing]::after {
   content: "";
@@ -148,10 +146,10 @@
   }
 }
 
-/* Wide screens stand the cases up. */
-@media (min-width: 600px) and (min-aspect-ratio: 1/1) {
+/* Wide screens stand the cases up, unless they are so low that the titles could not be read. */
+@media (min-width: 600px) and (min-aspect-ratio: 1/1) and (height > 520px) {
   .shelf {
-    --s: min(calc((100vw - 2 * var(--margin)) / 261.2), calc((100svh - 250px - var(--room)) / 125));
+    --s: min(calc((min(100vw, var(--wide)) - 2 * var(--margin)) / 261.2), calc((100svh - 250px - var(--room)) / 125));
     height: 100svh;
     min-height: 420px;
     padding-top: calc(var(--header) + 8px);
@@ -178,8 +176,10 @@
   }
   .spines {
     position: absolute;
-    inset: auto var(--margin) calc(48px + var(--room));
+    /* From the heading down to the board: its size follows the player, which tells the 3D stage to look again. */
+    inset: calc(var(--header) + 104px) var(--edge) calc(48px + var(--room));
     display: flex;
+    align-items: flex-end;
     /* Lower cases, when the player takes room, still fill the whole board. */
     justify-content: space-between;
     width: auto;

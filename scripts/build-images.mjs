@@ -1,5 +1,5 @@
 // Resizes source artwork from research/covers into public/img as WebP.
-// Release covers keep their colour (the site greys them live); everything else is baked greyscale.
+// Every picture keeps its real colours; only the interface around them is black, white and grey.
 // Skips files that already exist, so it can be re-run cheaply.
 import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -56,22 +56,22 @@ async function reelPage(file, code) {
     base = base.extract({ left: 0, top, width, height: bottom - top }).extend({ top, bottom: height - bottom, background: { r, g, b } });
   }
   const page = await base.png({ compressionLevel: 1 }).toBuffer();
-  for (const t of todo) await sharp(page).resize(t.w, Math.round((t.w * 16) / 9), { fit: "cover" }).greyscale().webp(WEBP).toFile(t.out);
+  for (const t of todo) await sharp(page).resize(t.w, Math.round((t.w * 16) / 9), { fit: "cover" }).webp(WEBP).toFile(t.out);
   return todo.length;
 }
 
 function plan(file) {
   const name = file.replace(/\.jpg$/, "");
   if (name.startsWith("yt-"))
-    return { dir: "video", name: name.slice(3), widths: [480, 960], grey: true };
+    return { dir: "video", name: name.slice(3), widths: [480, 960] };
   if (name.startsWith("reel-"))
-    return { dir: "reel", name: name.slice(5), widths: [360, 720], grey: true };
+    return { dir: "reel", name: name.slice(5), widths: [360, 720] };
   if (name.startsWith("artist-pick"))
-    return { dir: "artist", name: "profile", widths: [330, 660], grey: true };
+    return { dir: "artist", name: "profile", widths: [330, 660] };
   if (name === "artist-spotify")
-    return { dir: "artist", name: "crouch", widths: [320, 640], grey: true };
+    return { dir: "artist", name: "crouch", widths: [320, 640] };
   if (name.startsWith("artist-") || name === "aadat-modd-ep") return null;
-  return { dir: "cover", name, widths: [96, 320, 640, 1024], grey: false };
+  return { dir: "cover", name, widths: [96, 320, 640, 1024] };
 }
 
 async function convert(file) {
@@ -97,7 +97,6 @@ async function convert(file) {
       base = base.extract({ left: Math.floor((width - w) / 2), top: 0, width: w, height });
   }
   base = base.resize({ width: largest, withoutEnlargement: true });
-  if (p.grey) base = base.greyscale();
   const { data, info } = await base.raw().toBuffer({ resolveWithObject: true });
   const raw = { width: info.width, height: info.height, channels: info.channels };
   for (const t of todo) {

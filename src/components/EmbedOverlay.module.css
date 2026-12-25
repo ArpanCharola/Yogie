@@ -52,7 +52,6 @@
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  filter: grayscale(1); /* emoji are the only colour a caption can bring */
 }
 .clip img,
 .clip iframe {

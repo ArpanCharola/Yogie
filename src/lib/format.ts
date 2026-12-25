@@ -5,6 +5,9 @@ export const clock = (seconds: number) => {
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+/** For pictures that changed under the same name: /img is cached for a year, so raise it when they change again. */
+export const PICTURES = "?v=2";
+
 export const coverSrc = (slug: string, width: 96 | 320 | 640 | 1024) => `/img/cover/${slug}-${width}.webp`;
 
 export const coverSrcSet = (slug: string) =>

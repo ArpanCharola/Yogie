@@ -20,7 +20,6 @@ type CdObjectProps = {
   track: Track;
   /** The WebGL version is on screen: keep the controls, hide the drawing. */
   covered: boolean;
-  held: boolean;
   interactive: boolean;
   onScrub?: (time: string | null) => void;
 };
@@ -29,7 +28,7 @@ type CdObjectProps = {
  * The CD as plain HTML: cover, disc and the round slider that turns it. In the 3D view this is the
  * measuring frame and the control surface; in the flat view it is also the picture.
  */
-export function CdObject({ ref, release, track, covered, held, interactive, onScrub }: CdObjectProps) {
+export function CdObject({ ref, release, track, covered, interactive, onScrub }: CdObjectProps) {
   const { loaded, status, duration } = usePlayer();
   const active = loaded?.track.id === track.id;
   const caseEl = useRef<HTMLDivElement>(null);
@@ -159,7 +158,7 @@ export function CdObject({ ref, release, track, covered, held, interactive, onSc
   return (
     <div className={s.cd} data-covered={covered || undefined} data-active={active || undefined}>
       <div ref={caseEl} className={s.case}>
-        <Cover slug={release.slug} title={release.title} sizes="(min-width: 768px) 480px, 312px" held={held} eager />
+        <Cover slug={release.slug} title={release.title} sizes="(min-width: 768px) 480px, 312px" eager />
       </div>
       <div
         ref={discEl}

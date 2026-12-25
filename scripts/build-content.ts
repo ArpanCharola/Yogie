@@ -132,12 +132,15 @@ function toVideo(v: RawVideo, short: boolean): Video {
   // Titles are either "song - artists" (2026 singles) or "artists - song".
   const parts = v.title.split(" - ");
   const song = v.songTitle ?? v.title;
+  const groups = creditsBySong(v);
+  const lines = creditLines(v.description, v.songTitle);
+  const credits = groups.length ? groups : lines.length ? [{ song: "", lines }] : [];
   return {
     id: v.id, title: v.title, song,
     artists: parts.length === 2 && parts[0] === song ? parts[1] : (parts[0] ?? ""),
     date: v.publishDate, dateLabel: formatDate(v.publishDate),
     ratio: Math.round((v.width / v.height) * 1000) / 1000, durationSeconds: v.durationSeconds,
-    credits: short ? [] : creditLines(v.description, v.songTitle), short,
+    credits: short ? [] : credits, short,
   };
 }
 

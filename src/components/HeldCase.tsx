@@ -65,7 +65,7 @@ export function HeldCase({ ref, release, track, open, arrived, covered, sheet, t
   return (
     <div className={s.held} data-held="" data-open={open || undefined} data-arrived={arrived || undefined} inert={!open} onClick={() => !arrived && onSkip()}>
       <div className={s.cd}>
-        <CdObject ref={ref} release={release} track={track} covered={covered} held={open} interactive={open && arrived} onScrub={onScrub} />
+        <CdObject ref={ref} release={release} track={track} covered={covered} interactive={open && arrived} onScrub={onScrub} />
       </div>
       <button type="button" className={`${s.close} button ghost`} onClick={onClose}>
         Put it back

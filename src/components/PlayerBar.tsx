@@ -45,7 +45,7 @@ export function PlayerBar() {
       {loaded && (
         <section ref={bar} className={s.bar} data-player-bar="" aria-label="Player">
           <div className={s.cover}>
-            <Cover slug={loaded.release.slug} title={loaded.release.title} sizes="48px" held eager decorative />
+            <Cover slug={loaded.release.slug} title={loaded.release.title} sizes="48px" eager decorative />
           </div>
           <button type="button" className={s.previous} aria-label="Previous song" onClick={() => void player.step(-1)}>
             <PreviousIcon />

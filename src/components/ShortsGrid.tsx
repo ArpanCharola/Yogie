@@ -3,9 +3,11 @@ import { useCallback, useRef, useState } from "react";
 import type { Video } from "@/content/types";
 import { EmbedOverlay } from "./EmbedOverlay";
 import { PlayIcon } from "./icons";
+import { Title } from "./Title";
+import { PICTURES } from "@/lib/format";
 import s from "./ShortsGrid.module.css";
 
-const poster = (id: string, w: 480 | 960) => `/img/video/${id}-${w}.webp`;
+const poster = (id: string, w: 480 | 960) => `/img/video/${id}-${w}.webp${PICTURES}`;
 
 export function ShortsGrid({ shorts }: { shorts: Video[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -32,7 +34,7 @@ export function ShortsGrid({ shorts }: { shorts: Video[] }) {
               </span>
             </button>
             <h3 className={s.title} lang="hi-Latn">
-              {v.title}
+              <Title>{v.title}</Title>
             </h3>
             <p className="small muted">{v.dateLabel}</p>
           </li>

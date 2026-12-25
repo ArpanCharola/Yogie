@@ -105,32 +105,32 @@
     --k: min(calc(100vw / 768), calc(var(--free) / 1024), 1.6px);
   }
   .mark {
-    left: var(--margin);
+    left: var(--edge);
     top: calc(84 * var(--k));
     width: calc(430 * var(--k));
     margin: 0;
   }
   .role {
     display: block;
-    left: calc(var(--margin) + 446 * var(--k));
+    left: calc(var(--edge) + 446 * var(--k));
     top: calc(80 * var(--k));
   }
   .heroCd {
     --mm: calc(2.62 * var(--k));
     left: auto;
-    right: calc(var(--margin) + 6 * var(--k));
+    right: calc(var(--edge) + 6 * var(--k));
     top: calc(474 * var(--k));
   }
-  /* The hint would sit on the title, so it moves down to the row of controls. */
+  /* The hint would sit on the title, so it moves down to the line below it, opposite the date. */
   .heroCd :global(p) {
-    top: calc(var(--free) - 510 * var(--k) - 56px);
+    top: calc(var(--free) - 524 * var(--k) - 76px);
     left: auto;
     right: 0;
     width: auto;
-    line-height: 56px;
+    line-height: 20px;
   }
   .copy {
-    inset: auto var(--margin) calc(36 * var(--k) + var(--room));
+    inset: auto var(--edge) calc(36 * var(--k) + var(--room));
   }
   .copy .subtitle {
     font-size: calc(62 * var(--k));
@@ -162,20 +162,20 @@
     transform: none;
   }
   .role {
-    left: calc(var(--margin) + 660 * var(--k));
+    left: calc(var(--edge) + 660 * var(--k));
     top: calc(92 * var(--k));
   }
   .heroCd {
     --mm: calc(3.34 * var(--k));
-    left: calc(var(--margin) + 578 * var(--k));
+    left: calc(var(--edge) + 578 * var(--k));
     right: auto;
     top: calc(170 * var(--k));
   }
   .heroCd :global(p) {
-    top: calc(var(--free) - 204 * var(--k) - 56px);
+    top: calc(var(--free) - 218 * var(--k) - 76px);
   }
   .copy {
-    inset: auto auto calc(34 * var(--k) + var(--room)) calc(var(--margin) + 660 * var(--k));
+    inset: auto auto calc(34 * var(--k) + var(--room)) calc(var(--edge) + 660 * var(--k));
   }
   .copy .subtitle {
     font-size: calc(68 * var(--k));
@@ -185,11 +185,61 @@
     transform: none;
   }
 }
-@media (max-height: 520px) {
-  .actions :global(.button) {
-    min-height: 44px;
+/* Too narrow for the hint and the date on one line: back under the disc, where there is height to spare. */
+@media (min-width: 600px) and (max-width: 899px) and (min-aspect-ratio: 1/1) {
+  .heroCd :global(p) {
+    top: calc(100% + 5 * var(--mm));
+  }
+}
+
+/* A phone held sideways: the name on the left; on its right the CD, and under that the words. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .music {
+    /* As high as the window allows, and no wider than leaves 345px for the two buttons. */
+    --name: min(calc(var(--free) - 32px), calc(100vw - 2 * var(--margin) - 361px));
+    --column: calc(var(--margin) + var(--name) + 16px);
+  }
+  .mark {
+    left: var(--margin);
+    top: 16px;
+    width: var(--name);
+    margin: 0;
+  }
+  .role {
+    display: block;
+    left: var(--column);
+    top: 12px;
+    font-size: 14px;
+  }
+  .heroCd {
+    --mm: min(calc((var(--free) - 182px) / 138), calc((100vw - var(--column) - var(--margin)) / 226));
+    left: calc(var(--column) - 8 * var(--mm));
+    right: auto;
+    top: 56px;
   }
   .heroCd :global(p) {
     display: none;
+  }
+  .copy {
+    inset: auto auto calc(12px + var(--room)) var(--column);
+  }
+  .copy .subtitle {
+    font-size: 30px;
+  }
+  .by {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .actions {
+    gap: 16px;
+    margin-top: 8px;
+    opacity: clamp(0, 1 - (var(--p) - 0.04) * 6, 1);
+    transform: none;
+  }
+  .actions :global(.button) {
+    flex: none;
+    min-height: 44px;
+    padding-inline: 18px;
   }
 }

@@ -55,7 +55,6 @@ export type EndingView = {
   mark: HTMLElement;
   release: { slug: string; title: string };
   track: Track;
-  inColour: boolean;
   /** 0 to 1 over the last screen of the page; at 1 the case has become a letter. */
   onProgress: (p: number) => void;
 };
@@ -121,7 +120,6 @@ export class CdStage {
   private held = false;
   private timeline: gsap.core.Timeline | null = null;
   private coverReady: Promise<void> = Promise.resolve();
-  private heroInColour = false;
   private arrival = 0;
 
   private readonly tilt = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -336,7 +334,6 @@ export class CdStage {
       this.release = release;
       this.cdLoad.track = "";
       this.cd.setCover(null);
-      this.cd.colour.value = 0;
       this.setSpine(release);
       this.coverReady = this.loadCover(this.cd, this.cdLoad, release.slug);
     }
@@ -373,11 +370,6 @@ export class CdStage {
     });
   }
 
-  /** The cover turns from grey to colour over 900 ms, and drains the same way. */
-  setColour(on: boolean, duration = 0.9) {
-    gsap.to(this.cd.colour, { value: on ? 1 : 0, duration, ease: "power2.inOut", overwrite: true, onUpdate: () => this.wake() });
-  }
-
   // ---- arriving on a page and leaving it ----------------------------------------------------
 
   async show(view: StageView) {
@@ -401,7 +393,7 @@ export class CdStage {
     if (view.kind === "home") {
       this.lift = view.releases.map(() => 0);
       if (this.watched) this.sizes.unobserve(this.watched);
-      this.watched = view.slots[0] ?? null;
+      this.watched = view.slots[0]?.closest("ul, ol") ?? null;
       if (this.watched) this.sizes.observe(this.watched);
       if (this.shelf) view.onShelf();
       this.measureSlots();
@@ -483,7 +475,6 @@ export class CdStage {
   private async arriveAtRelease(view: ReleaseView, guest: Release | null, unseen: boolean) {
     if (guest?.slug === view.release.slug) {
       this.setTrack(view.track);
-      this.setColour(true);
       const from = this.freeze();
       this.from = () => from;
       this.play((tl) => {
@@ -500,12 +491,8 @@ export class CdStage {
         Object.assign(this.parts, OPEN);
         Object.assign(this.move, { t: 1, pop: 0, shift: view.from * (this.upright ? this.height : this.width) });
         this.present = true;
-        this.cd.colour.value = 1;
         this.play((tl) => tl.to(this.move, { shift: 0, duration: 0.7, ease: "expo.out" }, 0), () => undefined);
-      } else {
-        this.playIntro(() => undefined);
-        this.setColour(true);
-      }
+      } else this.playIntro(() => undefined);
       view.onCd();
     }
   }
@@ -519,7 +506,7 @@ export class CdStage {
     const p = this.progress();
     if (guest && i >= 0 && p > 0.4 && this.slots[i]) {
       this.setSpine(guest);
-      this.returnTo(i, this.shelf ? 1 : 0, false);
+      this.returnTo(i, this.shelf ? 1 : 0);
       return;
     }
     this.move.open = 0;
@@ -543,17 +530,14 @@ export class CdStage {
   private takeHero(view: HomeView) {
     this.setRelease(view.releases[0], view.heroTrack);
     this.setSpine(view.releases[0]);
-    this.setColour(this.heroInColour, 0.4);
   }
 
-  /** Which song the hero disc shows, and whether its release is in the player. */
-  setHero(track: Track, inColour: boolean) {
-    this.heroInColour = inColour;
+  /** Which song the hero disc shows. */
+  setHero(track: Track) {
     if (this.view?.kind !== "home") return;
     this.view.heroTrack = track;
     if (this.pulled >= 0 || this.release !== this.view.releases[0]) return;
     this.setTrack(track);
-    this.setColour(inColour);
   }
 
   /** One CD leaves on one side, the next comes in on the other, both of them open. */
@@ -568,7 +552,6 @@ export class CdStage {
         .call(() => {
           if (index >= 0) this.pulled = index;
           this.setRelease(release, track);
-          this.cd.colour.value = 1;
           move.t = 1;
           move.shift = direction * away;
         }, undefined, 0.3)
@@ -594,7 +577,6 @@ export class CdStage {
     this.pulled = index;
     this.held = true;
     this.hover = -1;
-    this.setColour(true);
     const open = move.open;
     Object.assign(move, { t: 0, pop: flying ? 0 : this.lift[index] ?? 0, shift: 0, open });
     this.from = flying ? () => from : () => this.slotPose(index);
@@ -619,13 +601,13 @@ export class CdStage {
     this.timeline?.progress(1);
   }
 
-  putBack(keepColour: boolean) {
+  putBack() {
     if (this.view?.kind !== "home" || this.pulled < 0) return;
     // Halfway through opening, everything turns back from where it is.
-    this.returnTo(this.pulled, this.move.open, keepColour);
+    this.returnTo(this.pulled, this.move.open);
   }
 
-  private returnTo(index: number, open: number, keepColour: boolean) {
+  private returnTo(index: number, open: number) {
     const { move, parts } = this;
     this.freeze();
     this.pulled = index;
@@ -633,7 +615,6 @@ export class CdStage {
     this.following = false;
     this.present = true;
     move.open = open;
-    if (!keepColour) this.setColour(false, 0.5);
     this.play((tl) => {
       tl.to(parts, { ticks: 0, lid: 0, duration: 0.15, ease: "none" }, 0)
         .to(parts, { away: 1, duration: 0.5, ease: "power1.inOut" }, 0)
@@ -671,12 +652,11 @@ export class CdStage {
   }
 
   /** Textures for the last CD are only fetched once the end of the page is near. */
-  private dressEnding(cd: CdModel, { release, track, inColour }: EndingView) {
+  private dressEnding(cd: CdModel, { release, track }: EndingView) {
     const load = this.endLoad;
     if (load.release !== release.slug) {
       load.release = release.slug;
       cd.setCover(null);
-      cd.colour.value = inColour ? 1 : 0;
       void this.loadCover(cd, load, release.slug);
       void drawSpineAtlas([{ slug: release.slug, title: release.title, tone: 1 }], CASE.depth * 1.57, this.maxAnisotropy).then((a) => {
         if (this.disposed) return a.map.dispose();
@@ -688,8 +668,6 @@ export class CdStage {
       load.track = track.id;
       this.print(cd, load, track, 0, 0);
     }
-    const colour = inColour ? 1 : 0;
-    if (Math.abs(cd.colour.value - colour) > 0.01 && !gsap.isTweening(cd.colour)) gsap.to(cd.colour, { value: colour, duration: 0.9, onUpdate: () => this.wake() });
   }
 
   // ---- frame --------------------------------------------------------------------------------
@@ -875,7 +853,7 @@ export class CdStage {
     this.disposed = true;
     this.timeline?.kill();
     const models = [this.cd, this.endCd].filter((m) => m !== null);
-    gsap.killTweensOf([this.move, this.parts, ...models.flatMap((m) => [m.colour, m.printMix])]);
+    gsap.killTweensOf([this.move, this.parts, ...models.map((m) => m.printMix)]);
     gsap.ticker.remove(this.tick);
     this.cleanups.forEach((fn) => fn());
     models.forEach((m) => m.dispose());

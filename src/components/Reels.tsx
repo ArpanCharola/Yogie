@@ -3,11 +3,12 @@ import { useCallback, useRef, useState, type CSSProperties, type PointerEvent } 
 import type { Reel } from "@/content/types";
 import { EmbedOverlay } from "./EmbedOverlay";
 import { Mark } from "./Mark";
+import { PICTURES } from "@/lib/format";
 import s from "./Reels.module.css";
 
-const poster = (code: string, w: 360 | 720) => `/img/reel/${code}-${w}.webp`;
+const poster = (code: string, w: 360 | 720) => `/img/reel/${code}-${w}.webp${PICTURES}`;
 /** The same still, fitted to a page of the booklet. */
-const page = (code: string, w: 360 | 720) => `/img/reel/${code}-page-${w}.webp`;
+const page = (code: string, w: 360 | 720) => `/img/reel/${code}-page-${w}.webp${PICTURES}`;
 const DRAG_PX = 6;
 
 /** The reels are the pages of a CD booklet folded like a concertina, which opens as the page scrolls. */

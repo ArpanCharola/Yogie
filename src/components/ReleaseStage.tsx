@@ -59,7 +59,7 @@ export function ReleaseStage({ release, place, count }: ReleaseStageProps) {
       <div className={s.visual}>
         <div ref={root} className={s.stage}>
           <div className={s.cd}>
-            <CdObject ref={cd} release={release} track={track} covered={covered && !flat} held interactive onScrub={setTime} />
+            <CdObject ref={cd} release={release} track={track} covered={covered && !flat} interactive onScrub={setTime} />
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Catalog } from "@/content/types";
+import { PICTURES } from "@/lib/format";
 import s from "./About.module.css";
 
 /** Laid out as the back inlay of a jewel case: two folded spines, a printed photo and a numbered list. */
@@ -45,8 +46,8 @@ export function About({ links }: { links: Catalog["links"] }) {
             </ol>
             <img
               className={s.photo}
-              src="/img/artist/profile-660.webp"
-              srcSet="/img/artist/profile-330.webp 330w, /img/artist/profile-660.webp 660w"
+              src={`/img/artist/profile-660.webp${PICTURES}`}
+              srcSet={`/img/artist/profile-330.webp${PICTURES} 330w, /img/artist/profile-660.webp${PICTURES} 660w`}
               sizes="(min-width: 768px) 600px, 100vw"
               width={660}
               height={496}

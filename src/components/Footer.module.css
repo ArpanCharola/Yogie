@@ -142,8 +142,9 @@
   .words {
     gap: 4px var(--gap);
   }
+  /* No height left for it; the shelf is the first link below. */
   .words .back {
-    margin-bottom: 0;
+    display: none;
   }
   .pages a,
   .profiles a {

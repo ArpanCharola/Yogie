@@ -1659,13 +1659,18 @@
    "ratio": 1.333,
    "durationSeconds": 108,
    "credits": [
-    "Written & Performed by Yogie",
-    "Produced by forgotmykeys",
-    "Mixed & Mastered by Torono",
-    "Directed by Yogie",
-    "Shot by Sanika Kurade",
-    "Edited by Yogie",
-    "Artwork by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by forgotmykeys",
+      "Mixed & Mastered by Torono",
+      "Directed by Yogie",
+      "Shot by Sanika Kurade",
+      "Edited by Yogie",
+      "Artwork by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1679,10 +1684,15 @@
    "ratio": 1.333,
    "durationSeconds": 144,
    "credits": [
-    "Written & Performed by Yogie",
-    "Produced by Newway",
-    "Visuals by Yogie",
-    "Artwork by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by Newway",
+      "Visuals by Yogie",
+      "Artwork by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1696,11 +1706,16 @@
    "ratio": 1.333,
    "durationSeconds": 85,
    "credits": [
-    "Written, Performed, Directed & Edited by Yogie",
-    "Shot by Sanika Kurade & Rahul Sam",
-    "Colour Grade - Abhishek Waje",
-    "Bike Stunts - Mayur Marathe & Sachin",
-    "Artwork by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written, Performed, Directed & Edited by Yogie",
+      "Shot by Sanika Kurade & Rahul Sam",
+      "Colour Grade - Abhishek Waje",
+      "Bike Stunts - Mayur Marathe & Sachin",
+      "Artwork by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1714,15 +1729,20 @@
    "ratio": 1.333,
    "durationSeconds": 102,
    "credits": [
-    "Written & Performed by Yogie",
-    "Produced by Newway",
-    "Directed by Yogie",
-    "Shot by Shantanu Wable",
-    "Photography - Sanika Kurade",
-    "Edit - Yogie",
-    "Colour Grade by Abhishek Waje",
-    "BTS by Sanika Kurade",
-    "Artwork by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by Newway",
+      "Directed by Yogie",
+      "Shot by Shantanu Wable",
+      "Photography - Sanika Kurade",
+      "Edit - Yogie",
+      "Colour Grade by Abhishek Waje",
+      "BTS by Sanika Kurade",
+      "Artwork by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1736,20 +1756,40 @@
    "ratio": 1.778,
    "durationSeconds": 420,
    "credits": [
-    "Written & Performed by Yogie",
-    "Composed by Yogie & Torono",
-    "Produced by Torono",
-    "Written & Performed by Yogie",
-    "Composed by Yogie, Torono & Siddharth Kulkarni",
-    "Produced by Torono",
-    "Keys & Synth by Siddharth Kulkarni",
-    "Written & Performed by Yogie",
-    "Composed by Yogie, Torono & Rupesh Shirsat",
-    "Produced by Torono",
-    "Guitars by Rupesh Shirsat",
-    "Backing Vocals by Sanish Nair",
-    "3D Visualizer by NoizX",
-    "Artwork by Sanika Kurade"
+    {
+     "song": "Haasil",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Composed by Yogie & Torono",
+      "Produced by Torono"
+     ]
+    },
+    {
+     "song": "Bewajah",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Composed by Yogie, Torono & Siddharth Kulkarni",
+      "Produced by Torono",
+      "Keys & Synth by Siddharth Kulkarni"
+     ]
+    },
+    {
+     "song": "Safar",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Composed by Yogie, Torono & Rupesh Shirsat",
+      "Produced by Torono",
+      "Guitars by Rupesh Shirsat",
+      "Backing Vocals by Sanish Nair"
+     ]
+    },
+    {
+     "song": "Visuals",
+     "lines": [
+      "3D Visualizer by NoizX",
+      "Artwork by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1763,10 +1803,15 @@
    "ratio": 1.333,
    "durationSeconds": 168,
    "credits": [
-    "Written by Yogie",
-    "Produced By Newway",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Produced By Newway",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1780,9 +1825,14 @@
    "ratio": 1.333,
    "durationSeconds": 38,
    "credits": [
-    "Written by Yogie",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1796,10 +1846,15 @@
    "ratio": 1.333,
    "durationSeconds": 127,
    "credits": [
-    "Written by Yogie",
-    "Produced By Newway",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Produced By Newway",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1813,10 +1868,15 @@
    "ratio": 1.333,
    "durationSeconds": 106,
    "credits": [
-    "Written by Yogie",
-    "Produced By Mahan",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Produced By Mahan",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1830,10 +1890,15 @@
    "ratio": 1.333,
    "durationSeconds": 104,
    "credits": [
-    "Written by Yogie",
-    "Produced By 1spaceboy",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Produced By 1spaceboy",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1847,10 +1912,15 @@
    "ratio": 1.333,
    "durationSeconds": 129,
    "credits": [
-    "Written by Yogie",
-    "Produced By 1spaceboy",
-    "Mixed & Mastered by Torono",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Produced By 1spaceboy",
+      "Mixed & Mastered by Torono",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1864,10 +1934,15 @@
    "ratio": 1.333,
    "durationSeconds": 195,
    "credits": [
-    "Written by Yogie & Zedano",
-    "Produced By Diabolicme & 1spaceboy",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie & Zedano",
+      "Produced By Diabolicme & 1spaceboy",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1881,10 +1956,15 @@
    "ratio": 1.333,
    "durationSeconds": 168,
    "credits": [
-    "Written by Yogie",
-    "Produced By Nkshtra",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Produced By Nkshtra",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1898,10 +1978,15 @@
    "ratio": 1.333,
    "durationSeconds": 195,
    "credits": [
-    "Written by Yogie & rishab",
-    "Produced By Kenji",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie & rishab",
+      "Produced By Kenji",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1915,10 +2000,15 @@
    "ratio": 1.333,
    "durationSeconds": 85,
    "credits": [
-    "Written by Yogie & rishab",
-    "Produced By 30KEY!",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie & rishab",
+      "Produced By 30KEY!",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1932,10 +2022,15 @@
    "ratio": 1.333,
    "durationSeconds": 167,
    "credits": [
-    "Written by Yogie & Vanishree Sahu",
-    "Produced By Newway",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie & Vanishree Sahu",
+      "Produced By Newway",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1949,10 +2044,15 @@
    "ratio": 1.333,
    "durationSeconds": 82,
    "credits": [
-    "Written by Yogie",
-    "Produced By 1spaceboy",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Produced By 1spaceboy",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1966,9 +2066,14 @@
    "ratio": 1.333,
    "durationSeconds": 36,
    "credits": [
-    "Written by Yogie",
-    "Mixed & Mastered by Kenji",
-    "Artwork & Visualizer by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written by Yogie",
+      "Mixed & Mastered by Kenji",
+      "Artwork & Visualizer by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -1982,17 +2087,22 @@
    "ratio": 1.333,
    "durationSeconds": 166,
    "credits": [
-    "Written & Performed by Yogie",
-    "Produced by 30KEY & Ezra Montoyo",
-    "Mixed & Mastered by Kenji",
-    "Directed by Rhitam Soibam",
-    "Assisted by Manik Verma",
-    "Producer : Rahul Sam",
-    "Executive Producer : Yogie & Rahul Inamdar",
-    "Line Producer : Bhoomika Ahire",
-    "Edited by Yogie",
-    "BTS : Kishore Gawande",
-    "Artwork by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by 30KEY & Ezra Montoyo",
+      "Mixed & Mastered by Kenji",
+      "Directed by Rhitam Soibam",
+      "Assisted by Manik Verma",
+      "Producer : Rahul Sam",
+      "Executive Producer : Yogie & Rahul Inamdar",
+      "Line Producer : Bhoomika Ahire",
+      "Edited by Yogie",
+      "BTS : Kishore Gawande",
+      "Artwork by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -2006,13 +2116,18 @@
    "ratio": 1.778,
    "durationSeconds": 121,
    "credits": [
-    "Written, Performed, Directed & Edited by Yogie",
-    "Produced by Newway",
-    "Mixed & Mastered by Kenji",
-    "Cinematography by Rhitam Soibam",
-    "Assisted by Rahul Sam",
-    "Production Design by Shriya Patkar",
-    "Artwork by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written, Performed, Directed & Edited by Yogie",
+      "Produced by Newway",
+      "Mixed & Mastered by Kenji",
+      "Cinematography by Rhitam Soibam",
+      "Assisted by Rahul Sam",
+      "Production Design by Shriya Patkar",
+      "Artwork by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -2026,10 +2141,15 @@
    "ratio": 1.778,
    "durationSeconds": 158,
    "credits": [
-    "Written & Performed by Yogie & Zedano",
-    "Produced by Newway",
-    "Mixed & Mastered by Beats Infinity",
-    "Artwork by Sanika Kurade"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed by Yogie & Zedano",
+      "Produced by Newway",
+      "Mixed & Mastered by Beats Infinity",
+      "Artwork by Sanika Kurade"
+     ]
+    }
    ],
    "short": false
   },
@@ -2043,9 +2163,14 @@
    "ratio": 1.778,
    "durationSeconds": 109,
    "credits": [
-    "Written & Performed by Yogie",
-    "Produced by Wroc",
-    "Shot & Edited by NoizX"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed by Yogie",
+      "Produced by Wroc",
+      "Shot & Edited by NoizX"
+     ]
+    }
    ],
    "short": false
   },
@@ -2059,10 +2184,15 @@
    "ratio": 1.778,
    "durationSeconds": 115,
    "credits": [
-    "Dooriyan performed by Yogie & Vanishree Sahu",
-    "Written and Composed by Yogie",
-    "Produced by Wroc",
-    "Artwork by Anup Gaikwad aka Wahdafu"
+    {
+     "song": "",
+     "lines": [
+      "Dooriyan performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    }
    ],
    "short": false
   },
@@ -2076,10 +2206,15 @@
    "ratio": 1.778,
    "durationSeconds": 154,
    "credits": [
-    "Majboori performed by Yogie & Vanishree Sahu",
-    "Written and Composed by Yogie & Vanishree Sahu",
-    "Produced by Wroc",
-    "Artwork by Anup Gaikwad aka Wahdafu"
+    {
+     "song": "",
+     "lines": [
+      "Majboori performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie & Vanishree Sahu",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    }
    ],
    "short": false
   },
@@ -2093,10 +2228,15 @@
    "ratio": 1.778,
    "durationSeconds": 143,
    "credits": [
-    "Layak performed by Yogie & Vanishree Sahu",
-    "Written and Composed by Yogie & Vanishree Sahu",
-    "Produced by Wroc",
-    "Artwork by Anup Gaikwad aka Wahdafu"
+    {
+     "song": "",
+     "lines": [
+      "Layak performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie & Vanishree Sahu",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    }
    ],
    "short": false
   },
@@ -2110,10 +2250,15 @@
    "ratio": 1.778,
    "durationSeconds": 180,
    "credits": [
-    "Wajah performed by Yogie & Vanishree Sahu",
-    "Written and Composed by Yogie & Vanishree Sahu",
-    "Produced by Wroc",
-    "Artwork by Anup Gaikwad aka Wahdafu"
+    {
+     "song": "",
+     "lines": [
+      "Wajah performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie & Vanishree Sahu",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    }
    ],
    "short": false
   },
@@ -2127,10 +2272,15 @@
    "ratio": 1.778,
    "durationSeconds": 105,
    "credits": [
-    "Soona performed by Yogie & Vanishree Sahu",
-    "Written and Composed by Yogie",
-    "Produced by Wroc",
-    "Artwork by Anup Gaikwad aka Wahdafu"
+    {
+     "song": "",
+     "lines": [
+      "Soona performed by Yogie & Vanishree Sahu",
+      "Written and Composed by Yogie",
+      "Produced by Wroc",
+      "Artwork by Anup Gaikwad aka Wahdafu"
+     ]
+    }
    ],
    "short": false
   },
@@ -2144,11 +2294,16 @@
    "ratio": 1.778,
    "durationSeconds": 120,
    "credits": [
-    "Written & Performed YOGIE",
-    "HABIBI produced by DIFFSHOCK",
-    "Mixed & Mastered by KENJI DISTOBOT",
-    "Styled by PRATHIKSHA SHETTY",
-    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed YOGIE",
+      "HABIBI produced by DIFFSHOCK",
+      "Mixed & Mastered by KENJI DISTOBOT",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    }
    ],
    "short": false
   },
@@ -2162,10 +2317,15 @@
    "ratio": 1.778,
    "durationSeconds": 126,
    "credits": [
-    "Written & Performed YOGIE",
-    "BAAZI Produced, Mixed & Mastered by NKSHTRA",
-    "Styled by PRATHIKSHA SHETTY",
-    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed YOGIE",
+      "BAAZI Produced, Mixed & Mastered by NKSHTRA",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    }
    ],
    "short": false
   },
@@ -2179,11 +2339,16 @@
    "ratio": 1.778,
    "durationSeconds": 122,
    "credits": [
-    "Written & Performed YOGIE",
-    "WHO'S BACK produced by WROC",
-    "Mixed & Mastered by KENJI DISTOBOT",
-    "Styled by PRATHIKSHA SHETTY",
-    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed YOGIE",
+      "WHO'S BACK produced by WROC",
+      "Mixed & Mastered by KENJI DISTOBOT",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    }
    ],
    "short": false
   },
@@ -2197,11 +2362,16 @@
    "ratio": 1.778,
    "durationSeconds": 132,
    "credits": [
-    "Written & Performed by YOGIE & ADRO",
-    "ROOKIE produced by NEWWAY",
-    "Mixed & Mastered by KENJI DISTOBOT",
-    "Styled by PRATHIKSHA SHETTY",
-    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed by YOGIE & ADRO",
+      "ROOKIE produced by NEWWAY",
+      "Mixed & Mastered by KENJI DISTOBOT",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    }
    ],
    "short": false
   },
@@ -2215,11 +2385,16 @@
    "ratio": 1.832,
    "durationSeconds": 135,
    "credits": [
-    "Written & Performed YOGIE",
-    "SHAANE produced by NEWWAY",
-    "Mixed & Mastered by KENJI DISTOBOT",
-    "Styled by PRATHIKSHA SHETTY",
-    "Artwork by SANIKA KURADE & RODNEY REBELLO"
+    {
+     "song": "",
+     "lines": [
+      "Written & Performed YOGIE",
+      "SHAANE produced by NEWWAY",
+      "Mixed & Mastered by KENJI DISTOBOT",
+      "Styled by PRATHIKSHA SHETTY",
+      "Artwork by SANIKA KURADE & RODNEY REBELLO"
+     ]
+    }
    ],
    "short": false
   },
@@ -2245,7 +2420,12 @@
    "ratio": 1.778,
    "durationSeconds": 164,
    "credits": [
-    "Artwork by : Wizard Media Studioz"
+    {
+     "song": "",
+     "lines": [
+      "Artwork by : Wizard Media Studioz"
+     ]
+    }
    ],
    "short": false
   },
@@ -2283,7 +2463,12 @@
    "ratio": 1.778,
    "durationSeconds": 170,
    "credits": [
-    "Shot & Edit by : Ajinkya Jog"
+    {
+     "song": "",
+     "lines": [
+      "Shot & Edit by : Ajinkya Jog"
+     ]
+    }
    ],
    "short": false
   },
@@ -2309,7 +2494,12 @@
    "ratio": 1.778,
    "durationSeconds": 121,
    "credits": [
-    "Shot by : Kalpesh Kerkar"
+    {
+     "song": "",
+     "lines": [
+      "Shot by : Kalpesh Kerkar"
+     ]
+    }
    ],
    "short": false
   },

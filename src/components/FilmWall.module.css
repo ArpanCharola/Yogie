@@ -9,7 +9,8 @@
 .wall {
   --strip: 60px;
   --frame: 75cqw;
-  --words: calc(112px + var(--lines) * 20px);
+  /* --more is the second line of a long title. */
+  --words: calc(112px + var(--more) + var(--lines) * 20px);
   --open: calc(var(--frame) + var(--words));
   position: relative;
   height: calc((var(--n) - 1) * var(--strip) + var(--open));
@@ -17,7 +18,7 @@
   transition: height 600ms var(--out);
 }
 .wall[data-album] {
-  --words: calc(116px + var(--pairs) * 44px);
+  --words: calc(116px + var(--more) + var(--pairs) * 44px);
 }
 .plate {
   --at: calc(var(--i) * var(--strip) + var(--after) * (var(--open) - var(--strip)));
@@ -112,6 +113,7 @@
 }
 .title[data-long] {
   font-size: 22px;
+  white-space: normal;
 }
 .meta {
   margin-top: 6px;
@@ -135,6 +137,11 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.credits .song {
+  color: var(--white);
+  font-weight: 700;
+  break-after: avoid;
 }
 .songs {
   columns: 2;
@@ -169,10 +176,10 @@
   .wall {
     --strip: 64px;
     --frame: 68cqw;
-    --words: calc(136px + var(--lines) * 10px);
+    --words: calc(136px + var(--more) + var(--lines) * 10px);
   }
   .wall[data-album] {
-    --words: calc(126px + var(--threes) * 44px);
+    --words: calc(126px + var(--more) + var(--threes) * 44px);
   }
   .songs {
     columns: 3;

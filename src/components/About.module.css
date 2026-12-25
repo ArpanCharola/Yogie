@@ -88,8 +88,6 @@
   max-width: none;
   height: auto;
   margin: 8px -16px -1px;
-  mix-blend-mode: multiply;
-  filter: brightness(1.22) contrast(1.12);
 }
 @media (hover: hover) {
   .links a:hover {
@@ -115,7 +113,8 @@
   }
   .card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* The words end where the portrait begins. */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     align-content: space-between;
     min-height: min(84svh, 60vw + 60px, 860px);
     padding: clamp(24px, 3vw, 48px);
@@ -135,7 +134,7 @@
   }
   .links a {
     font-size: clamp(32px, 3.6vw, 52px);
-    min-height: 1.12em;
+    min-height: max(44px, 1.12em);
   }
   .photo {
     position: absolute;

@@ -9,6 +9,10 @@
   --paper: #f2f2f2;
   --white: #ffffff;
   --margin: 16px;
+  /* Everything on the page starts and ends here. Past --wide the page stays in the middle of the window.
+     A percentage, so use it on boxes whose parent is as wide as the page. */
+  --wide: 2304px;
+  --edge: max(var(--margin), calc((100% - var(--wide)) / 2 + var(--margin)));
   --gap: 12px;
   --columns: 4;
   --section: 72px;
@@ -127,9 +131,7 @@ h3 {
 
 .wrap {
   width: 100%;
-  max-width: 1680px;
-  margin-inline: auto;
-  padding-inline: var(--margin);
+  padding-inline: var(--edge);
 }
 .grid {
   display: grid;

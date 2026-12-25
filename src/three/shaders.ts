@@ -163,10 +163,9 @@ export const TRAY_FRAGMENT = /* glsl */ `
   }
 `;
 
-/** Booklet: cover on the front (grey until held), plain paper on the back. */
+/** Booklet: cover on the front, plain paper on the back. */
 export const COVER_FRAGMENT = /* glsl */ `
   uniform sampler2D uMap;
-  uniform float uColour;
   uniform float uHasMap;
   uniform vec3 uShadow; // disc centre in case millimetres, and strength
   ${VARYINGS}
@@ -178,8 +177,6 @@ export const COVER_FRAGMENT = /* glsl */ `
       return;
     }
     vec3 c = mix(vec3(0.09), texture2D(uMap, vUv).rgb, uHasMap);
-    float g = dot(c, vec3(0.2126, 0.7152, 0.0722));
-    c = mix(vec3(g), c, uColour);
     float d = length(vLocal.xy - uShadow.xy);
     float shade = 1.0 - uShadow.z * (1.0 - smoothstep(54.0, 78.0, d));
     gl_FragColor = vec4(c * inset * shade, 1.0);
@@ -291,12 +288,8 @@ const SPINE_SAMPLE = /* glsl */ `
     vec2 uv = vec2((along.x + col) / uGrid.x, 1.0 - (row + 1.0 - along.y) / uGrid.y);
     return texture2D(uAtlas, uv).rgb;
   }
-  vec3 spineInk(float index, vec2 along) {
-    vec3 c = spinePrint(index, along);
-    return vec3(dot(c, vec3(0.2126, 0.7152, 0.0722)));
-  }
   vec3 spineFace(vec2 face, float index, float light) {
-    vec3 c = spineInk(index, vec2(1.0 - face.y, face.x));
+    vec3 c = spinePrint(index, vec2(1.0 - face.y, face.x));
     vec2 e = min(face, 1.0 - face) * vec2(10.4, 125.0);
     float edge = min(e.x, e.y);
     c *= mix(0.55, 1.0, smoothstep(0.1, 1.1, edge));
@@ -354,15 +347,15 @@ export const SHELF_FRAGMENT = /* glsl */ `
       float light = studio(reflect(-v, normalize(vNormalW)));
       c = spineFace(vUv, vIndex, light);
       if (abs(vIndex - uPlaying) < 0.5) {
-        // Only the small cover is printed in colour, so the whole spine can show it.
+        // The playing case is lit evenly, so it stands out in the row.
         c = mix(c, spinePrint(vIndex, vec2(1.0 - vUv.y, vUv.x)), 0.92);
-        float ink = 1.0 - step(0.5, spineInk(vIndex, vec2(0.6, 0.06)).r);
+        float ink = 1.0 - step(0.5, spinePrint(vIndex, vec2(0.6, 0.06)).r);
         float done = step(1.0 - uPlayed, vUv.y);
         c = mix(c, vec3(mix(1.0 - ink, ink, done)), fill(vUv.x - 0.085) * done);
       }
       if (abs(vIndex - uActive) < 0.5) {
         vec2 e = min(vUv, 1.0 - vUv) * vec2(10.4, 125.0);
-        float ground = spineInk(vIndex, vec2(0.6, 0.06)).r;
+        float ground = spinePrint(vIndex, vec2(0.6, 0.06)).r;
         c = mix(c, vec3(1.0 - step(0.5, ground)), line(min(e.x, e.y) - 0.55, 0.28));
       }
     } else {

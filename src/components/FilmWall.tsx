@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { Fragment, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Plate } from "@/content";
 import type { Video } from "@/content/types";
 import { useActiveVideo } from "@/lib/hooks";
@@ -8,10 +8,14 @@ import { videoStore } from "@/lib/video-store";
 import { PlayIcon } from "./icons";
 import { Title } from "./Title";
 import { VideoEmbed } from "./VideoEmbed";
+import { PICTURES } from "@/lib/format";
 import s from "./FilmWall.module.css";
 
 /** A finger that moved further than this was scrolling. */
 const TAP_PX = 10;
+
+/** Lines of credits, song names included. */
+const rows = (video: Video) => video.credits.reduce((n, c) => n + c.lines.length + (c.song ? 1 : 0), 0);
 
 type FilmWallProps = { plates: Plate[]; label: string };
 
@@ -83,7 +87,7 @@ export function FilmWall({ plates, label }: FilmWallProps) {
         aria-label={label}
         data-reveal="deal"
         data-album={plates[open].videos.length > 1 || undefined}
-        style={{ "--n": plates.length, "--pairs": Math.ceil(plates[open].videos.length / 2), "--threes": Math.ceil(plates[open].videos.length / 3), "--lines": plates[open].videos[0].credits.length } as CSSProperties}
+        style={{ "--n": plates.length, "--pairs": Math.ceil(plates[open].videos.length / 2), "--threes": Math.ceil(plates[open].videos.length / 3), "--lines": rows(plates[open].videos[0]), "--more": plates[open].title.length > 24 ? "22px" : "0px" } as CSSProperties}
         onPointerMove={slide}
         onPointerDown={(e) => (pressed.current = { open, x: e.clientX, y: e.clientY })}
       >
@@ -95,8 +99,8 @@ export function FilmWall({ plates, label }: FilmWallProps) {
             <div key={p.id} className={s.plate} data-strip={i} data-open={isOpen || undefined} style={{ "--i": i, "--after": i > open ? 1 : 0 } as CSSProperties}>
               <div className={s.frame}>
                 <img
-                  src={`/img/video/${video.id}-960.webp`}
-                  srcSet={`/img/video/${video.id}-480.webp 480w, /img/video/${video.id}-960.webp 960w`}
+                  src={`/img/video/${video.id}-960.webp${PICTURES}`}
+                  srcSet={`/img/video/${video.id}-480.webp${PICTURES} 480w, /img/video/${video.id}-960.webp${PICTURES} 960w`}
                   sizes="(min-width: 768px) 62vw, 100vw"
                   alt=""
                   loading="lazy"
@@ -180,8 +184,13 @@ function Caption({ plate, picked, shown, onPick }: CaptionProps) {
       ) : (
         first.credits.length > 0 && (
           <ul className={s.credits} aria-label={`Credits for ${first.song}`}>
-            {first.credits.map((c) => (
-              <li key={c}>{c}</li>
+            {first.credits.map(({ song, lines }, i) => (
+              <Fragment key={i}>
+                {song && <li className={s.song}>{song}</li>}
+                {lines.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </Fragment>
             ))}
           </ul>
         )

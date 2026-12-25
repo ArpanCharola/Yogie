@@ -7,7 +7,7 @@
   grid-template-columns: 88px minmax(0, 1fr) auto;
   align-items: center;
   min-height: 88px;
-  padding-inline: var(--margin);
+  padding-inline: var(--edge);
   border-block: 1px solid #6a6a6a;
   transition: padding 450ms var(--out);
 }
@@ -35,7 +35,7 @@
 }
 @media (hover: hover) {
   .spine:hover {
-    padding-left: calc(var(--margin) + 24px);
+    padding-left: calc(var(--edge) + 24px);
   }
 }
 @media (max-width: 767px) {

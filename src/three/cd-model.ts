@@ -118,7 +118,7 @@ export class CdModel {
     }));
     this.cover = keep(new ShaderMaterial({
       vertexShader: BASIC_VERTEX, fragmentShader: COVER_FRAGMENT, side: DoubleSide,
-      uniforms: { uMap: { value: this.empty }, uColour: { value: 0 }, uHasMap: { value: 0 }, uShadow: { value: new Vector3() } },
+      uniforms: { uMap: { value: this.empty }, uHasMap: { value: 0 }, uShadow: { value: new Vector3() } },
     }));
     this.spine = keep(new ShaderMaterial({
       vertexShader: BASIC_VERTEX, fragmentShader: SPINE_FRAGMENT, uniforms: { uAtlas: { value: this.empty }, uGrid: { value: new Vector2(1, 1) }, uIndex: { value: 0 }, uBlank: { value: 0 } },
@@ -173,10 +173,6 @@ export class CdModel {
     this.coverMap = map;
     this.cover.uniforms.uMap.value = map ?? this.empty;
     this.cover.uniforms.uHasMap.value = map ? 1 : 0;
-  }
-  /** The live colour value, 0 grey to 1 full colour, as an object GSAP can tween. */
-  get colour(): { value: number } {
-    return this.cover.uniforms.uColour as { value: number };
   }
   get printMix(): { value: number } {
     return this.discMat.uniforms.uMix as { value: number };
