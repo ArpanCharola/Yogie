@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import type { CdStage, EndingView, StageView } from "@/three/cd-stage";
+import type { CdStage, StageView } from "@/three/cd-stage";
 import { player } from "./player";
 import { fallBackToFlat } from "./view-mode";
 
@@ -17,7 +17,6 @@ class StageHost {
   private host: HTMLElement | null = null;
   private stage: CdStage | null = null;
   private view: StageView | null = null;
-  private ending: EndingView | null = null;
   private loading = false;
   private listeners = new Set<() => void>();
 
@@ -30,7 +29,7 @@ class StageHost {
 
   attach(host: HTMLElement) {
     this.host = host;
-    if (this.view || this.ending) this.load();
+    if (this.view) this.load();
     // Seeking while paused moves the disc without the player being "in motion".
     const off = player.subscribe(() => this.stage?.wake());
     return () => {
@@ -49,12 +48,6 @@ class StageHost {
       if (this.view === view) this.view = null;
       this.stage?.leave(view);
     };
-  }
-
-  setEnding(ending: EndingView | null) {
-    this.ending = ending;
-    if (this.stage) this.stage.setEnding(ending);
-    else if (ending) this.load();
   }
 
   private load() {
@@ -80,7 +73,6 @@ class StageHost {
         // For automated checks: frames drawn so far.
         (window as Window & { __stage?: CdStage }).__stage = stage;
         if (this.view) void stage.show(this.view);
-        if (this.ending) stage.setEnding(this.ending);
       } catch {
         fallBackToFlat();
       }

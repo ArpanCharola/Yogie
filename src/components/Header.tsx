@@ -12,7 +12,7 @@ const NAV = [
   { href: "/music", label: "Music" },
   { href: "/videos", label: "Videos" },
   { href: "/#reels", label: "Reels" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
 ];
 
 export function Header({ links }: { links: Catalog["links"] }) {

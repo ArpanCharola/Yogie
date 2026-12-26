@@ -1,0 +1,140 @@
+.intro {
+  padding-top: calc(var(--header) + 24px);
+  padding-bottom: var(--section);
+}
+.introLayout {
+  display: grid;
+  gap: 32px var(--gap);
+}
+.lead {
+  max-width: 26ch;
+  margin-top: 24px;
+  font-size: clamp(22px, 2.6vw, 36px);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+.index {
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+.index a {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.index span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.portrait {
+  width: 100%;
+  height: auto;
+}
+.chapter {
+  padding-block: var(--section);
+}
+.layout {
+  display: grid;
+  gap: 40px var(--gap);
+}
+/* The two years stand one above the other, as tall as the chapter is important. */
+.years {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+  font-weight: 800;
+  font-size: clamp(96px, 17vw, 240px);
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+.text {
+  max-width: 34ch;
+  margin-top: 16px;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+.still img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.still figcaption {
+  padding-top: 6px;
+  overflow-wrap: anywhere;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+/* Three stills in two columns: the last one takes the whole row, so none is left alone. */
+@media (max-width: 767px) {
+  .row > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+.line {
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.entry {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+/* A video has no cover: a short rule keeps its words in the same column. */
+.thumb:empty {
+  width: 64px;
+  height: 2px;
+  background: currentColor;
+}
+.title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+a.title {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (min-width: 768px) {
+  .introLayout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
+  }
+  .row {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: clamp(32px, 5vw, 96px);
+  }
+  /* The years stay while the chapter's pictures and dates pass. */
+  .side {
+    position: sticky;
+    top: calc(var(--header) + 16px);
+    align-self: start;
+  }
+  .years {
+    font-size: clamp(120px, min(17vw, 26svh), 300px);
+  }
+}

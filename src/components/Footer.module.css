@@ -1,72 +1,40 @@
-/* Exactly one screen, so the page always ends on the whole name. The 3D stage reads the box of the mark. */
 .footer {
-  position: relative;
-  overflow: clip;
   padding-bottom: var(--player);
 }
 .layout {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: calc(100svh - var(--player));
-  padding-block: 24px 16px;
-}
-.mark {
-  --q: 1;
-  --side: min(calc(100vw - 2 * var(--margin)), calc(100svh - var(--player) - 330px));
-  flex: none;
-  width: max(var(--side), 220px);
-  aspect-ratio: 197 / 196;
-  overflow: clip;
-}
-.mark svg {
-  width: 100%;
-  height: 100%;
-}
-/* The other letters come up one by one while the case shuts; the case itself is the i until the end. */
-.mark path {
-  transform: translateY(calc((1 - clamp(0, (var(--q) - 0.3 - var(--i) * 0.08) * 3.2, 1)) * 101%));
-}
-.mark path[data-letter="i"] {
-  transform: none;
-  opacity: clamp(0, (var(--q) - 0.985) * 1000, 1);
-}
-.words {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px var(--gap);
+  align-items: start;
+  gap: 16px var(--gap);
+  padding-block: 40px 16px;
 }
-.words a {
-  display: inline-flex;
-  align-items: center;
+.mark {
+  grid-column: 1 / -1;
+  width: 72px;
+  height: auto;
 }
 .hello {
-  font-weight: 700;
-  font-size: clamp(30px, 8.6vw, 60px);
-  line-height: 0.95;
-  letter-spacing: -0.055em;
-  text-wrap: balance;
   grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: clamp(26px, 6vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.layout a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .hello a {
-  min-height: 44px;
   text-decoration: underline;
   text-decoration-thickness: 0.05em;
   text-underline-offset: 0.12em;
-}
-.words .back {
-  display: none;
 }
 .pages,
 .profiles {
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
-}
-.pages a,
-.profiles a {
-  min-height: 44px;
 }
 .profiles {
   color: var(--muted);
@@ -77,77 +45,32 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 16px;
-  padding-top: 8px;
+  padding-top: 12px;
   border-top: 1px solid var(--rule);
   font-size: 12px;
 }
 @media (hover: hover) {
-  .words :is(.pages, .profiles) a:hover {
+  .layout :is(.pages, .profiles) a:hover {
     text-decoration: underline;
     text-underline-offset: 5px;
     color: var(--white);
   }
 }
-@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+@media (min-width: 768px) {
   .layout {
-    padding-block: 48px 24px;
+    grid-template-columns: auto 1fr auto auto;
+    column-gap: clamp(32px, 5vw, 88px);
+    padding-block: 56px 24px;
   }
   .mark {
-    --side: min(calc(100vw - 2 * var(--margin)), calc(100svh - var(--player) - 390px));
-  }
-  .words {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-column: auto;
+    width: 112px;
   }
   .hello {
-    grid-column: 1;
-  }
-}
-@media (min-width: 600px) and (min-aspect-ratio: 1/1) {
-  .layout {
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: stretch;
-    gap: clamp(24px, 5vw, 88px);
-    min-height: 0;
-    height: calc(100svh - var(--player));
-    padding-block: 32px;
-  }
-  .mark {
-    --side: min(56vw, calc(100svh - var(--player) - 64px));
-    align-self: flex-end;
-    width: var(--side);
-  }
-  .words {
-    flex: 1;
-    align-content: end;
-    gap: 24px var(--gap);
-  }
-  .hello {
-    align-self: start;
-    margin-bottom: auto;
-    font-size: clamp(30px, 4.6vw, 76px);
-  }
-  .words .back {
-    display: inline-flex;
-    grid-column: 1 / -1;
-    justify-self: start;
-    margin-bottom: 24px;
+    grid-column: auto;
   }
   .legal {
+    margin-top: 24px;
     font-size: 14px;
-    padding-top: 16px;
-  }
-}
-@media (max-height: 520px) {
-  .words {
-    gap: 4px var(--gap);
-  }
-  /* No height left for it; the shelf is the first link below. */
-  .words .back {
-    display: none;
-  }
-  .pages a,
-  .profiles a {
-    min-height: 32px;
   }
 }

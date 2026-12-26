@@ -12,9 +12,6 @@ import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
-const [release] = catalog.releases;
-const newest = { release: { slug: release.slug, title: release.title }, track: release.tracks[0] };
-
 const description =
   "Yogie is a rapper, composer and songwriter from Mumbai. Take the CDs off the shelf, turn a disc and hear the song move.";
 
@@ -43,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>
           {children}
         </main>
-        <Footer links={catalog.links} newest={newest} />
+        <Footer links={catalog.links} />
         <StageCanvas />
         <PlayerBar />
         <SiteEffects />

@@ -51,13 +51,6 @@ export type ReleaseView = {
 };
 export type StageView = HomeView | ReleaseView;
 
-export type EndingView = {
-  mark: HTMLElement;
-  release: { slug: string; title: string };
-  track: Track;
-  /** 0 to 1 over the last screen of the page; at 1 the case has become a letter. */
-  onProgress: (p: number) => void;
-};
 
 type Options = {
   host: HTMLElement;
@@ -93,9 +86,6 @@ export class CdStage {
   private over = 0;
 
   private view: StageView | null = null;
-  private ending: EndingView | null = null;
-  private endCd: CdModel | null = null;
-  private endLoad = { release: "", track: "", cover: 0 };
 
   private shelf: ShelfModel | null = null;
   private atlas: SpineAtlas | null = null;
@@ -347,7 +337,7 @@ export class CdStage {
 
   /** The releases whose discs may be turning. */
   get slugs() {
-    return [this.release?.slug, this.ending?.release.slug];
+    return [this.release?.slug];
   }
 
   /** Changes what is printed on the disc. Songs of another release are not ours to print. */
@@ -635,41 +625,6 @@ export class CdStage {
     this.wake();
   }
 
-  // ---- the end of the page ------------------------------------------------------------------
-
-  setEnding(ending: EndingView | null) {
-    this.ending = ending;
-    if (!ending) {
-      if (this.endCd) this.endCd.root.visible = false;
-      return this.wake();
-    }
-    if (!this.endCd) {
-      this.endCd = new CdModel();
-      this.endCd.root.visible = false;
-      this.scene.add(this.endCd.root);
-    }
-    this.wake();
-  }
-
-  /** Textures for the last CD are only fetched once the end of the page is near. */
-  private dressEnding(cd: CdModel, { release, track }: EndingView) {
-    const load = this.endLoad;
-    if (load.release !== release.slug) {
-      load.release = release.slug;
-      cd.setCover(null);
-      void this.loadCover(cd, load, release.slug);
-      void drawSpineAtlas([{ slug: release.slug, title: release.title, tone: 1 }], CASE.depth * 1.57, this.maxAnisotropy).then((a) => {
-        if (this.disposed) return a.map.dispose();
-        cd.setSpine(a, 0);
-        this.wake();
-      });
-    }
-    if (load.track !== track.id) {
-      load.track = track.id;
-      this.print(cd, load, track, 0, 0);
-    }
-  }
-
   // ---- frame --------------------------------------------------------------------------------
 
   private onPointer = (e: PointerEvent) => {
@@ -692,7 +647,7 @@ export class CdStage {
   private tick = () => {
     if (document.hidden || this.disposed) return;
     const now = performance.now();
-    const turning = (this.cd.root.visible || this.endCd?.root.visible) && this.o.isMoving(this);
+    const turning = this.cd.root.visible && this.o.isMoving(this);
     // The line on the playing spine creeps; it does not need every frame.
     const creeping = this.shelf?.mesh.visible && now - this.lastDraw > CREEP_MS && this.o.getPlaying()?.running;
     if (now > this.wakeUntil && !turning && !creeping) {
@@ -779,37 +734,6 @@ export class CdStage {
     return true;
   }
 
-  /** The disc goes home, the lid shuts, and the case turns edge-on to stand in for a letter of the name. */
-  private composeEnding(): boolean {
-    const { ending, endCd: cd } = this;
-    if (!ending || !cd) return false;
-    const left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-    const q = 1 - Math.min(1, Math.max(0, (left - 2) / (this.height * 0.85)));
-    const b = ending.mark.getBoundingClientRect();
-    if (b.top > this.height * 1.6) return false;
-    this.dressEnding(cd, ending);
-    ending.onProgress(q);
-    if (b.top > this.height + this.over || q >= 1) return false;
-
-    const full = b.height / CASE.height;
-    const turn = smooth(segment(q, 0.56, 0.92));
-    const settle = smooth(segment(q, 0.5, 0.95));
-    const scale = full * lerp(0.56, 1, settle);
-    const start = this.world(b.left + b.width * 0.35, b.top + b.height * 0.5);
-    const slot = this.world(b.left + b.width * LETTER_X, b.top + b.height / 2);
-    // A little past a quarter turn, by as much as we look at it from the side, so that only the spine shows.
-    const ry = lerp(FACING.ry, QUARTER - Math.atan(slot.x / this.camera.position.z), turn);
-    const edge = (-CASE.width / 2) * scale * turn;
-    const pose: CdPose = {
-      x: lerp(start.x, slot.x, settle), y: lerp(start.y, slot.y, settle), z: edge, scale, fat: lerp(1, LETTER_FAT, turn),
-      rx: lerp(FACING.rx, Math.atan(slot.y / this.camera.position.z), turn), ry, rz: 0, discX: 95, discY: -6, near: 1 - (HELD_Z * scale) / this.camera.position.z,
-      lid: segment(q, 0.06, 0.18) * (1 - segment(q, 0.44, 0.56)), out: 1 - segment(q, 0.14, 0.46), away: 0, ticks: 0,
-    };
-    cd.blank = segment(q, 0.88, 0.97);
-    cd.apply(pose, this.o.getRatio(ending.release.slug), { x: this.tilt.x * (1 - turn), y: this.tilt.y * (1 - turn) });
-    return true;
-  }
-
   private draw(): boolean {
     const { tilt, live: view } = this;
     const settle = { on: false };
@@ -830,11 +754,9 @@ export class CdStage {
     }
     const shelfOn = this.composeShelf(p, settle);
     if (this.shelf) this.shelf.mesh.visible = shelfOn;
-    const endOn = this.composeEnding();
-    if (this.endCd) this.endCd.root.visible = endOn;
 
     const canvas = this.renderer.domElement;
-    const on = cdOn || shelfOn || endOn;
+    const on = cdOn || shelfOn;
     canvas.style.visibility = on ? "visible" : "hidden";
     if (!on) return false;
 
@@ -852,11 +774,10 @@ export class CdStage {
   dispose() {
     this.disposed = true;
     this.timeline?.kill();
-    const models = [this.cd, this.endCd].filter((m) => m !== null);
-    gsap.killTweensOf([this.move, this.parts, ...models.map((m) => m.printMix)]);
+    gsap.killTweensOf([this.move, this.parts, this.cd.printMix]);
     gsap.ticker.remove(this.tick);
     this.cleanups.forEach((fn) => fn());
-    models.forEach((m) => m.dispose());
+    this.cd.dispose();
     this.shelf?.dispose();
     this.atlas?.map.dispose();
     this.loose.forEach((a) => a.map.dispose());
@@ -865,10 +786,6 @@ export class CdStage {
     this.renderer.domElement.remove();
   }
 }
-
-// The letter i of the mark is a plain bar: x 114 to 139.5 in a drawing 197 wide and 196 high.
-const LETTER_X = 126.75 / 197;
-const LETTER_FAT = ((25.5 / 196) * CASE.height) / CASE.depth;
 
 const KEYS = ["x", "y", "z", "scale", "fat", "rx", "ry", "rz", "discX", "discY", "near"] as const;
 function mix(a: CdPose, b: CdPose, t: number): CdPose {

@@ -300,7 +300,6 @@ const SPINE_SAMPLE = /* glsl */ `
 
 export const SPINE_FRAGMENT = /* glsl */ `
   uniform float uIndex;
-  uniform float uBlank;
   ${VARYINGS}
   ${STUDIO}
   ${LINE}
@@ -308,7 +307,7 @@ export const SPINE_FRAGMENT = /* glsl */ `
   void main() {
     vec3 v = normalize(cameraPosition - vWorld);
     float light = studio(reflect(-v, normalize(vNormalW)));
-    gl_FragColor = vec4(mix(min(spineFace(vUv, uIndex, light), 1.0), vec3(1.0), uBlank), 1.0);
+    gl_FragColor = vec4(min(spineFace(vUv, uIndex, light), 1.0), 1.0);
   }
 `;
 

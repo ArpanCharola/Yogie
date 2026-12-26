@@ -121,7 +121,7 @@ export class CdModel {
       uniforms: { uMap: { value: this.empty }, uHasMap: { value: 0 }, uShadow: { value: new Vector3() } },
     }));
     this.spine = keep(new ShaderMaterial({
-      vertexShader: BASIC_VERTEX, fragmentShader: SPINE_FRAGMENT, uniforms: { uAtlas: { value: this.empty }, uGrid: { value: new Vector2(1, 1) }, uIndex: { value: 0 }, uBlank: { value: 0 } },
+      vertexShader: BASIC_VERTEX, fragmentShader: SPINE_FRAGMENT, uniforms: { uAtlas: { value: this.empty }, uGrid: { value: new Vector2(1, 1) }, uIndex: { value: 0 } },
     }));
     this.discMat = keep(new ShaderMaterial({
       vertexShader: DISC_VERTEX, fragmentShader: DISC_FRAGMENT, side: DoubleSide, transparent: true, premultipliedAlpha: true,
@@ -163,10 +163,6 @@ export class CdModel {
     this.spine.uniforms.uAtlas.value = map;
     (this.spine.uniforms.uGrid.value as Vector2).set(cols, rows);
     this.spine.uniforms.uIndex.value = index;
-  }
-  /** 0 is the printed spine, 1 a plain white bar. */
-  set blank(v: number) {
-    this.spine.uniforms.uBlank.value = v;
   }
   setCover(map: Texture | null) {
     this.coverMap?.dispose();

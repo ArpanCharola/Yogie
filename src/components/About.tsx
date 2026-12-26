@@ -27,6 +27,11 @@ export function About({ links }: { links: Catalog["links"] }) {
               </p>
               <p className={s.more}>The first uploads on this channel are from 2019. On the newest videos, Yogie also directs and edits.</p>
               <p>
+                <Link href="/about" className="link ui">
+                  Read the whole story
+                </Link>
+              </p>
+              <p>
                 <Link href="/music/the-mean-emcee" className="link ui">
                   The Mean Emcee is Yogie too.
                 </Link>
