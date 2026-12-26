@@ -683,8 +683,15 @@ export class CdStage {
       const a = this.home();
       const b = this.slotPose(0);
       const t = smooth(segment(p, this.upright ? 0.1 : 0.02, LANDED));
-      Object.assign(pose, mix(a, b, t), { lid: 0, out: 1, away: segment(p, 0.02, 0.24), ticks: 1 - segment(p, 0.01, 0.06) });
-      pose.z += Math.sin(Math.min(1, t) * Math.PI) * 30 * a.scale;
+      // A standing row would be cut through on a straight line: get over the slot, turned spine out, then drop in.
+      const standing = !this.slots[0].lying;
+      const over = standing ? smooth(segment(t, 0, 0.75)) : t;
+      Object.assign(pose, mix(a, b, over), { lid: 0, out: 1, away: segment(p, 0.02, 0.24), ticks: 1 - segment(p, 0.01, 0.06) });
+      if (standing) {
+        const clear = b.y + (CASE.height + 4) * b.scale;
+        pose.y = lerp(lerp(a.y, clear, over), b.y, smooth(segment(t, 0.72, 1)));
+      }
+      pose.z += Math.sin(Math.min(1, over) * Math.PI) * 30 * a.scale;
     } else {
       const to = this.home();
       Object.assign(pose, move.t >= 1 ? to : mix(this.from(), to, move.t), parts);
