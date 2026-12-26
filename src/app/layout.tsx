@@ -13,7 +13,7 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
 const description =
-  "Yogie is a rapper, composer and songwriter from Mumbai. Take the CDs off the shelf, turn a disc and hear the song move.";
+  "Songs, videos and cover art by Yogie, a rapper, songwriter and composer from Mumbai.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

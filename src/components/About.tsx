@@ -22,10 +22,10 @@ export function About({ links }: { links: Catalog["links"] }) {
                 About
               </h2>
               <p className={s.lead}>
-                Yogie is a rapper, composer and songwriter from Mumbai. Trap and fast chopper flows are home ground; electronic and jazz are personal
-                favourites.
+                Yogie is a rapper, songwriter and composer from Mumbai. He leans to trap and fast chopper flows, and keeps a soft spot for
+                electronic music and jazz.
               </p>
-              <p className={s.more}>The first uploads on this channel are from 2019. On the newest videos, Yogie also directs and edits.</p>
+              <p className={s.more}>He has been putting out videos since 2019, and on the recent ones he directs and edits too.</p>
               <p>
                 <Link href="/about" className="link ui">
                   Read the whole story

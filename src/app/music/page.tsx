@@ -8,11 +8,11 @@ import s from "./page.module.css";
 const { releases, appearsOn } = catalog;
 const count = (list: Release[]) => list.reduce((n, r) => n + r.tracks.length, 0);
 const all = [...releases, ...appearsOn];
-const summary = `${plural(count(all), "track")} on ${plural(all.length, "release")}.`;
+const summary = `${plural(count(all), "song")} across ${plural(all.length, "release")}.`;
 
 export const metadata: Metadata = {
   title: "All songs by Yogie",
-  description: `${summary} Listen to a preview of every one.`,
+  description: `${summary} Press play on any of them.`,
   alternates: { canonical: "/music" },
 };
 
@@ -22,7 +22,7 @@ export default function MusicPage() {
       <div className="wrap">
         <h1 className="heading">All songs</h1>
         <p className={s.helper}>
-          {summary} Every one has a preview.
+          {summary} Press play on any of them.
         </p>
         <SongList releases={releases} appearsOn={appearsOn} />
       </div>

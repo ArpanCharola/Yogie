@@ -10,7 +10,7 @@ const FEWEST = 3;
 
 export const metadata: Metadata = {
   title: "Videos by Yogie",
-  description: `${videos.length} videos and ${shorts.length} Shorts by Yogie, newest first.`,
+  description: `Music videos and Shorts by Yogie.`,
   alternates: { canonical: "/videos" },
 };
 
@@ -36,14 +36,14 @@ export default function VideosPage() {
       <div className="wrap">
         <h1 className="heading">Videos</h1>
         <p className={s.helper}>
-          {videos.length} videos and {shorts.length} Shorts, newest first.
+          {videos.length} videos and {shorts.length} Shorts, the latest on top.
         </p>
         {byEra(videos).map((era) => {
           const years = era.years.length > 1 ? `${era.years.at(-1)} to ${era.years[0]}` : era.years[0];
           return (
             <section key={years} className={s.year} aria-labelledby={`y${era.years[0]}`}>
               <h2 id={`y${era.years[0]}`} className={s.yearTitle}>
-                Uploaded <span className="num">{years}</span>
+                <span className="num">{years}</span>
               </h2>
               <FilmWall plates={toPlates(era.videos)} label={`Videos uploaded ${years}`} />
             </section>

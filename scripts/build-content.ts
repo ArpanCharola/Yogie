@@ -29,9 +29,9 @@ const ARTIST_SAYS_EP = "deewane-ki-hadd";
 const REISSUE_DATE = "2025-08-29";
 const REISSUES = new Set(["the-mean-emcee", "kya-wajah-hai"]);
 const DATE_NOTES: Record<string, string> = {
-  "for-the-sake-of-rhymes-mixtape-2019": "The title dates it to 2019.",
-  "kya-wajah-hai": "The videos are titled 2020.",
-  "the-mean-emcee": "Some tracks are dated March 2021 on Apple Music.",
+  "for-the-sake-of-rhymes-mixtape-2019": "A mixtape from 2019, by its title.",
+  "kya-wajah-hai": "Its videos carry the year 2020.",
+  "the-mean-emcee": "Apple Music has some of these songs from March 2021.",
 };
 // Captions whose first line quotes a song. Lyrics stay off the site, so use the line that is not one.
 const CAPTION_OVERRIDE: Record<string, string> = {
